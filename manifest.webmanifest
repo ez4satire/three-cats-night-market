@@ -1,0 +1,16 @@
+{
+  "id": "./",
+  "name": "三猫夜市",
+  "short_name": "三猫夜市",
+  "lang": "zh-CN",
+  "description": "和芋头、老母猫、小狗一起经营像素夜市。36 夜故事，通关后继续摆摊。",
+  "start_url": "./?v=3",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#20132b",
+  "theme_color": "#22152f",
+  "icons": [
+    {"src": "./icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "./icon-512.png", "sizes": "512x512", "type": "image/png"}
+  ]
+}

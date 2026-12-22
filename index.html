@@ -3,7 +3,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#22152f">
-<link rel="icon" href="data:,"><title>三猫夜市 · 猫咪的深夜小摊</title>
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
+<link rel="icon" sizes="192x192" href="./icon-192.png">
+<meta name="apple-mobile-web-app-title" content="三猫夜市">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default"><title>三猫夜市 · 猫咪的深夜小摊</title>
 <style>:root{}
 :root{
  --ink:#281329;--oak:#743741;--light:#fff4cb;--gold:#ffc448;--mint:#93f2ba;--shade:#331b34;
@@ -209,6 +215,9 @@ button.warning{background:#b83035}
  dialog{width:min(85vw,450px)}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+#home-status{flex:1;text-align:center;color:#9bf5d3}
+#offline-state[data-state="ready"]{color:#25634b}
+#offline-state[data-state="error"]{color:#912938}
 </style></head>
 <body>
 <svg aria-hidden="true" width="0" height="0" style="position:absolute" xmlns="http://www.w3.org/2000/svg"><defs>
@@ -1324,6 +1333,7 @@ function vault(){
   const status=protectOld?'旧存档无法读取，已保留。请导入备份恢复。':storage?'已在这个浏览器自动存档，每次操作都会保存。':'浏览器禁止存储，请在退出前导出存档。';
   showPanel('夜市存档','<p>'+status+'</p><div class="sheet"><div><b>'+badge(profile.run.night)+' · '+story(profile.run.night).title+'</b>剩余 '+profile.run.moves+' 步，已集齐 '+Math.min(profile.cleared,36)+' 道食谱</div>'+icons('save')+'</div>'+
     '<p>更换浏览器、移动游戏文件或清理浏览器数据前，请先导出备份。</p><div class="row">'+btn('export','导出存档','gold')+btn('import','导入存档')+'</div>'+btn('rename','给猫咪改名','mint'));
+  if(typeof HomeScreen!=='undefined')HomeScreen.details();
 }
 function backup(){
   const a=document.createElement('a');
@@ -1586,6 +1596,119 @@ window.addEventListener('pageshow',()=>queueIdle());
 dialog.addEventListener('close',()=>queueIdle());
 new MutationObserver(()=>{if(dialog.open)stopReactions();}).observe(dialog,{attributes:true,attributeFilter:['open']});
 queueIdle();
+
+// Safari and a Home Screen installation can have separate storage containers.
+const HomeScreen = (() => {
+  const standalone = navigator.standalone === true || matchMedia('(display-mode: standalone)').matches;
+  const ios = /iPhone|iPad|iPod/.test(navigator.userAgent);
+  const supported = window.isSecureContext && 'serviceWorker' in navigator && 'caches' in window;
+  const text = {
+    waiting:'正在准备离线游戏，请保持联网',
+    ready:'离线就绪',
+    error:'离线准备未完成，请联网重试',
+    unavailable:'当前浏览器不支持离线安装'
+  };
+  let state = supported ? 'waiting' : 'unavailable';
+  let timer, warning, attempt = 0, touched = false;
+  const tip = document.createElement('span');
+  tip.id = 'home-status';
+  tip.setAttribute('role','status');
+  tip.hidden = true;
+  $('tips').prepend(tip);
+  function dismiss() {
+    tip.hidden = true;
+    $('tip').hidden = false;
+  }
+  function showTip() {
+    if (!standalone || touched) return;
+    tip.textContent = text[state];
+    $('tip').hidden = true;
+    tip.hidden = false;
+    clearTimeout(timer);
+    if (state !== 'waiting') timer = setTimeout(dismiss,5000);
+  }
+  function refresh() {
+    const status = $('offline-state');
+    if (!status) return;
+    status.textContent = text[state];
+    status.dataset.state = state;
+    $('retry-offline').hidden = state !== 'error';
+  }
+  function details() {
+    const info = document.createElement('div');
+    info.className = 'sheet';
+    const copy = document.createElement('div');
+    const headline = document.createElement('b');
+    headline.id = 'offline-state';
+    copy.append(headline);
+    const note = document.createElement('small');
+    note.textContent = standalone
+      ? '显示「离线就绪」后，没网也能从主屏幕打开。'
+      : ios ? '用 Safari 分享 → 添加到主屏幕。首次从图标打开时，请联网等到「离线就绪」。'
+      : '首次安装后请联网打开一次。桌面版和浏览器可能需要分别导入存档。';
+    copy.append(note);
+    const retry = document.createElement('button');
+    retry.id = 'retry-offline';
+    retry.className = 'mint';
+    retry.textContent = '重试';
+    retry.onclick = setup;
+    info.append(copy,retry);
+    $('details').prepend(info);
+    refresh();
+  }
+  async function check(controller) {
+    return new Promise((resolve,reject)=>{
+      const channel = new MessageChannel();
+      const stop = setTimeout(()=>{channel.port1.close();reject();},30000);
+      channel.port1.onmessage = e=>{
+        clearTimeout(stop);
+        channel.port1.close();
+        resolve(e.data === true);
+      };
+      controller.postMessage('offline-check',[channel.port2]);
+    });
+  }
+  function setState(next) {
+    state = next;
+    clearTimeout(warning);
+    showTip();
+    refresh();
+  }
+  async function setup() {
+    if (!supported) { setState('unavailable'); return; }
+    const id = ++attempt;
+    const service = navigator.serviceWorker;
+    if (state !== 'ready') setState('waiting');
+    warning = setTimeout(()=>{if (id === attempt && state !== 'ready') setState('error');},45000);
+    try {
+      if (!service.controller) {
+        const registration = await service.register('./sw.js',{scope:'./',updateViaCache:'none'});
+        const worker = registration.installing;
+        if (worker) worker.addEventListener('statechange',()=>{
+          if (worker.state === 'redundant' && !service.controller && attempt === id) setState('error');
+        });
+        await service.ready;
+      } else if (navigator.onLine) {
+        // Browser update checks run independently of the already usable copy.
+        service.register('./sw.js',{scope:'./',updateViaCache:'none'}).catch(()=>{});
+      }
+      if (id !== attempt || !service.controller) return;
+      const valid = await check(service.controller);
+      if (id === attempt) setState(valid ? 'ready' : 'error');
+    } catch {
+      if (id === attempt) setState('error');
+    }
+  }
+  for (const event of ['pointerdown','keydown']) {
+    document.addEventListener(event,()=>{touched=true;dismiss();},{capture:true,once:true});
+  }
+  if (supported) {
+    navigator.serviceWorker.addEventListener('controllerchange',setup);
+    window.addEventListener('online',()=>{if (state === 'error') setup();});
+  }
+  setup();
+  return {details};
+})();
 
 </script>
 </body></html>
