@@ -468,6 +468,157 @@ nav button[data-act="market"]{background:linear-gradient(#b15332,#813035);border
  .guest-row{gap:9rem}
  .guest-face{width:54rem;height:54rem}
 }
+
+.td-harbor,.td-ocean{position:relative;border:3rem solid #2e2046;overflow:hidden;border-radius:8rem;background:#2388aa}
+#td-sea{display:block;width:100%;height:auto;image-rendering:pixelated}
+.td-party{position:absolute;bottom:16%;left:27%;display:flex;width:48%;align-items:flex-end}
+.td-party .portrait{width:32%;align-self:end}
+.td-party .portrait:nth-child(2){width:36%;margin:0 -3%}
+.td-party:after,.td-boat:after{content:"";display:block;position:absolute;left:-6%;bottom:-17%;width:107%;height:38%;background:linear-gradient(#35203b 0 14%,#ffeba3 14% 30%,#ec6938 30% 62%,#903d3c 62% 80%,#35203b 80%);clip-path:polygon(0 0,100% 0,100% 35%,95% 35%,95% 67%,90% 67%,90% 100%,10% 100%,10% 67%,5% 67%,5% 35%,0 35%)}
+.td-crew{display:flex;justify-content:flex-start;gap:12rem;padding:6rem 16rem 10rem;background:linear-gradient(#78496c,#502e52);text-align:left;white-space:normal}
+.td-crew .portrait{width:60rem;flex:none}
+.td-crew span:last-of-type{flex:1}
+.td-crew b,.td-crew small{display:block}
+.td-crew b{color:#fff1c4;font-size:1.12em}
+.td-crew small{color:#ffe2c8}
+.td-crew em{font-style:normal;color:#ffea83}
+.td-line{display:flex;align-items:center;justify-content:space-between;gap:5rem}
+.td-line span{text-align:right}
+.td-route{display:grid;gap:10rem}
+.td-line .food,.td-line .td-spice{width:31rem;height:31rem;margin-right:4rem;vertical-align:middle}
+.td-grid{position:absolute;left:0;top:17.24%;bottom:0;right:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-template-rows:repeat(4,minmax(0,1fr))}
+.td-tile,.td-tile:disabled{position:relative;overflow:visible;background:none;box-shadow:none;border:none;min-width:0;min-height:0;border-radius:0;padding:0;opacity:1;filter:none}
+.td-catch{display:flex;align-items:center;justify-content:center;position:absolute;width:67%;height:67%;left:16.5%;top:16.5%;background:#16365b84;box-shadow:0 2rem 0 #11446e85;border:2rem solid #a9f4f070;border-radius:45%}
+.td-catch .food,.td-catch .td-spice{width:81%;height:81%;filter:drop-shadow(0 2rem #132947)}
+.td-catch .food:has(+.td-box){transform:translateY(-10%)}
+.td-box{position:absolute;left:10%;bottom:6%;width:80%;height:27%;border:2rem solid #452333;background:linear-gradient(90deg,#d66936 15%,#ffe7ac 15% 29%,#d66936 29% 72%,#ffe7ac 72% 86%,#d66936 86%);box-shadow:inset 0 2rem #ffb951}
+.td-tile:disabled .td-catch{opacity:.84}
+.td-near .td-catch,.td-near:empty:after{border:3rem solid #c9fff4;box-shadow:0 0 0 2rem #145077,0 4rem 0 #153663;background:#199280}
+.td-near:empty:after{content:"";display:block;border-radius:50%;width:37%;height:37%;background:#73d9d6a6}
+.td-goal .td-catch{border-color:#ffde61}
+.td-goal.td-near .td-catch,.td-goal.td-near:empty:after{border-color:#fff39e;box-shadow:0 0 0 3rem #ffba39,0 0 0 5rem #733239,0 8rem 0 #11394e;background:#e67d3e}
+.td-rare .td-catch{background:#7f3d83}
+.td-catch em{position:absolute;right:-19%;bottom:-14%;background:#22223f;color:#fff7cc;padding:0 4rem 1rem;border-radius:5rem;line-height:1.35;font-style:normal;font-size:.78em;text-shadow:none}
+.td-goal .td-catch em{background:#ffe68a;color:#592637}
+.td-boat{display:block;width:100%;height:100%;position:absolute;left:0;top:0;pointer-events:none;z-index:1;filter:drop-shadow(0 3rem #0c4667)}
+.td-boat .portrait{position:absolute;width:78%;bottom:19%;left:11%}
+.td-boat:after{width:94%;left:3%;bottom:7%;height:22%}
+.td-bag{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));padding:7rem 3rem;background:#542942;color:#ffecbb;border:2rem solid #311f35;border-radius:7rem}
+.td-bag span{display:flex;align-items:center;justify-content:center;gap:3rem;font-size:.88em}
+.td-bag .food,.td-bag .td-spice{width:29rem;height:29rem}
+.td-empty{opacity:.58}
+#td-log{color:#8d3830;font-size:.89em}
+@media (max-width:350px){.td-crew{gap:8rem;padding:5rem 9rem 9rem}.td-crew .portrait{width:54rem}#td-log{font-size:.81em}}
+@media (min-aspect-ratio:23/20) and (min-width:760px){
+ .td-route{grid-template-columns:65fr 35fr}
+ .td-route>.td-line:first-child,.td-route>.row{grid-column:1/-1}
+ .td-route>.td-ocean{grid-row:2/span 3;align-self:center}
+ .td-route>.td-line:not(:first-child){flex-direction:column;align-items:start;justify-content:center}
+ .td-route #td-log{text-align:left}
+ .td-bag{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:7rem}
+ .td-route>small{align-self:center}
+}
+
+svg.pn-dish{width:55rem;height:46rem;shape-rendering:crispEdges}
+.pn-steps,.pn-prompt,.pn-clues{display:flex;align-items:center;justify-content:space-between;gap:5rem}
+.pn-steps span{padding:4rem 1rem;border-radius:5rem;flex:1;text-align:center;font-size:.9em;background:#f6c681;color:#7c3437}
+.pn-steps .pn-lit{background:#84323f;color:#ffed9b}
+.pn-scene{position:relative;overflow:hidden;border:3rem solid #412034;border-radius:8rem;background:#62354a;isolation:isolate}
+.pn-scene:before{display:block;padding-top:45%;content:""}
+.pn-scene svg{position:absolute}
+.pn-kitchen,#pn-work{left:0;top:0;width:100%;height:100%}
+.pn-scene .portrait{position:absolute;width:24%;height:53.33%;left:38%;bottom:44%;filter:drop-shadow(0 3rem #432333)}
+.pn-scene .portrait:before{display:none}
+.pn-chef,.pn-spice{position:absolute;top:4%;padding:3rem 6rem;max-width:37%;font-size:.8em;background:#411c31ee;color:#ffedaf;box-shadow:0 2rem #371c3e;border-radius:4rem}
+.pn-chef{left:2%}
+.pn-spice{right:2%;background:#ffda62;color:#682b33}
+#pn-work{position:absolute;pointer-events:none}
+.pn-tray{left:30%;bottom:7%;width:45%;height:31%}
+.pn-wok{left:34%;bottom:3%;width:45%;height:38%}
+.pn-food{position:absolute;left:35%;width:30%;bottom:16%;height:27%;display:flex;align-items:center;justify-content:space-evenly}
+.pn-food i.food{width:40%;height:100%;filter:drop-shadow(0 3rem 0 #31162e55)}
+.pn-s1 .pn-food{bottom:30%}
+.pn-scene svg.pn-dish{width:34%;height:63%;bottom:0;left:33%;filter:drop-shadow(0 3rem #54234288)}
+.pn-scene .pn-finish{left:44%;bottom:14%;width:11%;height:15%}
+.pn-clues{gap:7rem}
+.pn-clues b{margin-right:auto}
+.pn-clues span{display:flex;align-items:center;justify-content:center;width:49rem;height:44rem;background:#e7b478;border:2rem solid #c88c56;border-radius:7rem}
+.pn-clues .pn-now{background:#743647;border-color:#ffde5b;box-shadow:0 0 0 2rem #a85338}
+.pn-clues .pn-done{background:#9be7b1;color:#12473d;border-color:#429076}
+.pn-clues .food,.pn-next .food,#details button[data-act^="pnPrep"] .food{width:32rem;height:32rem;min-width:18px;min-height:18px}
+.pn-actions button{padding:4rem 5rem;gap:3rem;min-width:0}
+.pn-actions svg{width:1.35em}
+.pn-range{overflow:hidden;min-width:0}
+#pn-heat{height:26rem;min-height:17px;margin:5rem 8rem;border:3rem solid #482438;position:relative;background:linear-gradient(90deg,#a6463e,#ec7c40,#b74035);border-radius:4rem;box-shadow:0 3rem #f2c486}
+#pn-heat i{position:absolute;top:0;height:100%;width:20%;background:#77e794;border-left:2rem solid #faffb0;border-right:2rem solid #faffb0}
+#pn-heat b{position:absolute;left:0;top:-28%;height:155%;width:100%;pointer-events:none}
+#pn-heat b:before{content:"";position:absolute;top:0;left:0;height:100%;width:7rem;min-width:4px;transform:translateX(-50%);border:2rem solid #321a36;background:#fffad7;box-shadow:0 2rem #5e192f}
+.pn-verdict{text-align:center}
+.pn-verdict b{font-size:1.28em;color:#b12d2e;margin-right:5rem}
+@media(max-width:350px){.pn-actions button{font-size:12px}.pn-steps span{font-size:11px}}
+
+.kt-entry button{min-height:max(44px,59rem);padding:3rem 6rem;font-size:1.07em}
+.kt-entry .food,.kt-entry .pn-dish{width:40rem;height:36rem}
+.kt-entry .food{width:33rem;height:33rem}
+.kt-ticket{position:relative;isolation:isolate;display:flex;align-items:center;gap:9rem;overflow:hidden;padding:15rem 10rem 14rem;border-radius:9rem;border:3rem solid #35192f;background:#47213e;color:#ffedc7;text-shadow:0 2rem #281529;box-shadow:inset 0 -5rem #32182b}
+.kt-ticket:before{content:"";position:absolute;left:0;right:0;top:0;bottom:0;z-index:-1;background:linear-gradient(90deg,#48203e55,#21142fe8 27%,#25122bdf 72%,#6c283543),var(--lane) center 58%/cover;image-rendering:pixelated}
+.kt-ticket:after{content:"";position:absolute;top:0;left:0;right:0;height:6rem;background:repeating-linear-gradient(90deg,#cf4e3e 0,#cf4e3e 17rem,#ffe29e 17rem,#ffe29e 28rem)}
+.kt-ticket>div{flex:1;min-width:0}
+.kt-ticket b,.kt-ticket span{display:block}
+.kt-ticket b{font-size:1.21em;color:#ffdc74;line-height:1.55}
+.kt-ticket span{font-size:.87em;line-height:1.4}
+#details .kt-ticket small{color:#8ef6d2;font-weight:800;font-size:.83em}
+.kt-guest{width:76rem;height:76rem;flex:none;shape-rendering:crispEdges}
+.kt-ticket .pn-dish{width:85rem;height:74rem;flex:none}
+.kt-needs,.kt-stock,.kt-header{display:flex;align-items:center;justify-content:space-between;gap:7rem}
+.kt-needs span{display:flex;align-items:center;justify-content:center;flex:1;gap:6rem;border-radius:7rem;color:#184235;background:#b9ebbb;border:2rem solid #729c73;padding:4rem 0;white-space:nowrap}
+.kt-needs .kt-low{background:#ffd493;color:#872d22;border-color:#e78b5e}
+.kt-needs i.food{width:34rem;height:34rem;flex:none}
+.kt-stock{margin-top:3rem;padding:7rem 9rem;background:#f4c48b96;box-shadow:inset 0 0 0 2rem #e4a45f;border-radius:6rem;gap:1rem}
+.kt-stock span{display:flex;align-items:center;gap:4rem;font-size:.92em;font-weight:800}
+.kt-stock i.food{width:30rem;height:30rem}
+.kt-recipes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11rem 8rem}
+.kt-card{position:relative;flex-direction:column;gap:3rem;min-width:0;white-space:normal;line-height:1.2;border:2rem solid var(--ink);padding:4rem 1rem 8rem;background:linear-gradient(#67426c,#422748)}
+.kt-card .pn-dish{width:68rem;height:54rem;max-width:83%;flex:none}
+.kt-card b{font-size:.98em}
+.kt-card em{position:absolute;top:4rem;right:3rem;font-size:.75em;border-radius:4rem;background:#f9b446;color:#5c2425;font-style:normal;padding:1rem 4rem;text-shadow:none}
+#details .kt-card small{font-size:.78em;color:#ffdfa5}
+.kt-card.kt-choice{background:linear-gradient(#296b6f,#174a56);border-color:#162a40;box-shadow:inset 0 0 0 3rem #8af2c9,var(--lift)}
+.kt-choice b{color:#a1ffdc}
+.kt-spice{background:linear-gradient(#833c76,#502551);color:#ffdf86;font-size:.92em}
+.kt-receipt{text-align:center;padding:13rem 10rem;background:#fff3cc;border:2rem dashed #c77e51;border-radius:8rem}
+.kt-receipt strong{display:block;font-size:1.85em;color:#a03e27;padding:5rem}
+.kt-receipt svg{vertical-align:middle}
+.kt-receipt>div{display:flex;flex-wrap:wrap;justify-content:center;gap:6rem 13rem;font-size:.89em}
+.kt-menu,.kt-menu section,.lf-frontage,.lf-desk{display:grid;gap:10rem;min-width:0}
+@media(min-width:780px) and (min-height:540px) and (min-aspect-ratio:1/1){
+ dialog:has(.kt-menu),dialog:has(#life-front){width:min(94vw,880rem)}
+ dialog:has(#life-front) #details,.kt-menu{display:grid;grid-template-columns:1fr 1fr;gap:13rem 22rem;align-items:center}
+ .kt-menu{grid-template-rows:auto 1fr}
+ .kt-menu .kt-options{grid-column:2;grid-row:1/3;align-self:start}
+ .kt-menu .kt-recipes{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .kt-menu .kt-order,.kt-menu .kt-rest{gap:14rem}
+ .kt-menu .kt-ticket,.kt-menu .kt-stock{padding-top:18rem;padding-bottom:18rem}
+ .kt-menu .kt-rest{align-self:stretch;align-content:space-between}
+ dialog:has(#life-front) #details{grid-template-rows:auto 1fr;align-items:start}
+ .lf-desk{grid-column:2;grid-row:1/3}
+ .lf-frontage{grid-column:1;grid-row:1}
+ .lf-frontage+.lf-desk+.row{grid-column:1;grid-row:2}
+}
+@media(max-height:720px){
+ .kt-menu,.kt-menu section,.lf-frontage,.lf-desk{gap:6rem}
+ dialog:has(.kt-menu),dialog:has(#life-front){padding-top:12rem;padding-bottom:15rem}
+ dialog:has(#life-front) #details{row-gap:7rem}
+}
+@media(max-width:365px),(max-height:620px){
+ .kt-card .pn-dish{height:44rem;width:54rem}
+ .kt-card b{font-size:.93em}
+ .kt-ticket .pn-dish{width:70rem;height:60rem}
+ .kt-ticket .kt-guest{width:63rem;height:63rem}
+ .kt-ticket{padding:12rem 7rem 9rem}
+ .kt-stock i.food{width:26rem;height:26rem}
+ .kt-stock{padding:5rem 6rem}
+}
 #opening{position:fixed;top:0;right:0;bottom:0;left:0;z-index:10;background:#20132b;display:flex;flex-direction:column;align-items:center;justify-content:center;font:16px/1.8 sans-serif;color:#fff4cb;text-align:center;padding:18px}
 #opening b{font-size:28px;color:#ffc448}
 #opening div{margin-top:18px;font-size:14px;animation:show-help 6s steps(1,end)}
@@ -2266,8 +2417,7 @@ function decorate(){
   House.render();
 }
 
-// The shop and affection share a small, independent 3.0 record. Only a completed
-// campaign order books a sale. Entering a panel or resuming can never book it twice.
+// The first twelve guest numbers belong to 3.0. A handmade plate uses 12 + dish.
 const Life=(()=>{
   const shops=['路边小摊','巷口食堂','月光餐厅'];
   const prices=[120,240];
@@ -2313,7 +2463,7 @@ const Life=(()=>{
       &&list(v.bond,3,b=>num(b,100))&&list(v.gifts,2,flag)&&list(v.stock,6,n=>num(n,99))
       &&list(v.tasted,6,flag)&&num(v.pick,5)&&num(v.served,1e10)&&num(v.income,1e13)
       &&Array.isArray(v.ledger)&&v.ledger.length<=Math.min(6,v.served)
-      &&v.ledger.every(a=>Array.isArray(a)&&a.length===5&&num(a[0],1e9,1)&&num(a[1],11)&&
+      &&v.ledger.every(a=>Array.isArray(a)&&a.length===5&&num(a[0],1e9,1)&&num(a[1],17)&&
           num(a[2],5,1)&&num(a[3],500)&&num(a[4],200));
   }
   const state=()=>expansion.life;
@@ -2329,6 +2479,17 @@ const Life=(()=>{
   }
   function pet(i){
     if(!locked()&&num(i,2))state().bond[i]=Math.min(100,state().bond[i]+1);
+  }
+  function recipe(i){
+    const [guest,name,a,b,line]=guests[i];
+    return {guest,name,a,b,line};
+  }
+  function record(guest,stars,total,tip){
+    const s=state();
+    for(let i=0;i<3;i++)pet(i);
+    s.served=Math.min(1e10,s.served+1);s.income=Math.min(1e13,s.income+total);
+    s.ledger.unshift([profile.run.night,guest,stars,total,tip]);
+    s.ledger.length=Math.min(6,s.ledger.length);
   }
   function settle(action,outcome){
     if(locked())return;
@@ -2346,7 +2507,7 @@ const Life=(()=>{
         s.stock[food]=Math.min(99,s.stock[food]+1);
       }
     }
-    const special=s.stock[a]>=8&&s.stock[b]>=6;
+    const special=(!expansion.kitchen||expansion.kitchen.auto)&&s.stock[a]>=8&&s.stock[b]>=6;
     let tip=s.rank*4+(s.hired[0]?5:0);
     if(special){
       s.stock[a]-=8;s.stock[b]-=6;
@@ -2356,15 +2517,13 @@ const Life=(()=>{
     const guest=special?s.pick:6+(s.served+r.night-1)%reviews.length;
     const total=profile.reward+tip;
     const stars=special?5:guest===7?2:Math.min(5,starsFor(r)+2);
-    for(let i=0;i<3;i++)pet(i);
-    s.served=Math.min(1e10,s.served+1);s.income=Math.min(1e13,s.income+total);
-    s.ledger.unshift([r.night,guest,stars,total,tip]);s.ledger.length=Math.min(6,s.ledger.length);
+    record(guest,stars,total,tip);
     profile.coins=Math.min(1e12-1,profile.coins+tip);
   }
-  const comment=k=>k<6?guests[k][4]:reviews[k-6];
-  const diner=k=>k<6?guests[k][0]:'街坊';
+  const comment=k=>k>=12?guests[k-12][4]:k<6?guests[k][4]:reviews[k-6];
+  const diner=k=>k>=12?guests[k-12][0]:k<6?guests[k][0]:'街坊';
   function summary(){
-    const row=state().ledger[0];
+    const row=state().ledger.find(entry=>entry[1]<12);
     if(!row||row[0]!==profile.run.night)return '';
     const [,k,rating,total,tip]=row;
     return '<div class="life-bill"><b>'+diner(k)+' '+('★'.repeat(rating))+'　营业额 '+total+'</b>'+
@@ -2468,22 +2627,23 @@ const Life=(()=>{
   }
   function secretTab(){
     const s=state();
-    return '<b>邀请熟客　·　私房菜 '+s.tasted.filter(Boolean).length+' / 6</b>'+
-      '<small>主线消除的食材会存一份到后厨。选一位客人，出餐时食材够就自动加菜，首次得 18 金币，之后每次得 8 金币。</small>'+
+    const auto=!expansion.kitchen||expansion.kitchen.auto;
+    return '<div class="row"><b>私房菜 '+s.tasted.filter(Boolean).length+' / 6</b>'+btn('ktAuto','自动加菜 · '+(auto?'开':'关'),auto?'mint':'',locked())+'</div>'+
+      '<small>消除和赶海共用同一份库存。'+(auto?'主线过关时材料够就加菜，首次赚 18 金币，之后每次赚 8 金币。':'已为手动做菜留料。主线过关时不再扣除食材。')+'</small>'+
       '<div class="life-menu">'+guests.map(([who,dish,a,b],i)=>btn('lfPick:'+i,
         '<b>'+(s.pick===i?'✓ ':'')+who+'</b><small>'+(s.tasted[i]?dish:'隐藏菜谱')+'</small><span>'+foodIcon(a)+s.stock[a]+'/8 '+foodIcon(b)+s.stock[b]+'/6</span>',s.pick===i?'mint':s.tasted[i]?'gold':'',locked())).join('')+'</div>';
   }
   function ledgerTab(){
     const s=state();
-    return '<b>累计出餐 '+s.served+' 单　营业额 '+s.income+' 金币</b><small>从本次更新起，记下主线餐费、加菜和店铺收益，最近六单在这里。</small>'+
-      (s.ledger.length?s.ledger.map(([n,k,stars,total])=>'<div class="life-bill"><b>'+badge(n)+' · '+diner(k)+'　'+('★'.repeat(stars))+'　＋'+total+'</b>'+
-        (k<6?'<br>加菜 · '+guests[k][1]:'')+'<br>'+comment(k)+'</div>').join(''):'<p>还没收到评价。先去卖一份夜宵吧！</p>');
+    return '<b>累计出餐 '+s.served+' 单　营业额 '+s.income+' 金币</b><small>最近六单 · 主线订单和亲手做的菜都记在这里。</small>'+
+      (s.ledger.length?s.ledger.map(([n,k,stars,total])=>'<div class="life-bill"><b>'+(k>=12?'小灶':badge(n))+' · '+diner(k)+'　'+('★'.repeat(stars))+'　＋'+total+'</b>'+
+        (k>=12?'<br>手作 · '+guests[k-12][1]:k<6?'<br>加菜 · '+guests[k][1]:'')+'<br>'+comment(k)+'</div>').join(''):'<p>还没收到评价。先去卖一份夜宵吧！</p>');
   }
   function open(tab=0){
     const s=state();
-    showPanel(shops[s.rank]+' · '+profile.coins+' 金币',front()+
-      '<div class="life-tabs">'+['装修','帮手','私房菜','账本'].map((name,i)=>btn('lfTab:'+i,name,i===tab?'mint':'')).join('')+'</div>'+
-      [shopTab,staffTab,secretTab,ledgerTab][tab]()+
+    showPanel(shops[s.rank]+' · '+profile.coins+' 金币','<div class="lf-frontage">'+front()+Kitchen.entry()+'</div>'+
+      '<div class="lf-desk"><div class="life-tabs">'+['装修','帮手','私房菜','账本'].map((name,i)=>btn('lfTab:'+i,name,i===tab?'mint':'')).join('')+'</div>'+
+      [shopTab,staffTab,secretTab,ledgerTab][tab]()+'</div>'+
       '<div class="row">'+btn('house','猫咪小屋')+btn('book','主线食谱')+'</div>');
     drawFront();
     if(tab===0)$('life-name').value=s.name;
@@ -2517,7 +2677,7 @@ const Life=(()=>{
     lfGift:i=>{if(earned(i)&&!locked()){const s=state();s.gifts[i]=!s.gifts[i];save();draw();House.open(i);}},
     lfWeather:()=>{if(!locked()){const s=state();s.weather=(s.weather+1)%3;save();House.open(3);}}
   };
-  return {open,handlers,defaults,valid,decorate,settle,summary,pet,shown,earned,clock,weatherNames};
+  return {open,handlers,defaults,valid,decorate,settle,summary,pet,shown,earned,clock,weatherNames,recipe,record};
 })();
 
 // Small, local aggregates only. No identity, play log or network requests.
@@ -3164,14 +3324,691 @@ const Rivals=(()=>{
   return {open,handlers,defaults,valid,active,exit,finish,settle,decorate,blocked,hint,info,titles,face};
 })();
 
+// Six regulars, in the order of the shop's special dishes.
+const Diners=(()=>{
+  const ink='#321d35',milk='#fff4d8',white='#fffdf1',pink='#ff9293',gold='#ffd358',
+    red='#dd4350',blue='#395082',mint='#5dccb7',lilac='#ac8cee',orange='#ef873c';
+  function face(id,happy=false){
+    const [fur,shadow,coat]=[
+      ['#b3bee5','#777dac',red],['#f0ac64','#a0593f',gold],
+      [white,'#f0bdb5',mint],['#efb281','#bd6d55',lilac],
+      [white,'#acafcc','#33a2ac'],['#78bec8','#47758d',blue]
+    ][id];
+    let svg='';
+    const r=(x,y,w,h,c=ink)=>{svg+='<path fill="'+c+'" d="M'+x+' '+y+'h'+w+'v'+h+'h-'+w+'z"/>';};
+    const pair=(x,y,w,h,c)=>{r(x,y,w,h,c);r(32-x-w,y,w,h,c);};
+    const box=(x,y,w,h,c=ink,k=2)=>{r(x+k,y,w-2*k,h,c);r(x,y+k,w,h-2*k,c);};
+    const patch=(x,y,w,h,c)=>{box(x,y,w,h);box(x+1,y+1,w-2,h-2,c,1);};
+    // Collar, ears and cheek shading.
+    box(4,24,24,8);box(6,25,20,7,coat);r(5,31,22,1);
+    pair(8,29,6,1,milk);r(14,29,4,2,ink);r(15,29,2,2,gold);
+    if(id===2||id===4){
+      const h=id===2?15:10;
+      for(const x of [5,20]){
+        patch(x,id===2?0:1,7,h,id===2?white:ink);
+        if(id===2)r(x+2,3,3,9,pink);
+        else r(x+2,3,3,3,'#865264');
+      }
+    }
+    box(3,8,26,20,ink,4);box(2,14,28,12);
+    box(4,9,24,18,shadow,3);box(3,15,26,10,shadow);
+    box(5,9,22,16,fur,3);box(4,15,24,9,fur);
+    if(id===0||id===1)box(8,19,16,8,milk);
+    if(id===0){
+      pair(6,13,7,8,white);pair(5,19,2,2,white);
+      patch(5,3,22,9,red);r(9,2,14,1);r(9,3,14,2,red);
+      pair(7,5,2,2,'#ff8a69');
+      patch(3,9,26,5,'#ab2751');
+      r(11,4,10,6,ink);r(12,5,8,4,white);
+      pair(12,5,2,1,red);pair(14,6,2,1,red);
+    }
+    if(id===1){
+      for(const x of [0,25]){
+        patch(x,10,7,14,'#79444a');r(x+2,12,3,6,shadow);
+      }
+      patch(5,4,22,9,gold);patch(9,1,14,7,orange);
+      pair(6,8,3,2);pair(12,8,3,2);pair(9,10,3,2);r(15,10,2,2);
+      r(7,12,18,2);r(10,12,12,1,'#945051');
+      r(11,3,10,2,milk);
+    }
+    if(id===2){
+      pair(8,10,2,2,pink);
+      patch(17,9,14,6,'#379571');r(24,6,4,6,ink);r(25,7,2,5,mint);
+      patch(19,6,9,9,'#b03357');r(21,5,5,11,ink);r(18,8,11,5,ink);
+      for(const [x,y] of [[20,7],[24,7],[20,11],[24,11]])r(x,y,3,3,'#ef5482');
+      r(22,6,3,9,pink);r(19,9,9,3,pink);r(22,9,3,3,gold);r(22,9,1,1,white);
+      pair(8,29,2,2,'#227973');
+    }
+    if(id===3){
+      pair(0,13,5,6);pair(1,14,4,4,pink);
+      for(const [x,y] of [[2,6],[20,6],[6,3],[16,3],[11,1]])patch(x,y,10,10,milk);
+      box(5,7,22,6,white);box(11,8,10,7,white);
+      r(11,11,2,3,'#d7cafa');r(13,14,6,1,'#d7cafa');
+      r(23,4,3,10,ink);r(20,7,9,4);r(24,5,1,8,gold);r(21,8,7,2,gold);
+      r(23,7,3,4,gold);r(24,8,1,1,white);
+      patch(4,25,24,7,lilac);r(9,27,11,1,'#efd7fb');r(18,29,6,1,'#7449a9');
+    }
+    if(id===4){
+      for(const x of [6,18])box(x,14,8,8,'#786888',1);
+      patch(3,6,26,7,'#ed4887');r(7,8,18,1,pink);
+      for(const x of [0,26]){
+        patch(x,12,6,12,'#ed4887');r(x+2,15,2,5,gold);
+      }
+      r(15,5,5,2);r(15,7,2,4);r(12,9,4,3);
+    }
+    if(id===5){
+      patch(3,3,26,9,white);r(8,1,16,2);r(8,3,16,2,white);pair(6,5,1,3,'#99b6e0');
+      r(5,9,22,3,blue);box(7,11,18,4);r(10,12,12,1,blue);
+      box(12,3,8,8,blue,1);r(13,5,5,4,gold);r(15,4,4,3,blue);
+      pair(5,20,9,5,milk);pair(8,24,3,5);pair(9,23,1,5,white);
+    }
+    pair(6,21,4,2,pink);
+    if(happy){
+      pair(8,16,4,2);pair(7,18,2,2);pair(11,18,2,2);
+      r(13,22,6,3);r(14,24,4,2);r(15,24,2,1,pink);
+    }else{
+      pair(8,16,4,5);pair(8,16,2,2,white);pair(10,19,1,1,'#b26f75');
+      pair(13,23,2,1);r(15,21,2,2);
+    }
+    if(id===0){box(12,19,8,5,ink,1);r(13,20,6,2,gold);r(14,22,4,1,orange);}
+    else{r(14,20,4,2);r(15,20,2,1,id===2?pink:'#915d65');}
+    return '<svg class="kt-guest" viewBox="0 0 32 32" shape-rendering="crispEdges" aria-hidden="true">'+svg+'</svg>';
+  }
+  return {face};
+})();
+
+// One tide is replayable from its route. Invalid or edited baskets can't be redeemed.
+const Tide=(()=>{
+  const dock=17;
+  const here=t=>t.path.length?t.path[t.path.length-1]:dock;
+  const fuel=t=>(t.cat===1?8:6)-t.path.length;
+  const near=(a,b)=>Math.abs(a%5-b%5)+Math.abs(Math.floor(a/5)-Math.floor(b/5))===1;
+  const state=()=>expansion.kitchen;
+  const cast=['头两网各多捞一份食材','多走两格，能跑得更远','每瓶金色香料都翻倍'];
+  const tides=['珊瑚浅滩','风铃湾','白帆港'];
+  const range=(n,max)=>Number.isInteger(n)&&n>=0&&n<=max;
+  // Keep charts in the seed so later sales never change a saved outing.
+  const charts=[
+    [16,11],[18,13],[16,11,10],[18,13,14],
+    [12,7,6],[12,7,8],[16,15,10,5],[18,19,14,9],
+    [12,7,2,1],[12,7,2,3],[12,13,8,9],[12,11,6,5]
+  ];
+  const course=t=>t.seed<65536?[12,t.seed%2?11:13]:charts[t.seed%charts.length];
+  function spots(t){
+    const {a,b}=Kitchen.recipe(t.dish);
+    let seed=t.seed;
+    const roll=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return Math.floor(seed/4294967296*n);};
+    const grid=Array.from({length:20},()=>[roll(6),1+roll(2)]);
+    grid[dock]=null;
+    if(t.seed>=65536){
+      const route=course(t);
+      grid[route[0]]=[a,3];
+      grid[route[route.length-1]]=[b,2];
+      const free=i=>i!==dock&&!route.includes(i);
+      const beside=grid.map((_,i)=>i).filter(i=>free(i)&&near(i,route[0]));
+      grid[beside[roll(beside.length)]]=[6,1];
+      const corners=[0,4,15,19].filter(i=>free(i)&&grid[i][0]!==6);
+      grid[corners[roll(corners.length)]]=[roll(6),4];
+      grid[[2,1,3].find(free)]=[6,1];
+      return grid;
+    }
+    // Retain the tutorial's original two-step route and random draw order.
+    grid[12]=[a,3];
+    const second=t.seed%2?11:13;
+    grid[second]=[b,2];
+    grid[24-second]=[6,1];
+    grid[roll(5)]=[6,1];
+    grid[16]=[roll(2)?b:a,2];
+    grid[18]=[grid[16][0]===a?b:a,2];
+    return grid;
+  }
+  function guide(t,dish){
+    const route=course(t),n=t.path.length;
+    if(t.bag[dish.a]>=3&&t.bag[dish.b]>=2)return -1;
+    if(n<route.length&&t.path.every((i,j)=>i===route[j]))return route[n];
+    // Reroute after a detour to a spice bottle or supply crate.
+    const goal=t.bag[dish.a]<3?route[0]:route[route.length-1],pos=here(t);
+    return pos%5===goal%5?pos+5*Math.sign(goal-pos):pos+Math.sign(goal%5-pos%5);
+  }
+  function catchAt(t,grid){
+    const bag=Array(6).fill(0);
+    let spice=0,bonus=t.cat===0?2:0;
+    for(const i of t.path){
+      if(!grid[i])continue;
+      const [id,n]=grid[i];
+      if(id===6)spice+=t.cat===2?2:1;
+      else{
+        bag[id]+=n+(bonus>0?1:0);
+        if(bonus)bonus--;
+      }
+      grid[i]=null;
+    }
+    return {bag,spice};
+  }
+  function valid(t){
+    if(!t||typeof t!=='object'||Object.keys(t).length!==6||!range(t.seed,131071)||!range(t.cat,2)||!range(t.dish,5)||
+       !Array.isArray(t.path)||fuel(t)<0||!Array.isArray(t.bag)||t.bag.length!==6||!range(t.spice,9))return false;
+    for(let j=0;j<t.path.length;j++)if(!range(t.path[j],19)||!near(j?t.path[j-1]:dock,t.path[j]))return false;
+    const check=catchAt(t,spots(t));
+    return t.spice===check.spice&&check.bag.every((v,i)=>v===t.bag[i]);
+  }
+  // Small canvas is redrawn only after a tap. The map uses a 36-pixel stride.
+  function coast(t){
+    const c=$('td-sea').getContext('2d'),h=t?174:62,sky=t?t.seed%3:0;
+    const box=(x,y,w,d,col)=>{c.fillStyle=col;c.fillRect(x,y,w,d);};
+    const ink='#232a4d',cream='#fff1b8',mist='#c5f8ed',gold='#ffc03f',red='#df4b31';
+    const water=['#1383aa','#206c9f','#236a9a'][sky],dawn=['#76cbf3','#fe9b7b','#a399ed'][sky];
+    box(0,0,180,h,dawn);box(0,13,180,14,'#ffd09c');box(0,20,180,7,cream);
+    const sun=[116,78,63][sky];
+    box(sun-6,6,12,16,cream);box(sun-8,8,16,12,cream);
+    box(sun-5,8,10,12,'#fffdec');box(sun-6,10,12,8,'#fffdec');
+    for(const [x,y] of [[-4,5],[60,8],[143,3],[88,15]]){
+      box(x,y+2,24,2,'#ffdebc');box(x+5,y,9,3,'#fff5db');box(x+12,y+1,7,2,'#fff5db');
+    }
+    for(let x=0;x<180;x+=4){
+      const top=18+Math.round(3*Math.sin(x/9)+2*Math.sin(x/4));
+      box(x,top,4,28-top,'#8585ae');box(x,top+4,4,27-top,'#50688e');
+    }
+    box(0,26,180,h-26,water);
+    for(let j=0;j<7;j++)box(sun-6+j%3*3,26+j*2,12-j,1,cream);
+    for(const [x,y] of [[41,9],[49,5],[96,7],[128,12]]){
+      box(x,y,2,1,ink);box(x+2,y+1,2,1,ink);box(x+4,y,2,1,ink);
+    }
+    for(const x of [-3,9,24,152,163,177]){
+      box(x,20,11,5,'#36516c');box(x-2,22,15,4,ink);box(x-1,19,11,2,'#469985');box(x+1,16,7,4,'#398174');
+      box(x+3,16,6,1,'#a8d875');box(x-2,26,16,1,mist);
+    }
+    box(13,8,10,17,ink);box(14,10,8,14,cream);box(15,11,3,12,'#fff');box(14,15,8,4,red);
+    box(12,7,12,2,ink);box(14,3,8,5,ink);box(16,4,4,3,gold);box(13,2,10,2,red);box(16,0,4,2,red);
+    for(const x of [139,157]){
+      box(x,16,3,9,ink);box(x-4,17,11,6,'#ebb77b');box(x-5,16,13,2,ink);
+      box(x-3,14,9,3,red);box(x,13,4,2,red);box(x-2,19,3,3,ink);box(x+3,19,2,2,'#fff4cb');
+    }
+    box(131,23,37,2,ink);box(131,22,37,1,'#d87f46');
+    for(let x=0;x<180;x+=4){
+      const slope=7+Math.round(4*Math.cos(x/10));
+      for(const edge of [0,1]){
+        const width=slope+(edge?x%5:0);
+        const y=edge?h-width:27;
+        box(x,y,4,width,'#339fba');
+      }
+    }
+    if(t)for(let y=34;y<h;y+=4){
+      for(const right of [true,false]){
+        const w=15+Math.round(9*Math.sin(y/17+(right?3:0)));
+        for(const [r,color] of [[w+10,'#179abc'],[w,'#25beb8'],[w-9,'#a4f2d4'],[w-12,'#ffd77c'],[w-16,'#de974c']]){
+          if(r>0)box(right?180-r:0,y,r,4,color);
+        }
+      }
+    }
+    for(let i=0;i<(t?141:36);i++){
+      const x=(i*67+17)%178,y=28+(i*31+Math.floor(i/8)*5)%(h-28);
+      box(x,y,1+i%6,1,i%3?'#75d9d6':'#c6ffff');
+      if(i%7===0)box(x+2,y-1,1,3,'#b0ebef');
+    }
+    if(!t)return;
+    for(let i=0;i<20;i++){
+      const x=i%5*36+18,y=48+36*Math.floor(i/5);
+      for(let j=12;j<=24;j+=4){
+        if(i%5<4)box(x+j,y,2,1,'#86dddf');
+        if(i<15)box(x,y+j,1,2,'#86dddf');
+      }
+    }
+    for(const i of [dock,...t.path]){
+      const x=i%5*36+18,y=48+36*Math.floor(i/5);
+      box(x-6,y-1,12,3,'#1a618a');box(x-4,y,8,1,'#8ef0de');
+      box(x-3,y-2,6,1,cream);
+    }
+  }
+  const spice='<svg class="td-spice" aria-label="金色香料" viewBox="0 0 20 20">'+
+    '<path fill="#5e303b" d="M7 0h6v5h2v2h2v2h1v8h-2v2H4v-2H2V9h1V7h2V5h2z"/>'+
+    '<path fill="#ffd069" d="M8 1h4v2H8zm0 3h4v3h2v2h2v7h-2v1H6v-1H4V9h2V7h2z"/>'+
+    '<path fill="#ee7630" d="M5 10h10v5H5z"/><path fill="#fff7ce" d="M9 8h2v3h2v2h-2v2H9v-2H7v-2h2zM5 7h2v3H5zM14 1h2v2h2v1h-2v2h-1V4h-2V3h1z"/></svg>';
+  const food=id=>id===6?spice:foodIcon(id);
+  const harbor=h=>'<canvas id="td-sea" width="180" height="'+h+'" aria-hidden="true"></canvas>';
+  function start(){
+    const k=state();
+    if(k.trip)return open();
+    const dish=Kitchen.recipe(k.target);
+    showPanel('赶海 · 选领队','<div class="td-harbor">'+harbor(62)+'<div class="td-party">'+[0,1,2].map(portrait).join('')+'</div></div>'+
+      '<div class="td-line"><b>'+dish.name+'</b><span>备料 '+food(dish.a)+'×3 '+food(dish.b)+'×2</span></div>'+
+      '<small>点一位领队出海。沿途捞鲜货、开补给箱，返航时全部带回。</small>'+
+      cast.map((line,i)=>btn('tdCrew:'+i,portrait(i)+'<span><b>'+profile.names[i]+'</b><small>'+line+'</small></span><em>出海 ›</em>','td-crew',Kitchen.locked())).join('')+
+      btn('kitchen','回厨房','mint'));
+    coast(null);
+  }
+  function crew(i){
+    if(!range(i,2)||Kitchen.locked()||!state()||state().pan||state().trip)return;
+    const seed=Math.floor(Math.random()*65536)+(state().orders.some(Boolean)?65536:0);
+    state().trip={cat:i,dish:state().target,seed,path:[],bag:Array(6).fill(0),spice:0};
+    save();sound('cat',i);open();
+  }
+  function open(last){
+    const t=state().trip;
+    if(!t)return start();
+    const at=here(t),g=spots(t),dish=Kitchen.recipe(t.dish);
+    catchAt(t,g);
+    const enough=t.bag[dish.a]>=3&&t.bag[dish.b]>=2;
+    const hint=guide(t,dish);
+    const board=g.map((node,i)=>{
+      const active=near(at,i)&&fuel(t)>0&&!Kitchen.locked();
+      const [id,n]=node||[-1,0],boat=i===at;
+      const label=boat?profile.names[t.cat]+'的小船':node?(id===6?'金色香料':foods[id])+' × '+n:'空海面';
+      const icon=boat?'<span class="td-boat">'+portrait(t.cat)+'</span>':
+        node?'<span class="td-catch">'+food(id)+([1,3,4,5].includes(id)?'<i class="td-box"></i>':'')+'<em>×'+n+'</em></span>':'';
+      const style='td-tile'+(i===hint?' td-goal':'')+(id===6?' td-rare':'')+(active?' td-near':'');
+      return '<button type="button" class="'+style+'" data-act="tdSail:'+i+'" aria-label="'+label+'" title="'+label+'"'+(active?'':' disabled')+'>'+icon+'</button>';
+    }).join('');
+    const note=!fuel(t)?'体力用完啦，带上收获免费返航。':
+      enough?'食材齐了！可继续寻宝，也可以返航。':'点船边亮圈前进，金圈会指向食材。';
+    const goalLine=(id,need)=>food(id)+t.bag[id]+'/'+need;
+    const bag=t.bag.concat(t.spice).map((n,i)=>'<span class="'+(n?'':'td-empty')+'">'+food(i)+n+'</span>').join('');
+    showPanel('赶海 · '+tides[t.seed%3],
+      '<div class="td-route"><div class="td-line"><b>'+dish.name+'</b><span>'+goalLine(dish.a,3)+'　'+goalLine(dish.b,2)+'</span></div>'+
+      '<div class="td-ocean">'+harbor(174)+'<div class="td-grid">'+board+'</div></div>'+
+      '<div class="td-line"><b>体力 '+fuel(t)+' / '+(t.cat===1?8:6)+'</b><span id="td-log" role="status"></span></div>'+
+      '<div class="td-bag">'+bag+'</div><small>'+note+'</small>'+
+      '<div class="row">'+btn('kitchen','暂存返回')+btn('ktLand','返航带回','gold',!t.path.length||Kitchen.locked())+'</div></div>');
+    coast(t);
+    $('td-log').textContent=last?last.note:profile.names[t.cat]+'　'+cast[t.cat];
+    if(last){
+      const vessel=$('details').querySelector('.td-boat');
+      const dx=last.from%5-at%5,dy=Math.floor(last.from/5)-Math.floor(at/5);
+      motion(vessel,[{transform:'translate('+dx*100+'%,'+dy*100+'%)'},{transform:'translateY(-6%)',offset:.77},{transform:'none'}],225);
+    }
+  }
+  function sail(i){
+    const t=state().trip;
+    if(!t||Kitchen.locked()||!range(i,19)||!fuel(t)||!near(here(t),i))return;
+    const from=here(t);
+    t.path.push(i);
+    const haul=catchAt(t,spots(t));
+    const foodId=haul.bag.findIndex((n,id)=>n>t.bag[id]);
+    const note=foodId>=0?foods[foodId]+' ＋'+(haul.bag[foodId]-t.bag[foodId]):
+      haul.spice>t.spice?'金色香料 ＋'+(haul.spice-t.spice):'划过浅湾';
+    if(foodId>=0)sound('collect',0,[foodId]);
+    else if(haul.spice>t.spice)sound('buy');
+    Object.assign(t,haul);save();open({from,note});
+  }
+  return {start,open,valid,handlers:{tdCrew:crew,tdSail:sail}};
+})();
+
+// Batch state is portable. The optional moving needle belongs only to this dialog.
+const Pan=(()=>{
+  const methods=[
+    ['切银鱼','捏饭团','0110','炙饭团',60,0],
+    ['剥虾仁','打蛋液','1011','卷厚蛋',40,1],
+    ['切青蔬','打蛋液','0011','煎蛋皮',50,2],
+    ['剥葡萄','挑虾线','1010','收果汁',30,0],
+    ['切青蔬','划鱼排','1100','煎鱼排',80,1],
+    ['揉米团','压葡萄','0101','蒸米糕',70,2]
+  ];
+  const garnishes=['香叶','柠檬','红果'];
+  const ink='#341f39',cream='#fff6cb',white='#fffdf0',gold='#ffb426',orange='#e06429';
+  const red='#bf343b',green='#21805b',lime='#ace94b',purple='#73369b';
+  const svg=(w,h,art,cls='')=>'<svg class="'+cls+'" viewBox="0 0 '+w+' '+h+'" aria-hidden="true">'+art+'</svg>';
+  const path=(d,c)=>'<path fill="'+c+'" d="'+d+'"/>';
+  const rect=(x,y,w,h,c)=>path('M'+x+' '+y+'h'+w+'v'+h+'h-'+w+'z',c);
+  const group=(x,y,art)=>'<g transform="translate('+x+' '+y+')">'+art+'</g>';
+  const sprig=path('M1 2h4v2h2v4H4V6H1zM8 3h2V1h4v4h-2v2H8z',green)+path('M2 2h3v2H2zM9 3h2V1h2v3H9z',lime);
+  const citrus=path('M1 1h13v3h-2v2h-2v2H4V6H2z',orange)+path('M2 1h11v2h-2v2H9v1H5V4H3z',gold)+path('M6 1h2v3H6zM1 0h13v1H1z',cream);
+  const rings=path('M1 2h2V0h4v2h2v3H7v2H3V5H1zM9 4h5v4H9z',red)+path('M3 2h4v3H3zM10 5h2v2h-2z',cream);
+  const topping=id=>[sprig,citrus,rings][id];
+  const plate=path('M9 18h30v2h5v3h3v7h-3v3h-4v2h-5v2H13v-2H8v-2H4v-3H1v-7h3v-3h5z',ink)+
+    path('M9 20h30v2h4v2h2v5h-3v2h-4v2h-5v2H15v-2h-5v-2H6v-2H3v-5h2v-2h4z','#62c1c4')+
+    path('M9 20h30v2h4v2h2v3h-3v2h-4v2H10v-2H6v-2H3v-3h2v-2h4z',white)+rect(10,25,28,4,'#d8b4a5');
+  const rice=path('M1 15h1v-4h2V8h2V5h2V2h2V0h6v2h2v4h2v4h2v4h1v7h-2v2H3v-2H1z',ink)+
+    path('M3 15h1v-4h2V8h2V5h2V2h5v2h2v4h2v4h1v4h1v5H3z',white)+
+    path('M5 14h3v2H5zM16 10h2v2h-2zM4 18h16v3H4zM9 6h2v2H9z','#e9bd9a')+
+    rect(8,14,8,8,ink)+rect(10,15,2,6,'#3d6b56')+rect(10,8,5,3,'#6794ac')+rect(9,7,2,2,'#2b5683');
+  const prawn=path('M1 5h2V3h3V1h6v2h3v3h2v5h-2v2h-4v-2H8V9H4v3H0V8h1z',red)+
+    path('M3 5h3V3h5v2h3v2h1v3h-3V8H8V7H3z','#ff8645')+
+    path('M4 5h2v2H4zM8 3h2v4H8zM12 5h2v3h-2z',cream);
+  const berry=path('M0 2h2V0h4v2h2v4H6v2H2V6H0z','#542475')+rect(1,2,5,4,'#bc62da')+rect(2,1,3,2,'#f5baff');
+  const roll=path('M0 4h4V2h5V0h15v2h2v10h-4v2H0z',ink)+
+    path('M2 5h4V3h4V2h13v1h1v8h-4v1H2z',gold)+rect(2,6,17,6,orange)+rect(3,7,14,4,'#ffde54')+
+    rect(7,8,9,2,'#ee8141')+rect(5,4,15,1,cream);
+  const entrees=[
+    group(4,4,rice)+group(20,7,rice)+group(16,1,sprig),
+    group(7,7,roll)+group(14,16,roll)+group(18,2,prawn)+group(3,21,sprig),
+    group(2,8,sprig)+group(32,8,sprig)+path('M4 20h2v-4h4v-4h5V9h16v2h6v3h4v4h2v8h-5v2H8v-2H4z',ink)+
+      path('M6 19h3v-4h5v-3h5v-1h11v2h5v2h4v4h2v6H6z',gold)+rect(12,16,24,5,'#ffde48')+
+      path('M7 21h4v2h11v1h18v2H8z',orange)+path('M11 18h3v-3h6v2h4v2h3v-3h4v-2h5v3h-4v2h-3v3h-6v-2h-5v-2h-3v2h-4z',red)+
+      group(16,4,sprig),
+    group(5,7,sprig)+group(16,3,berry)+group(23,6,berry)+group(8,12,prawn)+group(24,9,prawn)+
+      group(11,20,berry)+group(16,15,berry)+group(31,19,berry)+group(19,16,prawn),
+    group(5,10,sprig)+group(24,6,sprig)+path('M5 18h4v-4h9v-3h16v2h5v3h3v7h-4v3h-7v2H9v-2H5z',ink)+
+      path('M7 19h3v-3h10v-3h13v2h5v2h2v5h-4v2h-7v2H7z','#ac4734')+
+      path('M7 19h4v-3h10v-3h11v2h5v2h2v3h-5v2h-9v1H9z','#ff8c53')+
+      [11,19,27].map((x,i)=>group(x,17-i*2,path('M0 0h3v2h2v2h2v2H4V4H2V2H0z','#6d3433'))).join('')+group(30,22,citrus),
+    path('M8 15h3v-3h5V9h17v2h4v2h3v13h-4v2H12v-2H8z',ink)+rect(10,15,28,11,purple)+
+      rect(10,20,28,3,cream)+path('M10 15h3v-3h6v-1h13v2h4v2h2v2h-5v2H14v-2h-4z','#e39bf0')+
+      group(13,6,berry)+group(20,2,berry)+group(24,7,berry)+group(28,2,sprig)+rect(15,23,2,3,'#e194ff')
+  ];
+  const dish=id=>svg(48,40,plate+entrees[id],'pn-dish');
+
+  // A miniature harbor kitchen. All scenery stays static between player actions.
+  function backdrop(){
+    let wall=rect(0,0,200,92,'#6c3645');
+    for(let y=1;y<56;y+=9)for(let x=y%2?-6:0;x<200;x+=13)wall+=rect(x,y,12,8,(x+y)%3?'#ae5444':'#bf6450');
+    const window=rect(49,0,102,59,ink)+rect(51,0,98,57,'#493068')+rect(53,0,94,53,'#30366b')+
+      rect(53,17,94,23,'#565393')+rect(53,32,94,17,'#257885')+
+      path('M126 6h8v2h3v9h-3v2h-8v-2h-3V8h3z',cream)+
+      path('M62 10h1v4h-1zM61 11h3v1h-3zM75 17h1v2h-1zM81 7h2v2h-2zM115 10h2v1h-2zM143 4h1v2h-1z',cream)+
+      path('M53 34V24h5v-3h6v5h5v-8h4v5h6v7h40v-6h6v5h9v-4h9v-5h4v14z','#382344')+
+      path('M56 26h2v2h-2zM60 29h4v2h-4zM70 25h1v3h-1zM74 26h2v2h-2zM135 29h4v2h-4zM142 27h2v1h-2z',gold)+
+      path('M60 35h9v1h-9zM72 39h8v1h-8zM120 35h12v1h-12zM126 38h4v1h-4zM60 42h7v1h-7z','#73d3cd');
+    const bottle=(x,y,c)=>group(x,y,rect(3,0,5,5,ink)+rect(0,4,11,14,ink)+rect(1,5,9,12,c)+rect(2,7,7,5,cream)+rect(4,8,3,3,red)+rect(1,5,2,2,white));
+    const veg=group(159,12,sprig)+group(169,11,sprig)+rect(160,18,19,10,ink)+rect(162,19,15,8,orange)+rect(164,21,4,3,gold);
+    const racks=rect(0,28,49,5,ink)+rect(0,28,48,2,'#f8a762')+rect(151,28,49,5,ink)+rect(152,28,48,2,'#f8a762')+
+      bottle(4,10,red)+bottle(18,10,green)+bottle(31,10,orange)+veg+bottle(184,10,purple)+
+      rect(19,32,3,9,ink)+path('M14 40h13v3h3v9H11v-9h3z',ink)+rect(14,42,12,9,'#534054')+rect(15,44,2,5,'#ad8392')+
+      rect(36,32,2,10,ink)+rect(33,40,8,12,ink)+rect(34,42,6,6,'#b4b7ba')+
+      rect(171,42,18,10,ink)+rect(173,43,14,2,'#85d6cb')+rect(173,47,14,2,'#85d6cb');
+    let counter=rect(0,50,200,42,ink)+rect(0,52,200,35,'#e68b49')+rect(0,52,200,2,'#ffcb78')+rect(0,83,200,4,'#af4e3e');
+    for(let y=59;y<83;y+=8)counter+=rect(0,y,200,1,'#b85b3b')+rect((y*3)%71,y-3,18,1,'#ffb365')+rect(131+y%29,y-3,23,1,'#ffc06f');
+    return svg(200,90,wall+window+racks+counter+bottle(11,47,'#733c29')+bottle(24,50,gold)+group(171,63,sprig)+group(165,66,citrus),'pn-kitchen');
+  }
+  const kitchen=backdrop();
+  const board=svg(90,28,rect(2,3,77,25,ink)+rect(77,10,13,11,ink)+rect(4,5,73,18,'#ffca77')+
+    rect(4,23,73,3,'#b66937')+rect(77,12,11,6,'#f6a855')+rect(83,13,3,3,ink)+rect(12,9,11,1,'#e79640')+rect(39,18,16,1,'#e79640'),'pn-tray');
+  const wok=svg(90,34,rect(1,25,71,9,ink)+rect(3,26,67,5,'#5c4558')+rect(13,29,19,2,orange)+
+    path('M9 27v-8h2v-5h3v3h5v-6h5v9h4v-6h3V6h6v8h3v6h4v-9h5v4h4v-5h4v8h4v9z',red)+
+    path('M12 26v-5h4v3h4v-6h4v3h6v-5h7v3h5v4h4v-7h5v6h6v4z',gold)+
+    path('M3 4h58V2h24v5H62v4h-5v4h-6v4H15v-4H9v-4H5z',ink)+
+    path('M7 6h51v4h-5v4h-6v2H17v-3h-5v-3H7z','#76546a')+rect(9,6,47,2,'#d4978a')+rect(67,2,20,4,orange),'pn-wok');
+
+  const state=()=>expansion.kitchen.pan;
+  const int=(n,max)=>Number.isInteger(n)&&n>=0&&n<=max;
+  const inZone=p=>Math.abs(p.heat-methods[p.id][4])<=10;
+  const stars=p=>1+Number(inZone(p))+Number(p.plate===methods[p.id][5]);
+  function valid(p){
+    if(!p||Object.keys(p).length!==6||!int(p.id,5)||typeof p.spiced!=='boolean'||
+      !int(p.step,6)||!int(p.heat,100)||p.step<4&&p.heat!==0)return false;
+    return p.step===6?int(p.plate,2)&&p.quality===stars(p):p.plate===-1&&p.quality===0;
+  }
+  const phase=p=>p.step<4?0:p.step-3;
+  function scene(p){
+    const recipe=Kitchen.recipe(p.id),stage=phase(p),chef=p.id%3;
+    const action=stage===0?methods[p.id][2][p.step]:null;
+    const work=stage<2?(stage?wok:board)+'<div class="pn-food">'+foodIcon(recipe.a)+foodIcon(recipe.b)+'</div>':
+      dish(p.id)+(p.plate<0?'':svg(15,9,topping(p.plate),'pn-finish'));
+    return '<div class="pn-scene pn-s'+stage+'">'+kitchen+'<b class="pn-chef">'+profile.names[chef]+' 掌勺</b>'+
+      (p.spiced?'<b class="pn-spice">✦ 金色香料</b>':'')+
+      '<span class="portrait" data-pose="'+(p.quality?'happy':action==='1'?'paw':'cats')+'" style="--id:'+chef+'"></span>'+
+      '<div id="pn-work">'+work+'</div></div>';
+  }
+  function prep(p){
+    const [a,b,pattern]=methods[p.id],r=Kitchen.recipe(p.id);
+    const clues=Array.from(pattern,(part,i)=>'<span class="'+(i===p.step?'pn-now':i<p.step?'pn-done':'')+'">'+
+      (i<p.step?'✓':foodIcon(part==='0'?r.a:r.b))+'</span>').join('');
+    return '<div class="pn-clues"><b>依次备料</b>'+clues+'</div><div class="row">'+
+      [a,b].map((label,i)=>btn('pnPrep:'+i,foodIcon(i?r.b:r.a)+label,Number(pattern[p.step])===i?'gold pn-next':'')).join('')+'</div>';
+  }
+  let needle=null;
+  const canMove=()=>!reduced.matches&&typeof Element.prototype.animate==='function';
+  function heat(p){
+    const target=methods[p.id][4];
+    return '<div class="pn-prompt"><b>'+methods[p.id][3]+' · 火力 '+(target-10)+'～'+(target+10)+'</b><span id="pn-temp">当前 '+p.heat+'</span></div>'+
+      '<div class="pn-range"><div id="pn-heat"><i style="left:'+(target-10)+'%"></i><b id="pn-fire" style="transform:translateX('+p.heat+'%)"></b></div></div>'+
+      '<small>'+(canMove()?'点火让指针来回走，也可手动加火。':'手动加火，到顶后回零。')+'进绿区就出锅！</small>'+
+      '<div class="row pn-actions">'+(canMove()?btn('pnGo','点火','mint'):'')+btn('pnStep','加火 ＋10')+btn('pnStop','出锅','gold')+'</div>';
+  }
+  function plating(p){
+    return '<b>'+(inZone(p)?'火候刚好！':'顺利出锅。')+Kitchen.recipe(p.id).guest+'想加'+garnishes[methods[p.id][5]]+'。</b>'+
+      '<div class="row pn-actions">'+garnishes.map((name,i)=>btn('pnPlate:'+i,svg(15,9,topping(i))+name,i===methods[p.id][5]?'pn-next':'')).join('')+'</div>';
+  }
+  function finish(p){
+    return '<div class="pn-verdict"><b>'+('★'.repeat(p.quality))+('☆'.repeat(3-p.quality))+'</b> '+(inZone(p)?'火候正好':'火候差一点')+' · '+
+      (p.plate===methods[p.id][5]?'配菜合口':'创意配菜')+'</div>'+btn('ktServe','上菜给'+Kitchen.recipe(p.id).guest,'gold');
+  }
+  function open(){
+    stopNeedle();
+    const p=state();
+    if(!p||Kitchen.locked())return;
+    const stage=phase(p);
+    const steps=['备料','火候','摆盘','上菜'].map((name,i)=>'<span class="'+(i===stage?'pn-lit':'')+'">'+(i<stage?'✓ ':i+1+' ')+name+'</span>').join('');
+    showPanel(Kitchen.recipe(p.id).name+' · 小灶','<div class="pn-steps">'+steps+'</div>'+scene(p)+
+      [prep,heat,plating,finish][stage](p)+btn('kitchen','暂存回后厨'));
+  }
+  function start(id,spiced){
+    if(Kitchen.locked()||state()||!int(id,5)||typeof spiced!=='boolean')return;
+    expansion.kitchen.pan={id,spiced,step:0,heat:0,plate:-1,quality:0};
+    save();open();
+  }
+  function advance(){
+    const p=state();
+    p.step++;
+    if(p.step===6)p.quality=stars(p);
+    save();open();
+    motion($('pn-work'),[{transform:'translateY(-5%)'},{transform:'translateY(3%)'},{transform:'none'}],235);
+  }
+  function chop(i){
+    const p=state();
+    if(!p||p.step>=4||Kitchen.locked()||!int(i,1))return;
+    const expected=Number(methods[p.id][2][p.step]);
+    if(i!==expected){
+      $('notice').textContent='先'+methods[p.id][expected]+'，备好的都还在。';
+      sound('miss');return;
+    }
+    const r=Kitchen.recipe(p.id);
+    sound('collect',p.step,[i?r.b:r.a]);
+    advance();
+  }
+
+  // Use the same animation timeline for drawing and judging. No polling or hidden game clock.
+  function stopNeedle(){
+    if(!needle)return;
+    const {animation,p}=needle;
+    const progress=animation.effect.getComputedTiming().progress;
+    animation.cancel();needle=null;
+    if(Kitchen.locked()||p!==state()||p.step!==4)return;
+    p.heat=Math.round((progress||0)*100);
+    save();
+    if($('pn-fire')){
+      $('pn-fire').style.transform='translateX('+p.heat+'%)';
+      $('pn-temp').textContent='当前 '+p.heat;
+      $('details').querySelector('[data-act="pnGo"]').textContent='点火';
+      $('details').querySelector('[data-act="pnStep"]').disabled=false;
+    }
+  }
+  function run(){
+    const p=state();
+    if(!p||p.step!==4||Kitchen.locked()||!canMove()||!$('pn-fire'))return;
+    if(needle){stopNeedle();return;}
+    const animation=$('pn-fire').animate([{transform:'translateX(0%)'},{transform:'translateX(100%)'}],{duration:1800,iterations:4,direction:'alternate',fill:'both'});
+    needle={animation,p};
+    $('pn-temp').textContent='看准绿区';
+    $('details').querySelector('[data-act="pnGo"]').textContent='暂停';
+    $('details').querySelector('[data-act="pnStep"]').disabled=true;
+    animation.onfinish=()=>{if(needle&&needle.animation===animation)stopNeedle();};
+  }
+  function adjust(){
+    const p=state();
+    if(!p||p.step!==4||Kitchen.locked())return;
+    if(needle){stopNeedle();return;}
+    p.heat=p.heat>=100?0:Math.min(100,p.heat+10);
+    save();
+    $('pn-fire').style.transform='translateX('+p.heat+'%)';
+    $('pn-temp').textContent='当前 '+p.heat;
+  }
+  function lift(){
+    const p=state();
+    if(!p||p.step!==4||Kitchen.locked())return;
+    stopNeedle();sound(inZone(p)?'buy':'swap');advance();
+  }
+  function garnish(i){
+    const p=state();
+    if(!p||p.step!==5||Kitchen.locked()||!int(i,2))return;
+    p.plate=i;sound('open');advance();
+  }
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)stopNeedle();});
+  window.addEventListener('pagehide',stopNeedle);
+  dialog.addEventListener('close',stopNeedle);
+  dialog.addEventListener('cancel',stopNeedle);
+  dialog.addEventListener('click',e=>{
+    if(needle&&!e.target.closest('.pn-actions'))stopNeedle();
+  },true);
+  const handlers={pnPrep:chop,pnStep:adjust,pnGo:run,pnStop:lift,pnPlate:garnish};
+  return {start,open,valid,handlers,dish};
+})();
+
+// Every action commits to the same pantry as campaign meals. A pot holds one paid batch.
+const Kitchen=(()=>{
+  const recipe=Life.recipe;
+  const fresh=()=>({target:0,auto:true,spice:0,orders:Array(6).fill(0),best:Array(6).fill(0),trip:null,pan:null});
+  const locked=()=>!!sideMode()||protectOld||extraLocked||expansionLocked;
+  const state=()=>expansion.kitchen||(expansion.kitchen=fresh());
+  const num=(n,max)=>Number.isSafeInteger(n)&&n>=0&&n<=max;
+  const six=(a,max)=>Array.isArray(a)&&a.length===6&&Array.from(a).every(n=>num(n,max));
+  function valid(s){
+    return !!s&&typeof s==='object'&&Object.keys(s).length===7&&num(s.target,5)&&typeof s.auto==='boolean'&&
+      num(s.spice,99)&&six(s.orders,1e9)&&six(s.best,3)&&s.orders.every((v,i)=>!!v===!!s.best[i])&&
+      (s.trip===null||s.pan===null&&Tide.valid(s.trip)&&s.trip.dish===s.target)&&
+      (s.pan===null||Pan.valid(s.pan)&&s.pan.id===s.target);
+  }
+  const orders=()=>sum(state().orders);
+  const special=()=>[0,1,4,3,5,2][orders()%6];
+  const missing=({a,b})=>Math.max(0,3-expansion.life.stock[a])+Math.max(0,2-expansion.life.stock[b]);
+  const gold=n=>icons('coin')+n;
+  const last=()=>orders()%3===2;
+  const badgeText=id=>state().best[id]?'★'.repeat(state().best[id]):'未尝鲜';
+  const lines=[
+    '捏紧点，我带上屋顶。','刚收车，想吃口热的。','盖一床绿被子吧。','虾要脆，还想尝点果香。','吃完鱼排再唱歌。','出海前，再来一块。'
+  ];
+  function entry(){
+    const s=expansion.kitchen;
+    if(s&&(s.trip||s.pan))return btn('ktResume',(s.trip?'继续赶海':'回到灶台')+' · '+recipe(s.target).name,'gold',locked());
+    return '<div class="row kt-entry">'+btn('ktHunt',foodIcon(0)+'赶海采集','mint',locked())+
+      btn('kitchen',Pan.dish(s?s.target:0)+'进厨房','gold',locked())+'</div>';
+  }
+  function pantry(counts){
+    return '<div class="kt-stock">'+counts.map((v,i)=>'<span aria-label="'+foods[i]+' '+v+'">'+foodIcon(i)+v+'</span>').join('')+'</div>';
+  }
+  function ticket(id,done=false){
+    const {guest,name,line}=recipe(id);
+    return '<div class="kt-ticket">'+Diners.face(id,done)+'<div><small>'+guest+(done?' · 收到啦':id===special()?' · 本单加赏 5 金币':' · 想吃')+'</small><b>'+name+'</b><span>'+
+      (done?line:lines[id])+'</span></div>'+Pan.dish(id)+'</div>';
+  }
+  function ingredients({a,b}){
+    return '<div class="kt-needs">'+[a,b].map((f,i)=>{
+      const need=i?2:3,count=expansion.life.stock[f];
+      return '<span class="'+(count<need?'kt-low':'')+'">'+foodIcon(f)+foods[f]+' <b>'+count+' / '+need+'</b></span>';
+    }).join('')+'</div>';
+  }
+  function open(){
+    if(locked())return;
+    const s=state(),id=s.target,d=recipe(id);
+    if(s.pan||s.trip){
+      showPanel('三猫小灶 · 已暂存',ticket(id)+
+        (s.trip?'<b>背篓里的食材</b>'+pantry(s.trip.bag)+'<small>返航后才会放进厨房。金色香料 × '+s.trip.spice+'</small>':
+        '<p>这道菜的食材已经备好，继续做菜不会重复扣料。</p>')+
+        entry()+btn('life','回店铺'));
+      return;
+    }
+    const lack=missing(d);
+    const menu=s.orders.map((n,i)=>{
+      const dish=recipe(i);
+      return '<button data-act="ktPick:'+i+'" aria-pressed="'+(id===i)+'" class="kt-card'+(id===i?' kt-choice':'')+'">'+
+        (special()===i?'<em>＋5</em>':'')+Pan.dish(i)+'<b>'+dish.name+'</b><small>'+
+        (missing(dish)?'缺 '+missing(dish)+' 份':'可做')+' · '+(n?badgeText(i):'新菜')+'</small></button>';
+    }).join('');
+    showPanel('三猫小灶 · 第 '+(orders()%3+1)+' 单','<div class="kt-menu"><section class="kt-order">'+ticket(id)+ingredients(d)+
+      '<div class="row">'+btn('ktHunt',lack?'赶海补料':'出海采集',lack?'gold':'mint')+
+      btn('ktCook:0',lack?'还缺 '+lack+' 份':'开始做菜','gold',!!lack)+'</div>'+
+      (s.spice?btn('ktCook:1','加金色香料开锅 · 多赚 8 金币（余 '+s.spice+'）','kt-spice',!!lack):'')+'</section>'+
+      '<section class="kt-options"><div class="kt-header"><b>换道菜</b><small>每做满 3 单，另奖 12 金币</small></div>'+
+      '<div class="kt-recipes">'+menu+'</div></section><section class="kt-rest">'+pantry(expansion.life.stock)+
+      '<div class="row">'+btn('life','回店铺')+btn('lfTab:3','看账本')+'</div></section></div>');
+  }
+  function choose(i){
+    if(locked()||!num(i,5)||state().pan||state().trip)return;
+    state().target=i;save();open();
+  }
+  function resume(){
+    if(locked())return;
+    const s=state();
+    if(s.pan)return Pan.open();
+    if(s.trip)return Tide.open();
+    open();
+  }
+  function hunt(){
+    if(locked())return;
+    if(state().pan||state().trip)return resume();
+    Tide.start();
+  }
+  function land(){
+    if(locked())return;
+    const s=state(),t=s.trip;
+    if(!t||!Tide.valid(t)||!t.path.length||t.dish!==s.target)return;
+    const stock=expansion.life.stock,d=recipe(s.target);
+    let overflow=Math.max(0,s.spice+t.spice-99);
+    s.spice=Math.min(99,s.spice+t.spice);
+    t.bag.forEach((n,i)=>{
+      overflow+=Math.max(0,stock[i]+n-99);
+      stock[i]=Math.min(99,stock[i]+n);
+    });
+    const trade=Math.ceil(overflow/3);
+    profile.coins=Math.min(1e12-1,profile.coins+trade);
+    s.trip=null;
+    save();draw();sound('open');
+    const lack=missing(d);
+    showPanel('返航 · 收获 '+sum(t.bag)+' 份',ticket(s.target)+
+      '<b>这一趟的背篓</b>'+pantry(t.bag)+
+      (t.spice?'<b>✦ 金色香料 ＋'+t.spice+' · 开锅时可用</b>':'')+
+      (overflow?'<small>每种最多存 99 份，多出的 '+overflow+' 份在码头卖了 '+trade+' 金币。</small>':'')+
+      '<b>'+(lack?'后厨还缺 '+lack+' 份':'食材齐了，回去开火！')+'</b>'+ingredients(d)+
+      '<div class="row">'+btn('ktHunt','再去一趟',lack?'gold':'')+btn('kitchen','回厨房',lack?'mint':'gold')+'</div>');
+  }
+  function cook(use){
+    if(locked()||!num(use,1))return;
+    const s=state(),d=recipe(s.target),stock=expansion.life.stock;
+    if(s.trip||s.pan||s.spice<use||missing(d))return;
+    stock[d.a]-=3;stock[d.b]-=2;s.spice-=use;
+    Pan.start(s.target,!!use);
+  }
+  function serve(){
+    if(locked())return;
+    const s=state(),p=s.pan,store=expansion.life;
+    if(!p||!Pan.valid(p)||p.id!==s.target||!p.quality)return;
+    const {id,quality,spiced}=p;
+    const old=s.orders[id],next=old+1;
+    const parts=[['餐费',10],['手艺',quality*4],['熟练',Math.min(6,Math.floor(old/3)*2)],['香料',spiced?8:0],
+      ['店铺',store.rank*2+store.hired.filter(Boolean).length],['点单',special()===id?5:0],['满三单',last()?12:0]];
+    const amount=sum(parts.map(row=>row[1]));
+    s.pan=null;s.orders[id]=Math.min(1e9,next);s.best[id]=Math.max(s.best[id],quality);
+    s.target=special();
+    profile.coins=Math.min(1e12-1,profile.coins+amount);
+    Life.record(12+id,quality+2,amount,amount-10);
+    save();draw();sound('buy');
+    const detail=parts.filter(row=>row[1]).map(([title,n])=>'<span>'+title+' ＋'+n+'</span>').join('');
+    const level=next%3===0&&next<=9?'手艺升级！下次做这道菜多赚 2 金币。':'每做满 3 份同款菜，单价提高 2 金币，最多提高 6 金币。';
+    showPanel('出餐啦 · '+recipe(id).guest,ticket(id,true)+
+      '<div class="kt-receipt"><small>料理 '+('★'.repeat(quality))+'　·　这道菜已售 '+next+' 份</small><strong>＋'+gold(amount)+' 金币</strong>'+
+      '<div>'+detail+'</div></div><small>'+level+'</small>'+
+      btn('kitchen','下一单 · '+recipe(s.target).name,'gold')+
+      '<div class="row">'+btn('ktPick:'+id,'再做同款')+btn('lfTab:3','看账本')+btn('life','回店铺')+'</div>');
+    motion($('details').querySelector('.kt-guest'),[{transform:'translateY(0)'},{transform:'translateY(-10%)'},{transform:'translateY(0)'}],320);
+  }
+  function toggle(){
+    if(locked())return;
+    const s=state();s.auto=!s.auto;save();Life.open(2);
+  }
+  const handlers={kitchen:open,ktAuto:toggle,ktPick:choose,ktResume:resume,ktLand:land,ktHunt:hunt,ktCook:cook,ktServe:serve};
+  return {fresh,locked,recipe,entry,valid,open,handlers};
+})();
+
 // The first two storage keys stay readable by the previous releases.
 const expansionKey='night-market-expansion-v3';
 let expansionLocked=false;
 function freshExpansion(){
-  return {life:Life.defaults(),social:Social.defaults(),rogue:Rogue.defaults(),boss:Rivals.defaults(),losses:0};
+  return {life:Life.defaults(),social:Social.defaults(),rogue:Rogue.defaults(),boss:Rivals.defaults(),losses:0,kitchen:Kitchen.fresh()};
 }
 function validExpansion(v){
-  return !!v&&typeof v==='object'&&Object.keys(v).length===5&&Number.isInteger(v.losses)&&v.losses>=0&&v.losses<=4&&
+  if(!v||typeof v!=='object')return false;
+  const hasKitchen=Object.prototype.hasOwnProperty.call(v,'kitchen');
+  return Object.keys(v).length===(hasKitchen?6:5)&&(!hasKitchen||Kitchen.valid(v.kitchen))&&
+    Number.isInteger(v.losses)&&v.losses>=0&&v.losses<=4&&
     Life.valid(v.life)&&Social.valid(v.social)&&Rogue.valid(v.rogue)&&Rivals.valid(v.boss);
 }
 function loadExpansion(){
@@ -3190,7 +4027,7 @@ const sideMode=()=>Rogue.active()?Rogue:Rivals.active()?Rivals:Challenge.active(
 const modeMenu=()=> (sideMode()||Challenge).open();
 function market(){
   if(sideMode())return modeMenu();
-  const stats=expansion.life,boss=expansion.boss;
+  const kitchen=expansion.kitchen,boss=expansion.boss;
   const tile=(act,icon,name,desc)=>'<button class="m-tile" data-act="'+act+'">'+icon+'<span><b>'+name+'</b><small>'+desc+'</small></span></button>';
   const note=expansionLocked?'<b>新版记录读取失败，原文件已保留。可在「存档」导入备份。</b>':'';
   const rivals=boss.wins.filter(Boolean).length;
@@ -3199,7 +4036,7 @@ function market(){
     '<div class="m-cast">'+[0,2,1].map(portrait).join('')+'</div></div>'+note+
     '<div class="m-list">'+
     tile('rogue',icons('nightstar'),'深夜无限摆摊',Rogue.live()?'继续上次的摊位':'三选一强化 · 无限闯关')+
-    tile('life',icons('shop'),'店铺经营','营业额 '+stats.income+' · '+stats.served+' 单')+
+    tile('life',icons('shop'),'店铺经营',kitchen&&kitchen.trip?'继续赶海 · 海湾寻鲜':kitchen&&kitchen.pan?'回到灶台 · 继续做菜':'赶海采集 · 亲手做菜')+
     tile('boss',Rivals.face(boss.match?boss.match.id:Math.min(6,rivals)),'首领对决',boss.match?'继续暂存的对决':'首胜 '+rivals+' / 7 · 赢限定装扮')+
     tile('social',icons('trophy'),'好友放映室','救残局 · 竞速 · 年报 · 表情包')+'</div>'+
     '<div class="row">'+btn('book',icons('book')+'食谱')+btn('house',icons('cottage')+'小屋')+btn('album',icons('love')+'相册')+'</div>'+
@@ -3735,7 +4572,7 @@ function vault(){
     '<div><b>食材掉落动画</b>　<small>'+(showFalls()?'已开启':fallMode===0?'系统已减弱动态效果':'已关闭')+'</small></div>'+
     '<div class="row" role="group" aria-label="食材掉落动画">'+['跟随系统','开启','关闭'].map((label,i)=>
       '<button data-act="fallMode:'+i+'" aria-pressed="'+(fallMode===i)+'" class="'+(fallMode===i?'gold':'')+'">'+label+'</button>').join('')+'</div>'+
-    '<p>更换浏览器、移动游戏文件或清理浏览器数据前，请先导出备份。</p><div class="row">'+btn('export','导出存档','gold')+btn('import','导入存档')+'</div>'+btn('rename','给猫咪改名','mint')+'<small>三猫夜市 3.0.1　·　备份含小屋、经营、摆摊和首领战</small>');
+    '<p>更换浏览器、移动游戏文件或清理浏览器数据前，请先导出备份。</p><div class="row">'+btn('export','导出存档','gold')+btn('import','导入存档')+'</div>'+btn('rename','给猫咪改名','mint')+'<small>三猫夜市 3.1　·　备份含背篓、在做的菜和原有进度</small>');
   if(typeof HomeScreen!=='undefined')HomeScreen.details();
 }
 function backup(){
@@ -3758,7 +4595,7 @@ $('import').onchange=async e=>{
     const game=legacy?raw:raw.game;
     if(!validate(game))throw Error();
     pending={game,more:legacy?null:raw.extra,edition:raw.v===3?raw.expansion:null};
-    showPanel('恢复存档','<p>将用备份中的'+badge(game.run.night)+'替换当前进度。备份已完成 '+game.cleared+' 夜，还剩 '+game.coins+' 金币。</p><p>'+(legacy?'这是旧版存档，会保留当前小屋、相册和新版玩法记录。':raw.v===2?'将恢复小屋、相册和挑战纪录，保留现有 3.0 玩法记录。':'小屋、经营、摆摊和挑战等所有进度将一同恢复。')+'</p><div class="row">'+btn('save','取消')+btn('restore','确认恢复','gold')+'</div>');
+    showPanel('恢复存档','<p>将用备份中的'+badge(game.run.night)+'替换当前进度。备份已完成 '+game.cleared+' 夜，还剩 '+game.coins+' 金币。</p><p>'+(legacy?'这是旧版存档，会保留当前小屋、相册和新版玩法记录。':raw.v===2?'将恢复小屋、相册和挑战纪录，保留现有 3.0 玩法记录。':'小屋、经营、摆摊和挑战记录将一同恢复。')+'</p><div class="row">'+btn('save','取消')+btn('restore','确认恢复','gold')+'</div>');
   }catch{pending=null;$('notice').textContent='存档格式无效，当前进度已保留。';}
 };
 function restore(){
@@ -3766,7 +4603,10 @@ function restore(){
   profile=pending.game;
   if(pending.more){extra=pending.more;extraLocked=false;}
   else{extra.visit=-1;extra.choice=0;}
-  if(pending.edition){expansion=pending.edition;expansionLocked=false;}
+  if(pending.edition){
+    if(!pending.edition.kitchen&&expansion.kitchen)pending.edition.kitchen=expansion.kitchen;
+    expansion=pending.edition;expansionLocked=false;
+  }
   pending=null;protectOld=false;
   dialog.close();Chime.quiet();save();draw();
   startMusic();
@@ -3775,10 +4615,12 @@ function restore(){
 function help(){
   showPanel('三猫夜市 · 玩法','<div class="row">'+btn('rules','本街玩法','mint')+btn('team','合体技','gold')+(sideMode()?'':btn('album','相册'))+'</div><p><b>戳戳猫咪。</b>三只猫各有一声「老吴」。长按中间的'+profile.names[1]+'看它哈气。连续换错两次也会触发。</p><p><b>连点合体。</b>点两只或三只亮着的猫，再点食材。也能点顶部「合体」查看所需能量。</p>'+helpText+skills.map((v,i)=>sheet(i,'<b>'+profile.names[i]+' · '+skillNames[i]+'</b><small>'+v+'，'+cost(i)+' 步充满</small>')).join('')+
   '<p>出餐得一星，至少剩 1 步得两星。本夜剩 '+Math.max(3,7-Math.floor((profile.run.night-1)/6))+' 步可得三星。完成 36 夜后可在烟花集继续摆摊。</p>'+
+  '<p><b>三猫小灶。</b>夜市 → 店铺经营 → 进厨房。选菜、赶海、备料、控火、摆盘。主线收集的食材也能直接做菜。</p>'+
   '<small>按 1、2、3 选猫，H 看提示，Esc 取消。街区可以重开当前一夜。</small>'+btn('close','知道了','gold'));
 }
 const handlers={
   ...House.handlers,...Challenge.handlers,...Rivals.handlers,...Rogue.handlers,...Life.handlers,...Social.handlers,
+  ...Kitchen.handlers,...Tide.handlers,...Pan.handlers,
   market,coinBox,life:Life.open,social:Social.open,rogue:Rogue.open,
   house:House.open,album:House.album,challenge:modeMenu,exitChallenge:()=>sideMode().exit(),
   team:showTeams,arm:armTeam,gift:takeGift,rules:()=>Rivals.active()||Rogue.active()?modeMenu():showRules(),
