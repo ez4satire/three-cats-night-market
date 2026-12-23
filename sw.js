@@ -1,7 +1,7 @@
 'use strict';
 // The release builder stamps the exact game digest. A failed deployment must
 // never replace a usable offline edition with a truncated page or error page.
-const digest = '78cc5af9d9322c250280aae054ae1c5aec0b90b2ed83605d6e26167bd88127c3';
+const digest = 'd4963c4eb2c4efb6265408b2e161f9b9276b455e9d5c3d1fadc9147c8f6ba585';
 const base = new URL(self.registration.scope);
 const prefix = 'three-cats:' + base.pathname + ':';
 const version = prefix + digest;

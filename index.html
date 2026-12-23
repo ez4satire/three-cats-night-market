@@ -643,6 +643,40 @@ dialog.hb-scene{width:min(96vw,580rem);padding:14rem 15rem 17rem;max-height:94vh
  .sv-list button{font-size:12px;min-height:44px}
 }
 
+#gd-shop,#gd-log{display:grid;gap:max(6px,9rem);min-width:0}
+.gd-route,.gd-group>div{display:flex;text-align:center}
+.gd-route,.gd-group,.gd-line,.gd-found{border:2rem solid #38213b;border-radius:9rem;overflow:hidden}
+.gd-route span{flex:1;padding:10rem 1rem;color:#fffad3;font-size:.94em}
+.gd-route b,.gd-route small,.gd-line small,.gd-found>*{display:block}
+.gd-route b{font-size:1.22em;line-height:1.65}
+.gd-z0{background:linear-gradient(#167e96,#29567d)}
+.gd-z1{background:linear-gradient(#2a766f,#1c4856)}
+.gd-z2{background:linear-gradient(#59549b,#443768)}
+.gd-z3{background:linear-gradient(#473268,#171b40)}
+.gd-locked{color:#d9cfeb!important}
+.gd-line{background:#fff5d6;border-color:#c7814d;padding:9rem 12rem;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:5rem 12rem}
+.gd-line canvas,.gd-group canvas{display:block;image-rendering:pixelated}
+.gd-line canvas{width:clamp(43px,66rem,84px);height:auto;background:#3e385c;border-radius:7rem}
+.gd-line button{gap:4rem;padding:3rem 8rem}
+.gd-line button svg{width:1.1em;height:1.1em}
+.gd-line>small{grid-column:1/-1;color:#874231;font-weight:bold;border-top:2rem dashed #d6a268;padding-top:5rem}
+.gd-note{text-align:center;line-height:1.6;font-size:.9em}
+.gd-group{color:#fff7ce}
+.gd-group>b{display:flex;align-items:center;justify-content:space-between;padding:4rem 10rem;background:#1d103c59;font-size:.93em}
+.gd-group span{flex:1;min-width:0;padding:2rem 0 6rem;font-size:max(11px,.82em);color:#d0e2fb}
+.gd-group span+span{border-left:1px solid #d5eeff38}
+.gd-group span.gd-lit{color:#ffe57c;font-weight:800}
+.gd-group canvas{width:clamp(42px,72rem,90px);margin:auto;opacity:.68}
+.gd-lit canvas{opacity:1}
+.gd-found{background:#1d4860;color:#eefffa;padding:9rem 12rem}
+.gd-found b,.gd-found strong{color:#ffde7e}
+@media(max-height:720px){
+ .gd-group canvas{width:48px}
+ #gd-log{gap:4px}
+ .gd-line{padding:6rem 9rem}
+ dialog:has(#gd-log),dialog:has(#gd-shop){padding:10rem 13rem 14rem;max-height:96vh;max-height:96dvh}
+}
+
 .dv-pick,.dv-dive{display:grid;gap:10rem;min-width:0}
 .dv-wish,.dv-goal,.dv-bag,.dv-air,.dv-actions{display:flex;align-items:center;justify-content:space-between;gap:5rem}
 .dv-wish{background:#ffeec1;border:2rem dashed #c78d51;border-radius:8rem;padding:8rem 14rem}
@@ -655,15 +689,28 @@ dialog.hb-scene{width:min(96vw,580rem);padding:14rem 15rem 17rem;max-height:94vh
 .dv-cat b{font-size:1.15em}
 .dv-cat em{font-style:normal;color:#ffe16c;margin-left:auto}
 .dv-dive{gap:5rem;font-size:max(12px,16rem)}
+.dv-depth{display:flex;align-items:center;justify-content:space-between;gap:5rem;color:#1d5469}
+.dv-depth button{min-width:28%;min-height:max(35px,41rem);font-size:1em;padding:2rem 5rem}
+.dv-depth b{font-variant-numeric:tabular-nums}
+.dv-depth button:disabled{color:#fff}
+.dv-explain{font-size:.93em}
+.dv-pick>.row button{padding:2rem 5rem}
+@media(max-height:690px){
+ .dv-pick{gap:6rem}
+ .dv-cat{min-height:56px}
+ .dv-cat .portrait{width:44px}
+ .dv-dive{gap:3rem}
+ dialog:has(.dv-pick){padding:10rem 14rem}
+}
 .dv-dive .food{width:31rem;width:clamp(19px,31rem,40px)}
 .dv-goal,.dv-bag{white-space:nowrap}
-#dv-sea{display:block;width:100%;max-width:calc(94vh - 256rem - 62px);max-width:calc(94dvh - 256rem - 62px);margin:auto;image-rendering:pixelated;border:3rem solid #2d2142;border-radius:9rem;touch-action:none;cursor:crosshair}
+#dv-sea{display:block;width:100%;max-width:calc(94vh - 286rem - 81px);max-width:calc(94dvh - 286rem - 81px);margin:auto;image-rendering:pixelated;border:3rem solid #2d2142;border-radius:9rem;touch-action:none;cursor:crosshair}
 @media(min-width:710px) and (min-height:620px){
- dialog:has(#dv-sea){width:min(94vw,calc(94dvh - 218rem - 62px))}
+ dialog:has(#dv-sea){width:min(94vw,calc(94dvh - 240rem - 81px))}
 }
 .dv-air{color:#195069;font-size:.92em;gap:10rem}
 .dv-air i{display:block;flex:1;background:#254269;border-radius:6rem;overflow:hidden;height:max(10px,14rem);padding:2rem}
-.dv-air b{display:block;height:100%;background:#57f4d7;border-radius:4rem}
+.dv-air i b{display:block;height:100%;background:#57f4d7;border-radius:4rem}
 .dv-air .low{background:#ff7150}
 .dv-air span{text-align:right;min-width:3em}
 .dv-bag{color:#fff0c1;background:#49304b;padding:4rem 10rem;border-radius:7rem}
@@ -3919,12 +3966,13 @@ const Kitchen=(()=>{
   const num=(n,max)=>Number.isSafeInteger(n)&&n>=0&&n<=max;
   const six=(a,max)=>Array.isArray(a)&&a.length===6&&Array.from(a).every(n=>num(n,max));
   function valid(s){
-    return !!s&&typeof s==='object'&&Object.keys(s).length===7+Number('sea' in s)+Number('dinner' in s)&&num(s.target,5)&&typeof s.auto==='boolean'&&
+    return !!s&&typeof s==='object'&&Object.keys(s).length===7+Number('gear' in s)+Number('sea' in s)+Number('dinner' in s)&&num(s.target,5)&&typeof s.auto==='boolean'&&
       num(s.spice,99)&&six(s.orders,1e9)&&six(s.best,3)&&s.orders.every((v,i)=>!!v===!!s.best[i])&&
       (s.trip===null||s.pan===null&&Tide.valid(s.trip)&&s.trip.dish===s.target)&&
       (s.pan===null||Pan.valid(s.pan)&&s.pan.id===s.target)&&
-      (!('sea' in s)||!s.trip&&!s.pan&&Dive.valid(s.sea)&&s.sea.id===s.target)&&
-      (!('dinner' in s)||!s.trip&&!s.pan&&!s.sea&&Service.valid(s.dinner));
+      (!('gear' in s)||Gear.valid(s.gear))&&
+      (!('sea' in s)||!s.trip&&!s.pan&&Dive.valid(s.sea,s.gear)&&s.sea.id===s.target)&&
+      (!('dinner' in s)||!s.trip&&!s.pan&&!s.sea&&Service.valid(s.dinner,s.gear));
   }
   const orders=()=>sum(state().orders);
   const special=()=>[0,1,4,3,5,2][orders()%6];
@@ -4106,7 +4154,7 @@ const Crew=(()=>{
   const guest=(g,i,x,y,joy)=>stamp(g,(joy?'joy':'guest')+i,0,x,y,32,32);
   const crops=[[5,0,76,64],[2,7,81,59],[10,16,63,52]];
   // The divers face forward at a slight angle, so the cats' own eyes stay visible through the glass.
-  function cat(g,i,x,y,dir,f,pose,tilt=0,face='cats'){
+  function cat(g,i,x,y,dir,f,pose,tilt=0,face='cats',tank=0){
     const r=(x,y,w,h,c=ink)=>{g.fillStyle=c;g.fillRect(x,y,w,h);};
     const suit=colors[i],fur=i===1?'#b8997c':cream;
     const swim=pose==='swim',walk=pose==='walk',chop=pose==='chop',stir=pose==='stir';
@@ -4128,7 +4176,7 @@ const Crew=(()=>{
       }
       r(-13,-5,18,13);r(-11,-6,15,15);r(-12,-4,14,11,suit);
       r(-11,4,12,3,'#267994');r(-8,-5,3,12,ink);
-      r(-14,-9,14,7);r(-13,-8,12,5,'#fea643');r(-12,-8,9,2,'#fff6a3');r(-10,-9,2,7);
+      r(-14,-9,14,7);r(-13,-8,12,5,tank===2?'#b087ff':tank?'#32e8cb':'#fea643');r(-12,-8,9,2,'#fff6a3');r(-10,-9,2,7);
       r(-1,5,6,5);r(0,6,4,3,fur);r(9,4+kick,6,5);r(10,5+kick,4,3,fur);
       head(7,-2,i===1?23:21);
       const gy=i===0?-6:-5;
@@ -4430,6 +4478,503 @@ const Reef=(()=>{
   return {paint,fish};
 })();
 
+// Rasterized once on entry. Layer silhouettes leave the open water clear for swimming.
+const DeepArt=(()=>{
+  function paint(c,zone){
+    c.save();
+    const r=(color,x,y,w=1,h=1)=>{c.fillStyle=color;c.fillRect(Math.round(x),Math.round(y),w,h);};
+    function water(top,middle,bottom){
+      const wash=c.createLinearGradient(0,0,0,240);
+      wash.addColorStop(0,top);wash.addColorStop(.56,middle);wash.addColorStop(1,bottom);
+      r(wash,0,0,240,240);
+    }
+    function light(color,x,y,radius){
+      const glow=c.createRadialGradient(x,y,0,x,y,radius);
+      glow.addColorStop(0,color);glow.addColorStop(1,color.slice(0,7)+'00');
+      r(glow,x-radius,y-radius,2*radius,2*radius);
+    }
+    function ledge(color,steps){
+      for(let i=0;i<steps.length-1;i+=2){
+        const x=steps[i],y=steps[i+1];
+        r(color,x,y,(steps[i+2]||240)-x,240-y);
+      }
+    }
+    function beams(color){
+      for(const [x,w,h] of [[23,11,86],[58,17,128],[82,3,95],[136,38,165],[183,5,147],[211,12,108]]){
+        for(let y=0;y<h;y+=3){
+          c.globalAlpha=.14*(1-y/h);
+          r(color,x-y*.44,y,w+Math.floor(y/11),3);
+        }
+      }
+      c.globalAlpha=1;
+    }
+    function stone(x,y,w,top,lit,dark){
+      r(dark,x,y+3,w,40);
+      r(lit,x+2,y+1,w-3,8);
+      r(lit,x+4,y+7,Math.floor(w/2),6);
+      r(lit,x+w-8,y+3,4,14);
+      r(top,x+3,y,w-8,2);r(top,x+w-6,y+2,4);r(top,x+1,y+2,7);
+      r(dark,x+6,y+6,4,2);r(top,x+4,y+11,3);
+    }
+    function star(x,y,color){
+      r(color,x-2,y,5);r(color,x,y-3,1,7);r('#ffffee',x,y);
+    }
+    function grove(){
+      water('#3ec29b','#096579','#102744');
+      light('#d7fc905c',98,0,95);
+      function kelp(x,y,h,tone,tip,size){
+        for(let d=0;d<h;d+=2){
+          const u=x+Math.sin(d*.078+x)*4+Math.sin(d*.031+x)*5,v=y-d;
+          r(tone,u,v,3,3);
+          if(d%(size*2))continue;
+          const sign=d%(size*4)?1:-1;
+          for(let n=0;n<size+3;n+=2){
+            const b=u+sign*(n*.7+Math.sin(n*.31)*3);
+            const width=n>size?2:n<3?3:size===14?9:6;
+            r(tone,b-width/2,v-n,width,3);
+            if(n>2)r(tip,b-width/2,v-n,Math.ceil(width*.42),2);
+          }
+        }
+      }
+      for(const [x,h] of [[-2,216],[26,248],[48,204],[86,262],[104,126],[136,111],[153,234],[184,195],[201,125],[227,266]]){
+        kelp(x,227,h,'#054f682f','#17ae8633',10);
+      }
+      beams('#d4ffad');
+      ledge('#0c495c96',[0,85,24,129,35,158,59,185,74,191,96,208,137,199,153,176,174,166,198,134,210,122,224,88]);
+      for(const [x,y,h] of [[24,176,125],[64,211,92],[82,220,61],[161,201,99],[195,179,88],[220,152,166]]){
+        kelp(x,y,h,'#095061b3','#137a75a6',10);
+      }
+      ledge('#13656e',[0,170,36,190,68,211,86,216,142,209,174,196,223,178]);
+      ledge('#1c9080',[0,182,45,199,73,217,97,220,155,214,183,204,214,190]);
+      for(let i=0;i<45;i++)r(i%3?'#67b985':'#0c6868',i*37%230,i*13%20+220,i%7+3);
+      for(const [x,y,h] of [[6,192,210],[16,207,98],[41,218,33],[173,223,36],[221,206,58],[235,205,228]]){
+        kelp(x,y,h,'#073c4a','#11a478',14);
+        kelp(x+3,y,h*.83,'#0d7259','#87cd5a',12);
+      }
+      for(const [x,y] of [[13,26],[9,68],[22,138],[223,139],[231,107],[234,59]]){
+        light('#bcfe7852',x,y,16);
+        r('#61c351',x-2,y,4,5);r('#d4f873',x-1,y,3,3);
+      }
+      for(const [x,y] of [[-9,165],[5,191],[27,207],[49,217],[66,230],[150,232],[174,218],[198,204],[220,180],[225,211],[-9,219]]){
+        stone(x,y,34,'#48ad7c','#134563','#102840');
+      }
+      for(const [x,y] of [[4,173],[28,205],[50,218],[166,232],[202,204],[228,175]]){
+        for(let i=0;i<5;i++){
+          const u=x+i*4-7,v=y-[8,13,9,15,7][i];
+          r('#10504d',u,v,2,y-v);r('#d59d46',u-2,v,5,5);
+          r('#ffdf72',u-1,v-2,3,4);r('#f9ffae',u,v-2,1,3);
+        }
+      }
+    }
+    function wreck(){
+      water('#275c94','#282f68','#16163c');
+      light('#37dcf468',130,8,155);
+      beams('#91f7ff');
+      ledge('#1b265973',[0,26,18,45,29,81,47,114,60,149,76,143,87,170,159,172,175,148,190,99,214,89,224,51]);
+      ledge('#1d1e4c92',[0,98,15,143,34,149,51,188,72,209,146,200,185,174,204,138,220,104]);
+      // A broken schooner, leaning to starboard in the distance.
+      const hull='#1d214c',rail='#485390',spar='#252d5e';
+      for(const [x,y,h,w] of [[159,164,112,51],[88,174,84,39]]){
+        const top=x+Math.round(h/6);
+        for(let i=0;i<h;i+=3){
+          r(spar,x+i/6,y-i,4,4);r(rail,x+i/6,y-i,1,3);
+          r(spar,x-36+(top-x+36)*i/h,y-i,2,3);
+          r(spar,x+33+(top-x-33)*i/h,y-i,1,3);
+        }
+        r(spar,top-5,y-h+14,13,5);
+        for(let j=0;j<w;j+=2){
+          const u=top-w/2+j,v=y-h+23-j*.11;
+          r(spar,u,v,2,3);
+          const drop=23+Math.floor(9*Math.sin(j*.13+1)+6*Math.cos(j*.27))-(j%14===4?10:0);
+          if(j>w/2||j<w/2-4)r('#6878a78a',u,v+3,2,drop);
+        }
+        r('#804973',top-16,y-h,17,6);r('#ad6883',top-22,y-h+1,10,2);r('#65407a',top-20,y-h+5,7,3);
+        for(let i=0;i<4;i++)r('#a28994',top+2,i*2+y-h+9,1);
+      }
+      for(let i=0;i<152;i+=3){
+        const u=39+i,v=177-Math.round(i*.12),h=i<20?i+7:Math.min(38,160-i);
+        r(hull,u,v,3,h);r(rail,u,v,3,2);r('#353560',u,v+5,3,2);
+        if(i%9===0)r(spar,u,v-6,2,6);
+        if(i<79||i>110)r(rail,u,v-7,3,2);
+      }
+      for(let i=0;i<9;i++){
+        const x=65+i*13,y=185-i*1.5;
+        r('#505283',x,y,7,6);r('#171637',x+1,y+1,5,4);
+        if(i===2||i===7)r('#be7882',x+1,y+1,4);
+      }
+      r(hull,53,151,26,22);r('#525481',51,149,31,3);
+      for(let i=0;i<3;i++)r('#39365d',56+i*7,155,4,6);
+      for(let i=0;i<19;i++)r(hull,182+i,160-i*.57,2,3);
+      ledge('#302758',[0,161,18,181,41,194,89,204,117,206,171,194,214,164]);
+      ledge('#544680',[0,177,24,186,55,206,89,210,117,214,152,207,167,203,207,188]);
+      for(let i=0;i<40;i++)r(i%3?'#726097':'#423469',i*59%232,217+i*7%23,i%8+1);
+      for(const [x,y,w] of [[-8,44,20],[230,31,34],[-13,70,32],[222,70,21],[-10,100,25],[230,99,22],[-7,123,29],[218,118,26],[-9,146,32],[211,146,36],[-8,171,39],[211,169,35],[-7,196,56],[191,191,54],[164,209,43],[20,212,53],[61,228,28],[143,232,45],[190,218,65],[-4,225,39]]){
+        stone(x,y,w,'#666cbb','#393465','#171735');
+      }
+      // Short chain links and a small open coffer under the bow.
+      for(let j=0;j<16;j++){
+        const u=1+2*j,v=113+6*j;
+        r('#221a3c',u,v,7,9);r('#606199',u+1,v,5);r('#464374',u+2,v+2,3,5);
+      }
+      for(const [x,y] of [[10,130],[37,207],[68,226],[175,206],[215,189],[236,113]]){
+        for(let i=0;i<4;i++){
+          const h=[9,16,21,11][i],u=x+4*i-5;
+          r('#573761',u,y-h,3,h+6);r('#9e5594',u+1,y-h,1,h+2);
+          r('#8c4993',u-1,y-h-2,5,3);r('#f3a899',u,y-h-2,3);
+        }
+      }
+      light('#ff8e354d',154,208,26);
+      r('#271733',142,201,24,20);r('#864458',144,202,20,16);r('#3f284c',145,203,18,7);
+      r('#f6a746',143,210,22,2);
+      for(const x of [145,161])r('#e58342',x,202,2,18);
+      for(const x of [148,154,158,167,171]){
+        const y=x>165?221:208;
+        r('#d26a3c',x-2,y,6,3);r('#ffcf42',x-2,y,6);r('#ffe887',x-1,y-1,3);
+      }
+      r('#ffcc57',152,211,4,5);r(hull,153,213,2,2);
+      star(157,204,'#ffe58f');
+    }
+    function trench(){
+      water('#101f52','#10173e','#351447');
+      light('#2161cd83',129,17,149);
+      for(let i=0;i<85;i++){
+        const x=i*77%237,y=i*i*43%197;
+        if(i%13===1)star(x,y,'#75c5ffa8');
+        else r(i%3?'#96e7ff6b':'#7a8be47a',x,y,i%4?1:2);
+      }
+      ledge('#170f3899',[0,10,20,43,29,68,36,145,51,116,61,152,88,178,136,171,158,103,166,84,177,117,194,129,212,88,227,40]);
+      // Hydrothermal chimneys and luminous mineral plumes.
+      for(const [x,y,h] of [[4,192,103],[29,209,61],[187,211,72],[207,205,51],[224,177,128]]){
+        const top=y-h;
+        light('#a349c43b',x,top-24,35);
+        for(let i=0;i<12;i++)r('#bf65cf1b',x-6-i*.33+Math.sin(i*.6)*3,top-i*4,11+i,4);
+        light('#7530ff79',x,top,29);
+        r('#0a0d29',x-6,top,13,h);r('#25154c',x-5,top,3,h);
+        for(let i=0;i<h;i+=14)r('#3b1f67',x-7,top+i+1,12,3);
+        r('#a751cf',x-6,top-1,13,2);r('#f19ce7',x-4,top-1,9);
+        for(let k=0;k<8;k++)r('#ff74d7a0',x+Math.sin(k*4)*6,top-4-k*5,2,1+k%2);
+      }
+      ledge('#131335',[0,132,19,175,52,209,98,221,148,216,188,198,215,154]);
+      ledge('#2b2152',[0,162,38,207,71,215,104,224,166,218,200,208,223,171]);
+      // A fossil spine with ribs pointing up through the sand.
+      const bone='#646391',edge='#ada6cd';
+      for(let i=0;i<15;i++){
+        const x=48+i*10,y=214+Math.sin(i*.35)*5;
+        r(bone,x,y,9,7);r(edge,x,y,9,2);
+        if(i>3)for(let j=0;j<7;j++){
+          const n=Math.max(2,6-Math.abs(i-8)),k=x+Math.sin(j*.53)*5;
+          r(bone,k-1,y-j*n,5,n+1);r(edge,k-1,y-j*n,1,n);
+        }
+      }
+      r(bone,48,195,30,19);r(bone,39,202,39,12);r(bone,32,206,37,6);
+      r(edge,48,195,29,2);r(edge,39,202,12,2);r(edge,32,206,11);
+      r('#21153f',56,199,10,10);r('#21153f',54,201,14,6);r('#332752',41,207,6,3);
+      for(let x=36;x<61;x+=5)r(edge,x,212,2,4);
+      r(bone,33,219,43,4);r(edge,33,219,41);
+      for(const [x,y,w] of [[-8,124,24],[223,119,27],[215,156,31],[-7,154,31],[-8,181,40],[208,185,42],[-6,216,52],[187,210,57],[150,222,50],[61,223,37],[-1,230,51],[97,232,42],[200,224,50]]){
+        stone(x,y,w,'#55307c','#211947','#080c27');
+      }
+      for(let i=0;i<24;i++)r(i%3?'#685c8c':'#383468',34+i*59%150,219+i*7%19,i%6+1);
+      for(const [x,y] of [[5,119],[14,165],[226,134],[19,216],[83,230],[170,217],[215,199]]){
+        light('#13dbfd44',x,y,23);
+        for(let i=0;i<4;i++){
+          const u=x+i*5-7,h=[9,17,12,6][i],v=y-h;
+          r('#116098',u,v,2,h+7);r('#14bdcf',u-2,v-1,6,4);
+          r('#50fff7',u-1,v-3,4,4);r('#cbfdff',u,v-3,2,2);
+        }
+      }
+    }
+    if(zone===1)grove();
+    else if(zone===2)wreck();
+    else trench();
+    for(let i=1;i<41;i++)r('#c7ffef7a',i*31%231,i*i*23%223);
+    c.restore();
+  }
+  return {paint};
+})();
+
+// Bake both directions on first sight. Swimming and the field guide share this atlas.
+const DeepFish=(()=>{
+  const w=38,h=28;
+  let sheet;
+  function bake(){
+    const canvas=document.createElement('canvas');
+    canvas.width=w*8;canvas.height=h*9;
+    const c=canvas.getContext('2d');
+    for(let i=0;i<8;i++){
+      const f=i%4,flap=[0,-1,0,1][f],pull=[0,1,2,1][f];
+      function paint(kind,colors){
+        const big=kind%3===2;
+        c.setTransform(i<4?1:-1,0,0,1,w*(i+(i<4?0:1))+(i<4?1:-1)*(big?2:7),h*(kind-3)+(big?2:5)+flap);
+        return (x,y,rows)=>{
+          for(let j=0;j<rows.length;j++)for(let n=0;n<rows[j].length;n++){
+            const color=colors[rows[j][n]];
+            if(!color)continue;
+            c.fillStyle=color;c.fillRect(x+n,y+j,1,1);
+          }
+        };
+      }
+
+      // Clownfish. Dark saddle edges and a white cheek stripe.
+      const clown=paint(3,['#361d3d','#be3437','#f65224','#ff972f','#ffd877','#ffffeb','#b6e2ec']);
+      clown(pull,5-2*flap,['.000','043200','0322230','0322230','032230','0322230','0322230','022100','000']);
+      clown(8+pull,1,['...000000','..043323300','.0322222220','01111111110']);
+      clown(5,4,[
+        '.....000000000','...0040553045300','..033055330552330','..0250322330552330',
+        '.035502223305520530','01255022222055020030','01265022222065020030',
+        '.0126053222065033340','..01260022206504460','...012222201660340','....0012210066000','......00000000'
+      ]);
+      clown(18,8,['50','00']);
+      clown(9+pull,10+flap,['.0000','043210','03210','010','.0']);
+
+      // Mint shrimp. The curved tail and walking legs fan in opposite directions.
+      const mint=paint(4,['#1d2445','#197686','#16b697','#66efbe','#bbffda','#fffbe2','#ff92ae']);
+      mint(pull,8-2*flap,['.000','043300','0342330','.012230','..02230','.034320','033220','02210','000']);
+      for(let k=0;k<4;k++)mint(8+k*2,13-k%2,flap===1?['.4','.4','3']:['4','4','.3']);
+      mint(4,4,[
+        '......000000000','....0044554553400','..0044355355344330','.043233532533353530',
+        '04332353235333500330','0322353235233350030','0132523253223556660','.01232353235554400',
+        '..00122233344000','.....00000000'
+      ]);
+      mint(18,7,['50','00']);
+      mint(15,1,['...44444','..4.....3','.4.......2','4']);
+      mint(18,2-flap,['...44','..4','.4','4']);
+
+      // Lionfish. Back spines, striped fan tail and a wide, separately moving fin.
+      const lion=paint(5,['#441b3b','#9b203c','#e7383c','#ff6f42','#ffc34b','#fff6ce','#d87587']);
+      lion(pull,7-2*flap,[
+        '.0000','0453300','024455300','0123455230','.011245520','..01234530',
+        '...01245520','..01234530','.012345530','012345530','024455300','0453300','.0000'
+      ]);
+      for(let k=0;k<6;k++)lion(7+3*k+pull,Math.abs(k-3),[
+        '40','050','0230','01530','.02530','.013530','..025530','..0125230'
+      ]);
+      lion(7,7,[
+        '.........0000000','......0004453443000','....00345523554344500','...0354552224553355230',
+        '..035553112234533455330','.02553421122235432552330','0125342211222354325500530',
+        '01255222112223543255005330','.0125532112233543255234550','..01245322235433355344400',
+        '...01255223543335534400','.....0123354444554400','.......001233333200','..........0000000'
+      ]);
+      lion(27,13,['50','00']);
+      lion(9+pull,13+flap,[
+        '.....00000','...0055230','..05432220','.05523210','05423520','05523510',
+        '0452510','.04550','..040','...0'
+      ]);
+      lion(28,8+pull,['..4','.4','4']);
+
+      // Sailfish. Tall striped sail and a pointed silver bill.
+      const sail=paint(6,['#161641','#3446a4','#287cdd','#32c9f6','#a1f9ff','#fffbe2','#ffe55b']);
+      sail(pull,5-2*flap,['00','040','0330','.0230','..02200','...02320','..01200','.0120','0210','030','00']);
+      sail(5+pull,1,['......00000','....0034330','...03312310','..032312320','.0312312310','033123123210','011211211110']);
+      sail(4,7,[
+        '....000000000','..0024334343300','.032222232223330','013333333333003000000',
+        '01444445555500544440','.015555555555500','..001334444300','.....0000000'
+      ]);
+      sail(16,10,['50','00']);
+      sail(8+pull,11+flap,['...6666','..63320','.63210','620']);
+
+      // Armored lobster. Segmented shell with a pair of snapping claws.
+      const lobster=paint(7,['#411732','#8b243e','#e5334d','#ff6356','#ffb164','#fff3b0','#a99aca']);
+      lobster(pull,5-2*flap,['.000','04330','023220','.013230','023220','04330','.000']);
+      lobster(16,1+pull,['..0000','.043330','0322100','0221000','03223320','.012220','..0000']);
+      for(let k=0;k<4;k++)lobster(7+k*2,11,flap>0?['.3','.2','1']:['3','2','.1']);
+      lobster(3,4,[
+        '.........00000','...00.0004554300','.0044044343443530','043323232323230030','032221221221220030',
+        '012211211211223330','.0111211211223440','..00011111112100','.....00000000'
+      ]);
+      lobster(15,6,['.550','55000','50000','.000','.445']);
+      lobster(14,10-Number(pull===2),[
+        '...0000','..0433300','.043322210','022220000','012232310','.01222210','..000000'
+      ]);
+      lobster(12,1,['..4..4','.3..3','3..3','2.2']);
+
+      // Spotted ray. The wing tips rise and fall around a stable face.
+      const ray=paint(8,['#211342','#43256f','#6452c9','#8285fc','#83eeff','#fff9e2','#ff92ae']);
+      ray(0,9-flap,pull===2?['..33','33..3333','........33333']:['3','.33','...3333333333']);
+      ray(8+pull,3-2*flap,[
+        '00000','043330000','0232333330000','.014522223333000','..0122225422223300','...01322222254523300',
+        '....01224522222222230','.....01222225422222230','......000111111111110'
+      ]);
+      ray(7,9,[
+        '.........000000000','......000344434333000','....0032233322234453300','..0033222224522222235330',
+        '0322222452222225442200330','01222222222245222222003330','.011224522222223333336630',
+        '...001222233334455555550','.....001234455555555500','.......00011111111000'
+      ]);
+      ray(27,13,['50','00']);
+      ray(8+pull,13+flap,[
+        '......22222222230','....222454222230','...022222223330','..023245233330','.012222333440',
+        '.02223334400','0123344400','03444000','04000','00'
+      ]);
+      ray(31,10+flap,['.3','.4','4','3']);
+
+      // Lanternfish. Pulse the lure and the stripe of photophores.
+      const lamp=paint(9,['#1c113c','#47267e','#7446af','#a272fc','#f4a3ff','#fff9d3','#fff149','#fd932d']);
+      lamp(pull,8-2*flap,['00','0430','03230','.01230','01230','0330','00']);
+      lamp(7,4,['...00000','..0433320','.03422210','01221110']);
+      lamp(4,6,[
+        '.....00000000','...003443333300','..03222222223330','.0322222223355330','012232232233003330',
+        '012222222233003330','.01222222223660450','..0122222233331000','...01111112222210','.....00111111100','.......0000000'
+      ]);
+      lamp(6,12,[pull===1?'6.6.6.6':'4.4.4.4']);
+      lamp(16,10,['50','00']);
+      lamp(8+pull,13+flap,['.3220','0320','010']);
+      lamp(13,1,['..33333','.3.....3','3.......3','3.......3','3']);
+      lamp(19,3+flap,['..6','.7677','66556','76567','.777','..6']);
+
+      // Crystal squid. Flexing arms trail a faceted translucent mantle.
+      const squid=paint(10,['#222052','#3b4fc1','#558dff','#42dff8','#a5faff','#fff6fc','#ff99eb','#be65f4']);
+      for(let k=0;k<3;k++)squid(k%2?0:1,5+k*3+flap*(k-1),[
+        k===pull?'.34444':'....4444',k===pull?'43...33333':'.34333333','3...222'
+      ]);
+      squid(7+pull,1,['...333','..36543','.364333','3633322','332222']);
+      squid(6,4,[
+        '.....0000000','...00455433300','..04554334554400','.0543344543333340','045343343322233430',
+        '034300332222233430','03430033222773330','0373332226772230','.03774466772110','..00377771100','.....00000'
+      ]);
+      squid(10,9,['50','00']);
+      squid(7+pull,12,['347774','..36773','...363','....3']);
+      squid(17,6,['.5','555','.5']);
+
+      // Star whale. A notched tail, bright belly ridges and a gold constellation.
+      const whale=paint(11,['#24174c','#43319b','#4f65ea','#4bbfff','#a2faff','#ffffe4','#ffe450','#ff9275']);
+      whale(pull,3-2*flap,[
+        '000','046400','03463300','023444330','.013223230','..01222230','...0112230','...0132230',
+        '..01322330','.02344300','0346330','04640','0000'
+      ]);
+      whale(12+pull,1,['....60','...0630','..043230','.0432230','04322230','01111110']);
+      whale(6,5,[
+        '...........0000000000','........0004445544433000','......0034444333333333300','.....043333223322233222330',
+        '....03322222222222222222330','...0332222222222222222222230','..03222222222222222222222230',
+        '0322222222222222222222002230','0122222222222222222233003330','.01222111112222223333337740',
+        '..0122111112333344555555550','...01122233445555455545550','.....01344554554554554500','.......0014444444444000','..........0000000000'
+      ]);
+      whale(28,12,['50','00']);
+      whale(13,7,['..6','..6','.656.','66566','.656','..6','..6']);
+      whale(20,8,['.5','565','.5']);
+      whale(24,7,['4...4']);
+      whale(11+pull,15+flap,['....333320','..0432220','.0432220','0432200','04300','000']);
+      whale(25,1+pull,['.6','656','.6']);
+    }
+    return canvas;
+  }
+  function draw(c,kind,x,y,dir,frame){
+    if(!sheet)sheet=bake();
+    const col=(frame&3)+(dir<0?4:0);
+    c.drawImage(sheet,col*w,(kind-3)*h,w,h,Math.round(x)-w/2,Math.round(y)-h/2,w,h);
+  }
+  return {draw};
+})();
+
+// The shore log is permanent. An outing's discoveries remain in its basket until landing.
+const Gear=(()=>{
+  const zones=['珊瑚湾','海藻森林','沉船峡谷','星灯海沟'];
+  const depths=[0,20,50,100,180];
+  const species=['蓝鳍鱼','红虾','金鱼','小丑鱼','薄荷虾','狮子鱼','旗鱼','铠甲龙虾','斑点鳐','灯笼鱼','水晶乌贼','星鲸'];
+  const prices=[[20,65],[16,40,80]],keys=['tank','net'],titles=['潜水气瓶','捕捞网'];
+  const base={tank:0,net:0,seen:0};
+  const get=()=>Kitchen.state().gear||base;
+  const air=(cat,g)=>70+20*g.tank+(cat===1?20:0);
+  const range=g=>50+g.net*12;
+  const has=(bits,i)=>!!(bits&(1<<i));
+  const count=bits=>species.reduce((n,_,i)=>n+Number(has(bits,i)),0);
+  const complete=(bits,z)=>((bits>>(3*z))&7)===7;
+  const bonus=(g=base)=>zones.reduce((n,_,z)=>n+(complete(g.seen,z)?z:0),0);
+  function valid(g){
+    if(!g||Object.keys(g).length!==3||!Number.isInteger(g.seen)||g.seen<0||g.seen>4095||
+      !keys.every((k,i)=>Number.isInteger(g[k])&&g[k]>=0&&g[k]<=prices[i].length))return false;
+    for(let z=1;z<=3;z++){
+      if(z>g.tank+1&&(g.seen>>(3*z))||z>g.net&&has(g.seen,3*z+2))return false;
+    }
+    return true;
+  }
+  function bank(bits){
+    const k=Kitchen.state(),g=get(),next=g.seen|bits;
+    if(next===g.seen)return '';
+    const found=species.filter((_,i)=>has(next^g.seen,i)),old=bonus(g);
+    k.gear={...g,seen:next};
+    const delta=bonus(k.gear)-old;
+    return '<div class="gd-found"><b>图鉴 ＋'+found.length+'　'+count(next)+' / 12</b><small>'+found.join('、')+'</small>'+
+      (delta?'<strong>新招牌！晚市每桌再多赚 '+delta+' 金币</strong>':'')+'</div>';
+  }
+  function available(){
+    if(Kitchen.locked())return false;
+    const k=Kitchen.state();
+    return !k.sea&&!k.dinner&&!k.trip&&!k.pan;
+  }
+  function mark(c,index,level){
+    const g=c.getContext('2d'),ink='#221e39',metal=['#f79b51','#35c4c2','#c69bff','#f5cd52'][level];
+    const r=(x,y,w,h,color=ink)=>{g.fillStyle=color;g.fillRect(x,y,w,h);};
+    if(index===0){
+      r(14,2,5,7);r(11,2,11,4);r(12,3,9,2,'#f36549');
+      r(9,8,15,23);r(7,11,19,18);r(9,12,15,15,metal);r(11,9,11,19,metal);
+      r(11,11,4,15,'#fffad2');r(19,10,3,17,'#42355466');
+      for(const y of [13,23]){r(8,y,17,4);r(9,y+1,15,2,'#7590ae');}
+      r(20,3,9,2);r(27,5,2,12);r(26,15,4,4);
+      r(15,18,4,4,ink);r(16,19,2,2,'#cbffff');
+    }else{
+      r(4,25,5,5);
+      for(let i=0;i<15;i++){r(i+3,26-i,5,5);r(i+4,27-i,2,2,'#faa059');}
+      r(12,3,14,22);r(9,6,20,16);r(8,9,22,10);
+      r(13,4,12,20,metal);r(10,7,18,14,metal);r(9,10,20,8,metal);
+      r(14,6,10,16,ink);r(12,8,14,12);r(11,10,16,8);
+      for(let y=7;y<21;y++)for(let x=12;x<26;x++){
+        if((x+y)%6&&(30+x-y)%6)continue;
+        if((x-19)**2+(y-14)**2<55)r(x,y,1,1,'#a6f3fb');
+      }
+      r(13,5,7,1,'#ffffee');r(10,9,1,4,'#ffffee');
+    }
+  }
+  function shop(){
+    if(!available())return;
+    const g=get(),depth=depths[g.tank+2];
+    const route=zones.map((z,i)=>'<span class="gd-z'+i+(i>g.tank+1?' gd-locked':'')+'">'+z+
+      '<b>'+depths[i+1]+' m</b><small>'+(i>g.tank+1?'气瓶 '+(i-1)+' 级':'可前往')+'</small></span>').join('');
+    const cards=titles.map((title,i)=>{
+      const level=g[keys[i]],cost=prices[i][level],can=profile.coins>=cost;
+      const info=i?'撒网范围 '+range(g)*2+'%':'浅海氧气 '+air(0,g)+' 秒';
+      const next=!cost?'已升满':i?'范围 '+(range(g)*2+24)+'% · 可捞'+species[5+level*3]:'氧气 ＋20 秒 · 可达 '+depths[3+level]+' m';
+      return '<div class="gd-line"><canvas id="gd-icon'+i+'" width="32" height="32"></canvas><div><b>'+title+' · '+level+' 级</b>'+
+        '<small>'+info+'</small></div>'+btn('dvBuy:'+i,cost?icons('coin')+cost+' 升级':'已满级','gold',!cost||!can)+
+        '<small>'+next+(cost&&!can?'　还差 '+(cost-profile.coins)+' 金币':'')+'</small></div>';
+    }).join('');
+    showPanel('潜水装备 · '+profile.coins+' 金币','<div id="gd-shop"><div class="gd-route">'+route+'</div>'+
+      cards+'<div class="gd-note"><b id="gd-saved" role="status">三只猫共用装备</b> · 最深 '+depth+' 米<br>晚市收入能升级装备，集齐深海图鉴能提高每桌收入。</div></div>'+
+      '<div class="row">'+btn('dvBook','鱼类图鉴 '+count(g.seen)+'/12')+btn('hbDive','去潜水','mint')+'</div>'+btn('life','回店铺'));
+    keys.forEach((k,i)=>mark($('gd-icon'+i),i,g[k]));
+  }
+  function buy(i){
+    if(!available()||!$('gd-shop')||!dialog.open||!(i===0||i===1))return;
+    const g=get(),k=keys[i],cost=prices[i][g[k]];
+    if(!cost||profile.coins<cost)return;
+    profile.coins-=cost;
+    Kitchen.state().gear={...g,[k]:g[k]+1};
+    save();draw();sound('buy');shop();
+    $('gd-saved').textContent=titles[i]+'已升到 '+(g[k]+1)+' 级';
+  }
+  function book(){
+    if(!available())return;
+    const g=get(),bits=g.seen;
+    const cards=zones.map((zone,z)=>{
+      const status=!z?'近海图鉴':(complete(bits,z)?'已点亮':'集齐后')+' · 每桌 ＋'+z;
+      return '<div class="gd-group gd-z'+z+'"><b>'+zone+'　'+depths[z]+'–'+depths[z+1]+' m<small>'+status+'</small></b><div>'+
+        species.slice(z*3,z*3+3).map((name,i)=>{
+          const id=z*3+i;
+          return '<span class="'+(has(bits,id)?'gd-lit':'')+'"><canvas id="gd-fish'+id+'" width="40" height="28"></canvas>'+
+            (has(bits,id)?'✓ ':'')+name+(z&&i===2&&g.net<z?' · 网'+z:'')+'</span>';
+        }).join('')+'</div></div>';
+    }).join('');
+    showPanel('鱼类图鉴 · '+count(bits)+' / 12','<div id="gd-log">'+cards+'</div>'+
+      '<small>捕获后返航点亮。网 1～3 表示所需渔网等级。晚市每桌已加价 '+bonus(g)+' 金币。</small>'+
+      '<div class="row">'+btn('dvGear','升级装备','gold')+btn('hbDive','去潜水','mint')+'</div>');
+    species.forEach((_,i)=>{
+      const c=$('gd-fish'+i).getContext('2d');
+      if(i<3)Reef.fish(c,[0,2,6][i],20,14,1,1);
+      else DeepFish.draw(c,i,20,14,1,1);
+    });
+  }
+  return {zones,depths,species,get,valid,air,range,has,count,bonus,bank,handlers:{dvGear:shop,dvBuy:buy,dvBook:book}};
+})();
+
 // Backdrop for the 300 x 238 dining room. The scene keeps the painted background.
 const Inn=(()=>{
   const ink='#301936',wood='#693343',gold='#ffb25e',rice='#fff0bf';
@@ -4615,16 +5160,32 @@ const Dive=(()=>{
   const perks=['头两网食材各多一份','氧气多 20 秒，慢慢游','捞到金鱼，香料翻倍'];
   const state=()=>expansion.kitchen;
   const range=(n,max)=>Number.isInteger(n)&&n>=0&&n<=max;
-  const limit=cat=>cat===1?90:70;
   const clamp=(v,min,max)=>Math.max(min,Math.min(v,max));
   const swimmer=id=>id===0||id===2||id===6;
   const gap=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
-  const reach=50,jump=.65;
-  function shoal(id){
+  const jump=.65,oxygenRate=zone=>1+zone*.25;
+  const swimRates=[1.35,1.05,.75,1.9,.76,1.2,1.05,1.6,.68];
+  // Slots are permanent across layers. A return visit reuses the same catch IDs.
+  function shoal(id,zone=0){
     const {a,b}=Life.recipe(id);
-    return [a,b,2,b,6,a,0,a,b].map((food,i)=>({
-      i,id:food,n:i===2||i===6||food===6?1:food===a?3:2
-    }));
+    const slots=zone?[0,b,2,a,zone===2?2:0,b,2,0,a]:[a,b,2,b,6,a,0,a,b];
+    return slots.map((food,slot)=>{
+      const rare=slot===4;
+      const kind=rare?zone*3+2:swimmer(food)?zone*3+Number(food===2):-1;
+      const n=zone?rare?zone+3:kind<0?3:zone+1:slot===2||slot===6||food===6?1:food===a?3:2;
+      return {i:zone*9+slot,slot,id:food,kind,n,need:rare?zone:0};
+    });
+  }
+  function discoveries(s){
+    const layers=[];
+    let bits=0;
+    for(const i of s.caught){
+      const z=Math.floor(i/9);
+      if(!layers[z])layers[z]=shoal(s.id,z);
+      const {kind}=layers[z][i%9];
+      if(kind>=0)bits|=1<<kind;
+    }
+    return bits;
   }
   function haul(s,item){
     const {id,n,i}=item;
@@ -4635,15 +5196,22 @@ const Dive=(()=>{
     s.caught.push(i);
     return count;
   }
-  function valid(s){
-    if(!s||Object.keys(s).length!==9||!range(s.cat,2)||!range(s.id,5)||!range(s.seed,65535)||
-      !Number.isFinite(s.t)||s.t<0||s.t>limit(s.cat)||!Number.isFinite(s.x)||s.x<15||s.x>225||
-      !Number.isFinite(s.y)||s.y<44||s.y>212||!Array.isArray(s.caught)||s.caught.length>9||
+  function valid(s,gear={tank:0,net:0,seen:0}){
+    if(!s||typeof s!=='object'||!Gear.valid(gear))return false;
+    const legacy=!('zone' in s),maxZone=legacy?0:gear.tank+1;
+    if(Object.keys(s).length!==(legacy?9:10)||!legacy&&!range(s.zone,maxZone)||
+      !range(s.cat,2)||!range(s.id,5)||!range(s.seed,65535)||
+      !Number.isFinite(s.t)||s.t<0||s.t>Gear.air(s.cat,gear)||!Number.isFinite(s.x)||s.x<15||s.x>225||
+      !Number.isFinite(s.y)||s.y<44||s.y>212||!Array.isArray(s.caught)||s.caught.length>9*(maxZone+1)||
       !Array.isArray(s.bag)||s.bag.length!==6)return false;
-    const school=shoal(s.id),copy={cat:s.cat,caught:[],bag:Array(6).fill(0),spice:0};
+    const layers=[],copy={cat:s.cat,caught:[],bag:Array(6).fill(0),spice:0};
     for(const i of s.caught){
-      if(!range(i,8)||copy.caught.includes(i))return false;
-      haul(copy,school[i]);
+      if(!range(i,9*maxZone+8)||copy.caught.includes(i))return false;
+      const z=Math.floor(i/9);
+      if(!layers[z])layers[z]=shoal(s.id,z);
+      const item=layers[z][i%9];
+      if(item.need>gear.net)return false;
+      haul(copy,item);
     }
     return copy.spice===s.spice&&copy.bag.every((n,i)=>n===s.bag[i]);
   }
@@ -4651,9 +5219,10 @@ const Dive=(()=>{
     const k=state();
     if(Kitchen.locked()||!k||k.trip||k.pan||k.dinner)return;
     if(k.sea)return open();
-    const {name,a,b}=Kitchen.recipe(k.target);
+    const {name,a,b}=Kitchen.recipe(k.target),gear=Gear.get();
     showPanel('潜水 · 选一只小猫','<div class="dv-pick"><div class="dv-wish"><b>'+name+'</b><span>小份 '+foodIcon(a)+' + '+foodIcon(b)+'</span>'+btn('dvNext','换一道')+'</div>'+
-      '<div>点鱼追捕，捞箱补货。金鱼带着香料，返航后就能开店。</div>'+
+      '<div class="row">'+btn('dvGear','潜水装备 · '+Gear.depths[gear.tank+2]+' 米','gold')+btn('dvBook','鱼类图鉴 '+Gear.count(gear.seen)+'/12')+'</div>'+
+      '<div class="dv-explain">点鱼追捕，捞箱补货。下潜找新鱼，返航开店赚金币。</div>'+
       perks.map((note,i)=>btn('dvCrew:'+i,portrait(i)+'<span><b>'+profile.names[i]+'</b><small>'+note+'</small></span><em>下潜 ›</em>','dv-cat')).join('')+
       btn('life','返回夜市','mint')+'</div>');
   }
@@ -4665,14 +5234,16 @@ const Dive=(()=>{
   function crew(cat){
     const k=state();
     if(!range(cat,2)||Kitchen.locked()||!k||k.trip||k.pan||k.dinner||k.sea)return;
-    k.sea={id:k.target,cat,t:0,x:84,y:44,seed:Math.floor(Math.random()*65536),caught:[],bag:Array(6).fill(0),spice:0};
+    k.sea={id:k.target,cat,zone:0,t:0,x:84,y:44,seed:Math.floor(Math.random()*65536),caught:[],bag:Array(6).fill(0),spice:0};
     save();sound('cat',cat);open();
   }
   function locate(item,time,seed){
-    const i=item.i,wave=time*(.7+i%3*.18)+i*2.7+seed;
-    const width=swimmer(item.id)?(i<2?15:23):3;
+    const i=item.slot,deep=item.kind>=3;
+    const rate=deep?swimRates[item.kind-3]:.7+i%3*.18;
+    const wave=time*rate+item.i*2.7+seed;
+    const width=deep?i===4?18:16:swimmer(item.id)?(i<2?15:23):3;
     item.x=Math.round(48+i%3*72+width*Math.sin(wave));
-    item.y=Math.round(65+Math.floor(i/3)*56+Math.sin(wave*1.8)*(swimmer(item.id)?6:2));
+    item.y=Math.round(65+Math.floor(i/3)*56+Math.sin(wave*(item.need?2:1.8))*(deep?11:swimmer(item.id)?6:2));
     item.dir=Math.cos(wave)>0?1:-1;
   }
   function crate(c,item){
@@ -4691,24 +5262,29 @@ const Dive=(()=>{
       c.fillRect(x+a*17,y+b*14,-2*a,-6*b);
     }
   }
-  function net(c,s,aim,t){
+  function fish(c,item,x,y,frame){
+    if(item.kind>=3)DeepFish.draw(c,item.kind,x,y,item.dir,frame);
+    else Reef.fish(c,item.id,x,y,item.dir,frame);
+  }
+  function net(c,s,aim,t,level){
+    const radius=14+level*2,color=['#ffe785','#84fff2','#de9cff','#ffbd44'][level];
     const p=t<.48?Math.sin(t/.48*Math.PI/2):1-Math.pow((t-.48)/.52,2);
     const x=Math.round(s.x+(aim.x-s.x)*p),y=Math.round(s.y+(aim.y-s.y)*p-7*Math.sin(p*Math.PI));
     c.beginPath();c.moveTo(s.x,s.y+5);c.lineTo(x,y+4);
     c.lineWidth=5;c.strokeStyle='#35213d';c.stroke();
     c.lineWidth=2;c.strokeStyle='#f1ab52';c.stroke();
-    c.beginPath();c.arc(x,y,14,0,Math.PI*2);
+    c.beginPath();c.arc(x,y,radius,0,Math.PI*2);
     c.strokeStyle='#2a274a';c.lineWidth=5;c.stroke();
-    c.strokeStyle='#ffe785';c.lineWidth=2;c.stroke();
+    c.strokeStyle=color;c.lineWidth=2;c.stroke();
     c.save();c.clip();
-    c.fillStyle='rgba(196,255,238,.28)';c.fillRect(x-15,y-15,30,30);
+    c.fillStyle='rgba(196,255,238,.28)';c.fillRect(x-radius,y-radius,radius*2,radius*2);
     if(t>.48&&aim.id!=null){
-      if(aim.id===6)Reef.fish(c,aim.id,x,y,1,1);
+      if(aim.kind>=0)fish(c,aim,x,y,1);
       else Crew.food(c,aim.id,x,y,18);
     }
     c.beginPath();
-    for(let i=-24;i<=24;i+=7)for(const d of [-1,1]){
-      c.moveTo(x+i-14*d,y-14);c.lineTo(x+i+14*d,y+14);
+    for(let i=-28;i<=28;i+=7)for(const d of [-1,1]){
+      c.moveTo(x+i-radius*d,y-radius);c.lineTo(x+i+radius*d,y+radius);
     }
     c.strokeStyle='rgba(225,255,249,.75)';c.lineWidth=1;c.stroke();c.restore();
   }
@@ -4717,7 +5293,9 @@ const Dive=(()=>{
     if(!dialog.open||e.altKey||e.metaKey||e.ctrlKey)return;
     const active=$('dv-sea');
     if(!active)return;
-    if(arrows[e.code]||e.code==='Space'){
+    if(e.code==='KeyE'||e.code==='KeyQ'){
+      if(down&&!e.repeat)active.travel(e.code==='KeyE'?1:-1);
+    }else if(arrows[e.code]||e.code==='Space'){
       e.preventDefault();
       if(e.code==='Space'){if(down&&!e.repeat)active.cast();}
       else active.steer(e.code,down);
@@ -4729,25 +5307,64 @@ const Dive=(()=>{
     if(Kitchen.locked()||!state())return;
     const s=state().sea;
     if(!s)return start();
-    const dish=Kitchen.recipe(s.id);
+    if(s.zone===undefined)s.zone=0;
+    const dish=Kitchen.recipe(s.id),gear=Gear.get(),reach=Gear.range(gear);
     const icons=[dish.a,dish.b,...[0,2].filter(i=>i!==dish.a&&i!==dish.b)];
     const row=icons.map(id=>'<span>'+foodIcon(id)+'<b id="dv-i'+id+'"></b></span>').join('');
-    const hint=matchMedia('(pointer:coarse)').matches?'点鱼追捞 · 拖动游泳，亮框可撒网':'点鱼追捞 · 方向键游泳 · 空格撒网';
+    const hint=matchMedia('(pointer:coarse)').matches?'点鱼追捞 · 拖动游泳 · 亮框可撒网':'方向键游泳 · 空格撒网 · Q 上浮 E 下潜';
     showPanel('珊瑚湾 · '+profile.names[s.cat],'<div class="dv-dive"><div class="dv-goal"><b>'+dish.name+'</b><span id="dv-plates"></span></div>'+
+      '<div class="dv-depth">'+btn('dvUp','↑ 上浮')+'<b id="dv-meter"></b>'+btn('dvDown','↓ 下潜','mint')+'</div>'+
       '<canvas id="dv-sea" width="240" height="240" aria-label="点击鱼虾或补给箱游过去捕捞，拖动自由游泳"></canvas>'+
-      '<div class="dv-air">氧气<i><b id="dv-bar"></b></i><span id="dv-time"></span></div>'+
+      '<div class="dv-air"><b id="dv-rate"></b><i><b id="dv-bar"></b></i><span id="dv-time"></span></div>'+
       '<div class="dv-bag">背篓'+row+'<span id="dv-spice"></span></div>'+
       '<div id="dv-tip" aria-live="polite"></div><div class="dv-actions">'+btn('life','暂存')+btn('dvNet','撒网','gold')+btn('dvLand','返航','mint')+'</div></div>');
     const canvas=$('dv-sea'),c=canvas.getContext('2d');
-    const backdrop=document.createElement('canvas');
-    backdrop.width=backdrop.height=240;
-    Reef.paint(backdrop.getContext('2d'));
+    function scene(zone){
+      const layer=document.createElement('canvas');
+      layer.width=layer.height=240;
+      const ctx=layer.getContext('2d');
+      if(zone)DeepArt.paint(ctx,zone);else Reef.paint(ctx);
+      return layer;
+    }
     c.imageSmoothingEnabled=false;
-    const items=shoal(s.id).filter(f=>!s.caught.includes(f.i)),held=new Set(),bubbles=[];
-    const max=limit(s.cat),tip=$('dv-tip');
+    const school=()=>shoal(s.id,s.zone).filter(f=>!s.caught.includes(f.i));
+    const held=new Set(),bubbles=[],max=Gear.air(s.cat,gear),tip=$('dv-tip');
+    let items=school(),backdrop=scene(s.zone),travel=null,depth=-1;
+    const meter=$('dv-meter'),up=document.querySelector('[data-act="dvUp"]'),down=document.querySelector('[data-act="dvDown"]');
     let dir=1,tilt=0,goal=null,cast=null,drag=null,last=-1,until=0;
     const live=()=>dialog.open&&canvas.isConnected&&state()&&state().sea===s&&!Kitchen.locked();
     const message=(text,seconds)=>{tip.textContent=text;until=s.t+seconds;};
+    function level(){
+      const z=s.zone;
+      $('heading').textContent=Gear.zones[z]+' · '+profile.names[s.cat];
+      up.disabled=!z;
+      down.disabled=z===3;
+      $('dv-rate').textContent=z?'耗氧 ×'+oxygenRate(z):'氧气';
+      down.textContent=z===3?'最深层':z>gear.tank?'需气瓶 '+z+' 级':'↓ 下潜';
+      down.className=z>gear.tank?'':'mint';
+      depth=-1;updateMeter();
+    }
+    function updateMeter(){
+      const top=Gear.depths[s.zone],bottom=Gear.depths[s.zone+1];
+      const meters=Math.round(top+(bottom-top)*(s.y-44)/168);
+      if(depth!==meters){
+        depth=meters;meter.textContent=meters+' / '+bottom+' 米';
+      }
+    }
+    // Change depth atomically. A pause during the short camera move resumes at the new depth.
+    canvas.travel=delta=>{
+      if(!live()||cast||travel||Math.abs(delta)!==1)return;
+      const z=s.zone+delta;
+      if(z<0||z>3)return;
+      if(z>gear.tank+1){message('返航升级气瓶至 '+(z-1)+' 级，解锁'+Gear.zones[z],2.5);return;}
+      const cost=delta>0?2+2*z:2;
+      if(max-s.t<=cost+1){message('氧气不足，先返航带回渔获',2);return;}
+      travel={old:backdrop,y:s.y,delta,p:0};
+      s.zone=z;s.y=delta>0?44:212;s.t+=cost;
+      goal=null;drag=null;tilt=0;held.clear();bubbles.length=0;
+      backdrop=scene(z);items=school();level();save();sound('swap');
+      message(Gear.zones[z]+' · 耗氧 ×'+oxygenRate(z)+' · 还剩 '+items.length+' 处',1.65);
+    };
     function stock(){
       for(const id of icons)$('dv-i'+id).textContent=s.bag[id];
       $('dv-spice').textContent='香料 '+s.spice;
@@ -4767,7 +5384,7 @@ const Dive=(()=>{
       return {x:clamp((e.clientX-box.left)*240/box.width,15,225),y:clamp((e.clientY-box.top)*240/box.height,44,212)};
     }
     canvas.onpointerdown=e=>{
-      if(e.isPrimary===false||cast||!live())return;
+      if(e.isPrimary===false||cast||travel||!live())return;
       drag={id:e.pointerId,start:point(e),free:false};
       if(canvas.setPointerCapture)canvas.setPointerCapture(e.pointerId);
     };
@@ -4779,7 +5396,7 @@ const Dive=(()=>{
     };
     canvas.onpointerup=e=>{
       if(!drag||drag.id!==e.pointerId)return;
-      if(!drag.free)goal=nearest(drag.start,24)||drag.start;
+      if(!drag.free)goal=nearest(drag.start,26)||drag.start;
       drag=null;
     };
     canvas.onpointercancel=()=>{drag=null;};
@@ -4788,7 +5405,12 @@ const Dive=(()=>{
         bubbles.push({x:x+Math.random()*14-7,y,dx:Math.random()*24-12,r:i%2+1,life:.4+Math.random()*.6});
     }
     function launch(target){
-      if(cast||s.t<jump||!live())return;
+      if(cast||travel||s.t<jump||!live())return;
+      if(target&&target.need>gear.net){
+        goal=null;drag=null;
+        message(Gear.species[target.kind]+'太强了！需要 '+target.need+' 级渔网',2.3);
+        return;
+      }
       cast={aim:target||{x:s.x+dir*32,y:s.y},t:0};
       goal=null;drag=null;
       if(target)dir=target.x<s.x?-1:1;
@@ -4803,7 +5425,8 @@ const Dive=(()=>{
       save();
       stock();
       scatter(s.x,s.y,9);
-      message((aim.id===6?'金鱼送来香料':foods[aim.id])+' +'+n+(items.length?'':' · 已捞完，返航吧！'),1.7);
+      const name=aim.kind>=0?Gear.species[aim.kind]+' · ':'';
+      message(name+(aim.id===6?'香料':foods[aim.id])+' ＋'+n+(items.length?'':' · 本层捞完啦'),1.7);
       if(aim.id===6)sound('buy');
       else sound('collect',0,[aim.id]);
     }
@@ -4816,7 +5439,7 @@ const Dive=(()=>{
       for(const code of held){dx+=arrows[code][0];dy+=arrows[code][1];}
       if(goal){
         dx=goal.x-s.x;dy=goal.y-s.y;
-        if(goal.id!=null&&gap(goal,s)<=38){launch(goal);return;}
+        if(goal.id!=null&&gap(goal,s)<=reach-12){launch(goal);return;}
       }
       const d=Math.hypot(dx,dy);
       if(d){
@@ -4830,36 +5453,56 @@ const Dive=(()=>{
     function draw(dt){
       if(!live())return;
       const was=s.t;
-      s.t=Math.min(max,s.t+dt);
+      s.t=Math.min(max,s.t+dt*oxygenRate(s.zone));
       if(s.t===max){Harbor.land();return;}
-      const air=Math.ceil(max-s.t),frame=Math.floor(8*s.t)%4;
+      const air=Math.ceil((max-s.t)/oxygenRate(s.zone)),frame=Math.floor(8*s.t)%4;
       if(last!==air){
         last=air;
         $('dv-time').textContent=air+' 秒';
-        $('dv-bar').style.width=100*air/max+'%';
+        $('dv-bar').style.width=100*(max-s.t)/max+'%';
         $('dv-bar').classList.toggle('low',air<=12);
       }
-      if(s.t>=until)message(!items.length?'海湾捞空啦，返航开店！':air<=12?'氧气耗尽后自动返航':hint,.9);
+      if(s.t>=until){
+        const rest=items.some(f=>f.need<=gear.net);
+        message(air<=12?'氧气耗尽后自动返航':!rest?(items.length?'稀有鱼需要更强的网':'已捞完本层')+' · 换层或返航':hint,.9);
+      }
+      if(travel){
+        const a=travel;
+        a.p=Math.min(1,a.p+dt/(reduced.matches ? .16 : .63));
+        const p=a.p*a.p*(3-2*a.p),offset=Math.round(240*p)*a.delta;
+        c.drawImage(a.old,0,-offset);c.drawImage(backdrop,0,240*a.delta-offset);
+        const y=a.y+(s.y-a.y)*p+(reduced.matches?0:60*a.delta*Math.sin(p*Math.PI));
+        Crew.cat(c,s.cat,s.x,clamp(y,24,218),dir,frame,'swim',.9*a.delta*dir*Math.sin(Math.PI*p),'cats',gear.tank);
+        if(a.p===1){travel=null;scatter(s.x,s.y,7);}
+        return;
+      }
       for(const f of items)if(!cast||f!==cast.aim)locate(f,s.t,s.seed);
       if(was<jump&&s.t>=jump)scatter(s.x,40,12);
       if(cast){
-        cast.t+=dt/.56;
+        cast.t+=dt/(.56-.055*gear.net);
         if(cast.t>=1)reel();
       }else if(s.t>=jump)swim(dt);
+      updateMeter();
       c.drawImage(backdrop,0,0);
       for(const f of items){
         if(cast&&cast.aim===f&&cast.t>.48)continue;
-        if(swimmer(f.id))Reef.fish(c,f.id,f.x,f.y,f.dir,(frame+f.i)%4);
+        if(f.need){
+          const y=f.y-18-frame%2;
+          c.fillStyle=f.need>gear.net?'#ffa07e':'#ffe779';
+          c.fillRect(f.x-4,y-1,9,3);c.fillRect(f.x-1,y-4,3,9);
+          c.fillStyle='#fffddd';c.fillRect(f.x-1,y-1,3,3);
+        }
+        if(f.kind>=0)fish(c,f,f.x,f.y,(frame+f.i)%4);
         else crate(c,f);
       }
       const aimed=goal&&goal.id!=null?goal:nearest(s,reach);
       if(!cast&&aimed)focus(c,aimed.x,aimed.y);
       if(s.t<jump){
         const p=s.t/jump;
-        Crew.cat(c,s.cat,Math.round(52+32*p),Math.round(19+25*p*p-9*Math.sin(p*Math.PI)),1,frame,'swim',p*.8);
+        Crew.cat(c,s.cat,Math.round(52+32*p),Math.round(19+25*p*p-9*Math.sin(p*Math.PI)),1,frame,'swim',p*.8,'cats',gear.tank);
       }else{
         if(Math.floor(was*4)!==Math.floor(s.t*4))scatter(s.x+10*dir,s.y-6,1);
-        Crew.cat(c,s.cat,Math.round(s.x),Math.round(s.y+Math.sin(s.t*4)),dir,frame,'swim',tilt);
+        Crew.cat(c,s.cat,Math.round(s.x),Math.round(s.y+Math.sin(s.t*4)),dir,frame,'swim',tilt,'cats',gear.tank);
       }
       c.lineWidth=1;c.strokeStyle='#b4fbff';
       for(let i=bubbles.length-1;i>=0;i--){
@@ -4868,16 +5511,18 @@ const Dive=(()=>{
         if(b.life<=0||b.y<29){bubbles.splice(i,1);continue;}
         c.beginPath();c.arc(b.x,b.y,b.r,0,Math.PI*2);c.stroke();
       }
-      if(cast)net(c,s,cast.aim,cast.t);
+      if(cast)net(c,s,cast.aim,cast.t,gear.net);
     }
-    stock();
+    level();stock();
     draw(0);
     Harbor.loop(canvas,draw,()=>{
       held.clear();drag=null;
       if(state()&&state().sea===s&&!Kitchen.locked())save();
     });
   }
-  return {start,open,valid,handlers:{
+  return {start,open,valid,discoveries,handlers:{
+    dvUp:()=>{const node=$('dv-sea');if(node)node.travel(-1);},
+    dvDown:()=>{const node=$('dv-sea');if(node)node.travel(1);},
     dvCrew:crew,dvNext:next,dvNet:()=>{const node=$('dv-sea');if(node)node.cast();},
     dvLand:()=>{if($('dv-sea')&&dialog.open&&!Kitchen.locked()&&state().sea)Harbor.land();}
   }};
@@ -4891,7 +5536,7 @@ const Service=(()=>{
   const bit=step=>1<<(step-2);
   const tips=j=>[2,3,4,5].reduce((n,p)=>n+Number(!!(j.help&bit(p))),0);
   const number=(n,limit)=>Number.isSafeInteger(n)&&n>=0&&n<=limit;
-  function valid(s){
+  function valid(s,gear){
     if(!s||Object.keys(s).length!==3||!Array.isArray(s.jobs)||!s.jobs.length||s.jobs.length>5)return false;
     let paid=0,earned=0;
     for(const [i,j] of s.jobs.entries()){
@@ -4903,7 +5548,7 @@ const Service=(()=>{
       if(i&&j.step>0&&j.step<6&&j.step===s.jobs[i-1].step)return false;
       if(i>=3&&j.step&&s.jobs[i-3].step!==9)return false;
       if(j.amount){
-        const price=j.amount-tips(j);
+        const price=j.amount-tips(j)-Gear.bonus(gear);
         if(price<7||price>13||price%2===0)return false;
         paid++;earned+=j.amount;
       }
@@ -4941,7 +5586,7 @@ const Service=(()=>{
   function settle(s,j){
     if(j.amount)return;
     const life=expansion.life,tip=tips(j);
-    j.amount=7+life.rank*2+tip+Number(life.hired[0])*2;
+    j.amount=7+life.rank*2+tip+Number(life.hired[0])*2+Gear.bonus(Gear.get());
     s.earned+=j.amount;s.paid++;
     profile.coins=Math.min(1e12-1,profile.coins+j.amount);
     Life.record(12+j.id,Math.min(5,3+tip),j.amount,tip,j.guest);
@@ -4953,10 +5598,11 @@ const Service=(()=>{
     if(k.dinner!==s)return;
     delete k.dinner;k.target=(s.jobs[s.jobs.length-1].id+1)%6;
     save();draw();sound('win');
-    const n=menu().length;
+    const n=menu().length,premium=Gear.bonus(Gear.get())*s.paid;
     showPanel('打烊 · 今晚卖了 '+s.paid+' 份','<div id="sv-bill">'+
       s.jobs.map(j=>'<div>'+Diners.face(j.guest,true)+Pan.dish(j.id)+'<b>'+Kitchen.recipe(j.id).name+'</b><strong>＋'+j.amount+'</strong></div>').join('')+
-      '</div><div class="kt-receipt"><strong>＋'+icons('coin')+s.earned+' 金币</strong><small>含小费 '+sum(s.jobs.map(tips))+' 金币 · 收入已记入账本</small></div>'+
+      '</div><div class="kt-receipt"><strong>＋'+icons('coin')+s.earned+' 金币</strong><small>含小费 '+sum(s.jobs.map(tips))+' 金币'+(premium?' · 图鉴加价 '+premium+' 金币':' · 收入已记入账本')+'</small></div>'+
+      btn('dvGear','升级潜水装备 · 余额 '+profile.coins+' 金币','mint')+
       '<div class="row">'+btn('hbDive','明早潜水',n?'mint':'gold')+btn('hbDine',n?'再接 '+n+' 桌':'食材用完啦','gold',!n)+'</div>'+
       '<div class="row">'+btn('life','回店铺')+btn('lfTab:3','看账本')+'</div>');
   }
@@ -5020,7 +5666,7 @@ const Service=(()=>{
     const demo=!k.dinner,s=k.dinner||make([k.target]);
     const d=Kitchen.recipe(k.target);
     showPanel(store.name+' · '+(demo?'等食材':'晚市'),'<section class="sv-room">'+
-      '<div class="sv-banner"><b>'+(demo?'今日缺货':'营业中')+'</b><span id="sv-total">'+(demo?d.name:'')+'</span></div>'+
+      '<div class="sv-banner"><b>'+(demo?'今日缺货':Gear.bonus(k.gear)?'图鉴每桌 ＋'+Gear.bonus(k.gear):'营业中')+'</b><span id="sv-total">'+(demo?d.name:'')+'</span></div>'+
       '<canvas id="sv-inn" width="300" height="238" aria-label="三猫厨房与客人餐桌"></canvas>'+
       (demo?'<div class="sv-need">每份要 '+foodIcon(d.a)+foods[d.a]+' 和 '+foodIcon(d.b)+foods[d.b]+' 各一份</div>':
       '<div class="sv-list">'+[0,1,2].map(i=>'<button id="sv-'+i+'" data-act="svHelp:'+i+'"></button>').join('')+'</div>'+
@@ -5251,7 +5897,8 @@ const Harbor=(()=>{
   function land(){
     if(Kitchen.locked())return;
     const k=Kitchen.state(),s=k.sea;
-    if(!s||!Dive.valid(s))return;
+    if(!s||!Dive.valid(s,k.gear))return;
+    const found=Gear.bank(Dive.discoveries(s));
     const stock=expansion.life.stock;
     let extra=Math.max(0,k.spice+s.spice-99);
     k.spice=Math.min(99,k.spice+s.spice);
@@ -5264,12 +5911,12 @@ const Harbor=(()=>{
     delete k.sea;
     save();draw();sound('open');
     const n=Service.menu().length,d=Kitchen.recipe(s.id);
-    showPanel('返航 · '+profile.names[s.cat]+'带回 '+sum(s.bag)+' 份',Kitchen.pantry(s.bag)+
+    showPanel('返航 · '+profile.names[s.cat]+'带回 '+sum(s.bag)+' 份',Kitchen.pantry(s.bag)+found+
       (s.spice?'<b>✦ 金色香料 ＋'+s.spice+' · 进厨房可用</b>':'')+
       (extra?'<small>仓库已满，多出的 '+extra+' 份卖了 '+trade+' 金币。</small>':'')+
       '<div class="kt-ticket">'+Pan.dish(s.id)+'<div><b>'+(n?'今晚能招待 '+n+' 位客人':'再捞点食材吧')+'</b><span>'+d.name+' · 每份用'+foods[d.a]+'和'+foods[d.b]+'各一份</span></div></div>'+
       '<div class="row">'+btn('hbDive','再潜一次',n?'':'gold')+btn('hbDine','晚上开店','gold',!n)+'</div>'+
-      '<div class="row">'+btn('life','回店铺')+btn('kitchen','进厨房')+'</div>');
+      '<div class="row">'+btn('life','回店铺')+btn('dvBook','图鉴')+btn('kitchen','进厨房')+'</div>');
   }
   return {loop,stop,entry,resume,land,handlers:{hbDive:()=>resume(true),hbDine:()=>resume()}};
 })();
@@ -5849,7 +6496,7 @@ function vault(){
     '<div><b>食材掉落动画</b>　<small>'+(showFalls()?'已开启':fallMode===0?'系统已减弱动态效果':'已关闭')+'</small></div>'+
     '<div class="row" role="group" aria-label="食材掉落动画">'+['跟随系统','开启','关闭'].map((label,i)=>
       '<button data-act="fallMode:'+i+'" aria-pressed="'+(fallMode===i)+'" class="'+(fallMode===i?'gold':'')+'">'+label+'</button>').join('')+'</div>'+
-    '<p>更换浏览器、移动游戏文件或清理浏览器数据前，请先导出备份。</p><div class="row">'+btn('export','导出存档','gold')+btn('import','导入存档')+'</div>'+btn('rename','给猫咪改名','mint')+'<small>三猫夜市 3.2　·　备份含潜水、晚市和原有进度</small>');
+    '<p>更换浏览器、移动游戏文件或清理浏览器数据前，请先导出备份。</p><div class="row">'+btn('export','导出存档','gold')+btn('import','导入存档')+'</div>'+btn('rename','给猫咪改名','mint')+'<small>三猫夜市 3.3　·　备份含潜水装备、图鉴、晚市和原有进度</small>');
   if(typeof HomeScreen!=='undefined')HomeScreen.details();
 }
 function backup(){
@@ -5892,12 +6539,12 @@ function restore(){
 function help(){
   showPanel('三猫夜市 · 玩法','<div class="row">'+btn('rules','本街玩法','mint')+btn('team','合体技','gold')+(sideMode()?'':btn('album','相册'))+'</div><p><b>戳戳猫咪。</b>三只猫各有一声「老吴」。长按中间的'+profile.names[1]+'看它哈气。连续换错两次也会触发。</p><p><b>连点合体。</b>点两只或三只亮着的猫，再点食材。也能点顶部「合体」查看所需能量。</p>'+helpText+skills.map((v,i)=>sheet(i,'<b>'+profile.names[i]+' · '+skillNames[i]+'</b><small>'+v+'，'+cost(i)+' 步充满</small>')).join('')+
   '<p>出餐得一星，至少剩 1 步得两星。本夜剩 '+Math.max(3,7-Math.floor((profile.run.night-1)/6))+' 步可得三星。完成 36 夜后可在烟花集继续摆摊。</p>'+
-  '<p><b>店铺经营。</b>去夜市选猫潜水，点鱼追捕，捞箱补货。晚上开店，点桌单帮三只猫赚小费。也可以进厨房自己控火、摆盘。</p>'+
+  '<p><b>店铺经营。</b>点鱼追捕，捞箱补货。点下潜或上浮切换海域，返航后点亮图鉴。晚市赚的金币能升级气瓶和渔网，集齐深海鱼种能提高每桌收入。也可以进厨房自己做菜。</p>'+
   '<small>按 1、2、3 选猫，H 看提示，Esc 取消。街区可以重开当前一夜。</small>'+btn('close','知道了','gold'));
 }
 const handlers={
   ...House.handlers,...Challenge.handlers,...Rivals.handlers,...Rogue.handlers,...Life.handlers,...Social.handlers,
-  ...Kitchen.handlers,...Tide.handlers,...Pan.handlers,...Harbor.handlers,...Dive.handlers,...Service.handlers,
+  ...Kitchen.handlers,...Tide.handlers,...Pan.handlers,...Harbor.handlers,...Gear.handlers,...Dive.handlers,...Service.handlers,
   market,coinBox,life:Life.open,social:Social.open,rogue:Rogue.open,
   house:House.open,album:House.album,challenge:modeMenu,exitChallenge:()=>sideMode().exit(),
   team:showTeams,arm:armTeam,gift:takeGift,rules:()=>Rivals.active()||Rogue.active()?modeMenu():showRules(),
