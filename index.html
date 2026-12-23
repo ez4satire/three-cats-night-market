@@ -3262,6 +3262,14 @@ const saveKey='night-market-v1';
 const prices=[110,200,300];
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 const compactEffects=navigator.hardwareConcurrency<=4||navigator.deviceMemory<=4;
+// This device preference stays separate from transferable progress.
+const fallKey='night-market-food-motion';
+let fallMode=0;
+try{
+  const saved=localStorage.getItem(fallKey);
+  if(saved==='1'||saved==='2')fallMode=Number(saved);
+}catch{}
+const showFalls=()=>fallMode===1||fallMode===0&&!reduced.matches;
 const cost=i=>Engine.cost(i,profile.levels);
 const stageStatus=()=>Engine.status(profile.run,profile.levels);
 const story=n=>stories[Engine.recipe(n)-1];
@@ -3444,12 +3452,10 @@ function swapAnimation(a,b,reverse){
     motion(cells[i].firstChild,reverse?[rest,moved,rest]:[rest,moved],reverse?205:112);
   }
 }
-// Falling food skips cells still frozen in place. Newly spawned pieces enter from the top.
-function dropAnimation(frame,after,duration){
-  if(compactEffects||frame.clear.length>14){
-    motion(board,[{transform:frame.rise?'translateY(3%)':'translateY(-3%)',opacity:.68},{transform:'none',opacity:1}],duration);
-    return;
-  }
+// Skip locked cells and spawn replacements just outside the tray, including reverse gravity.
+async function dropAnimation(frame,after,duration){
+  if(document.hidden||!showFalls())return;
+  const paths=[];
   const empty=new Set(frame.clear);
   for(let col=0;col<7;col++){
     const from=[],to=[];
@@ -3461,13 +3467,30 @@ function dropAnimation(frame,after,duration){
     to.forEach((i,j)=>{
       if(frame.shift&&frame.shift.some(pair=>pair[1]===i))return;
       const start=from[j]!=null?from[j]:(frame.rise?42+col:col)+step*(j-from.length+1);
-      if(start!==i)motion(cells[i].firstChild,[{transform:'translateY('+((start-i)/7*128)+'%)'},{transform:'none'}],duration);
+      if(start!==i)paths.push([cells[i].firstChild,0,(start-i)/7]);
     });
   }
   if(frame.shift)for(const [src,dst] of frame.shift){
     const dx=src%7-dst%7,dy=Math.floor(src/7)-Math.floor(dst/7);
-    const jump=Math.abs(dx)+Math.abs(dy)>1;
-    motion(cells[dst].firstChild,[{transform:jump?'scale(.2)':'translate('+dx*128+'%,'+dy*128+'%)',opacity:jump ? .2 : 1},{transform:'none',opacity:1}],duration);
+    paths.push([cells[dst].firstChild,dx,dy,Math.abs(dx)+Math.abs(dy)>1]);
+  }
+  // One short clock even for 49 sprites. No per-frame layout reads or persistent layers.
+  const start=performance.now();
+  let handle;
+  function paint(now){
+    if(document.hidden||!showFalls())return;
+    const t=Math.max(0,Math.min(1,(now-start)/duration));
+    const left=1-t*t*(2-t);
+    for(const [chip,x,y,portal] of paths){
+      chip.style.transform=portal?'scale('+(1-.8*left)+')':'translate('+(x*128*left)+'%,'+(y*128*left)+'%)';
+    }
+    if(t<1)handle=requestAnimationFrame(paint);
+  }
+  paint(start);
+  try{await pause(duration);}
+  finally{
+    cancelAnimationFrame(handle);
+    for(const [chip] of paths)chip.style.transform='';
   }
 }
 async function cascade(action,outcome){
@@ -3481,33 +3504,35 @@ async function cascade(action,outcome){
     if(!reduced.matches)await pause(106);
   }
   const list=outcome.frames;
-  if(reduced.matches&&outcome.rescue)await helpFromMom(outcome.rescue.action);
+  const instant=reduced.matches&&!showFalls();
+  if(instant&&outcome.rescue)await helpFromMom(outcome.rescue.action);
   for(let j=0;j<list.length;j++){
     if(document.hidden)break;
     const frame=list[j], next=list[j+1]||profile.run;
     if(outcome.rescue&&j===outcome.rescue.index)await helpFromMom(outcome.rescue.action);
-    const delay=j>3?65:124;
+    // Keep the opening drops readable without locking input for long cascades.
+    const delay=j>3?42:124;
+    const fallTime=j>3?64:j?155:frame.clear.length>14?225:195;
     boardView(frame.board,frame.ice);
     celebrate(j,frame,action.cat!==undefined);
-    collectAudio(reduced.matches?list:[frame],j);
-    if(reduced.matches)break;
+    collectAudio(instant?list:[frame],j);
+    if(instant)break;
     if(j||action.cat!==undefined||frame.clear.length>=7){
       $('fx').textContent=j?(j+1)+' 连消！':action.cat>=3?teamNames[action.cat-3]:action.cat!==undefined?profile.names[action.cat]+'出爪！':'大丰收！';
       $('fx').hidden=false;
       motion($('fx'),[{transform:'scale(.7)',opacity:.2},{transform:'scale(1.05)',opacity:1,offset:.35},{transform:'translateY(-16%)',opacity:.65}],delay*2);
     }
     // A single board pulse replaces up to 98 independent animations on a full sweep.
-    if(compactEffects||frame.clear.length>14){
+    if(compactEffects||reduced.matches||frame.clear.length>14){
       for(const i of frame.clear)cells[i].classList.add('swept');
       motion(board,[{transform:'scale(1)'},{transform:'scale(.98)'}],delay);
     }else for(const i of frame.clear){
-      motion(cells[i].firstChild,[{transform:'scale(1.18)',opacity:1},{transform:'scale(.16)',opacity:0}],delay+10);
+      motion(cells[i].firstChild,[{transform:'scale(1.18)',opacity:1},{transform:'scale(.16)',opacity:0}],delay);
       motion(cells[i],[{background:'#ffdb76'},{background:'#ff835655'}],delay);
     }
     await pause(delay);
     boardView(next.board,next.ice);
-    dropAnimation(frame,next,delay);
-    await pause(delay);
+    await dropAnimation(frame,next,fallTime);
   }
 }
 async function move(action){
@@ -3696,10 +3721,21 @@ function applyNames(){
   if(!names.every(validName)){$('notice').textContent='请给每只猫填 1 至 4 个字，去掉空格和特殊符号。';return;}
   profile.names=names;save();draw();shop();
 }
+function setFallMode(mode){
+  if(![0,1,2].includes(mode))return;
+  fallMode=mode;
+  let temporary=false;
+  try{localStorage.setItem(fallKey,String(mode));}catch{temporary=true;}
+  vault();
+  if(temporary)$('notice').textContent='当前设备不能保存设置，本次游戏仍然生效。';
+}
 function vault(){
   const status=protectOld?'旧存档无法读取，已保留。请导入备份恢复。':extraLocked?'小屋存档无法读取，已保留。请导入新版备份。':expansionLocked?'经营和新玩法记录无法读取，已保留。请导入 3.0 备份。':storage?'已在这个浏览器自动存档，每次操作都会保存。':'浏览器禁止存储，请在退出前导出存档。';
   showPanel('夜市存档','<p>'+status+'</p><div class="sheet"><div><b>'+badge(profile.run.night)+' · '+story(profile.run.night).title+'</b>剩余 '+profile.run.moves+' 步，已集齐 '+Math.min(profile.cleared,36)+' 道食谱</div>'+icons('save')+'</div>'+
-    '<p>更换浏览器、移动游戏文件或清理浏览器数据前，请先导出备份。</p><div class="row">'+btn('export','导出存档','gold')+btn('import','导入存档')+'</div>'+btn('rename','给猫咪改名','mint')+'<small>三猫夜市 3.0　·　备份含小屋、经营、摆摊和首领战</small>');
+    '<div><b>食材掉落动画</b>　<small>'+(showFalls()?'已开启':fallMode===0?'系统已减弱动态效果':'已关闭')+'</small></div>'+
+    '<div class="row" role="group" aria-label="食材掉落动画">'+['跟随系统','开启','关闭'].map((label,i)=>
+      '<button data-act="fallMode:'+i+'" aria-pressed="'+(fallMode===i)+'" class="'+(fallMode===i?'gold':'')+'">'+label+'</button>').join('')+'</div>'+
+    '<p>更换浏览器、移动游戏文件或清理浏览器数据前，请先导出备份。</p><div class="row">'+btn('export','导出存档','gold')+btn('import','导入存档')+'</div>'+btn('rename','给猫咪改名','mint')+'<small>三猫夜市 3.0.1　·　备份含小屋、经营、摆摊和首领战</small>');
   if(typeof HomeScreen!=='undefined')HomeScreen.details();
 }
 function backup(){
@@ -3748,7 +3784,7 @@ const handlers={
   team:showTeams,arm:armTeam,gift:takeGift,rules:()=>Rivals.active()||Rogue.active()?modeMenu():showRules(),
   next:()=>begin(profile.run.night+1),retry:()=>begin(profile.run.night),visit:askStart,start:begin,
   restart:()=>askStart(profile.run.night,true),map,shop,buy,save:vault,export:backup,import:()=>$('import').click(),restore,rename,apply:applyNames,
-  book,close:back,hint,help,
+  book,close:back,hint,help,fallMode:setFallMode,
   audio:()=>{profile.muted=!profile.muted;save();draw();if(profile.muted)Chime.quiet();else sound('tap');}
 };
 document.addEventListener('click',e=>{
