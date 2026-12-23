@@ -1,7 +1,7 @@
 'use strict';
 // The release builder stamps the exact game digest. A failed deployment must
 // never replace a usable offline edition with a truncated page or error page.
-const digest = '41883808073d073113cfd81b5b46e8c3d3b8d74eeb1982f62e3f6854967e9bc7';
+const digest = 'd7f262d51c8b627cd6cdf3322b9ee1d315d22cb01e5fbec85a32a403e4de9c7a';
 const base = new URL(self.registration.scope);
 const prefix = 'three-cats:' + base.pathname + ':';
 const version = prefix + digest;
@@ -11,7 +11,7 @@ const extras = ['manifest.webmanifest','apple-touch-icon.png','icon-192.png','ic
 
 async function saveGame(cache) {
   const result = await fetch(game + '?build=' + digest.slice(0,12), {cache:'no-store', redirect:'error'});
-  if (!result.ok || !result.headers.get('Content-Type')?.includes('text/html')) {
+  if (!result.ok || !(result.headers.get('Content-Type') || '').includes('text/html')) {
     throw new Error('Missing game');
   }
   const bytes = await result.clone().arrayBuffer();
