@@ -240,6 +240,115 @@ button.warning{background:#b83035}
  }
  @media(max-aspect-ratio:51/100){:root{font-size:.212vw}}
 }
+/* Desktop counter and compact touch controls share the same six destinations. */
+header{gap:7rem}
+#join{padding:0 10rem;font-size:17rem;border-color:#341d3a;box-shadow:var(--bevel),var(--lift);gap:4rem}
+#join:not(.gold){background:linear-gradient(#6e4c83,#472c5e)}
+#join.ultimate{background:linear-gradient(#ffda56,#ff8053)}
+#district{padding:3rem 7rem;background:#b84238;font-size:14rem;line-height:1.2;border:0;border-radius:4rem;color:#fff8db;text-shadow:none;box-shadow:0 2rem #873130}
+#stage.racing .place,#stage.racing #money{filter:none;opacity:1}
+nav{gap:6rem}
+nav button{padding:2rem;min-width:0;flex-direction:column;gap:3rem;font-size:15rem;line-height:1.1;height:63rem}
+nav button[data-act="house"]{background:linear-gradient(#427683,#254257)}
+nav button[data-act="challenge"]{background:linear-gradient(#895176,#523357)}
+nav button svg{height:25rem;width:25rem}
+nav button[data-act="exitChallenge"],.racing nav button{flex-direction:row;gap:8rem}
+.cell[data-mark]:after{content:attr(data-mark);position:absolute;top:0;right:0;z-index:2;font-size:13rem;line-height:18rem;height:18rem;width:18rem;border-radius:0 0 0 4rem;background:#88375d;color:#fff3b5;text-align:center;pointer-events:none}
+#board[data-zone="0"] .cell[data-mark]:after{content:"";width:15rem;height:16rem;top:3rem;right:3rem;border-radius:6rem;background:linear-gradient(#ffc756 0 18%,#d63732 18% 42%,#ff8060 42% 65%,#c52938 65% 82%,#ffc756 82%);box-shadow:0 0 0 1rem #582335,0 3rem #ffc756}
+#board[data-zone="1"] .cell[data-mark]:after,#board[data-zone="5"] .cell[data-mark]:after{background:#23506f;color:#a9ffff}
+#board[data-zone="5"] .cell[data-mark]:after{content:"≈"}
+#board[data-zone="4"] .cell[data-mark]{box-shadow:inset 0 0 0 4rem #ca90ff}
+#board .cell.aimed:before{box-shadow:inset 0 0 0 4rem #ffe775}
+#board .cell.swept{background:#ffca62}
+#board .swept i{opacity:.62;transform:scale(.7)}
+#award{position:fixed;z-index:32;bottom:1.5%;left:4%;right:4%;max-width:300px;margin:auto;pointer-events:none;background:#38213d;border:2px solid #ffca58;color:#ffe793;border-radius:9px;box-shadow:0 4px #231329;text-align:center;font-size:14px;line-height:1.4;padding:7px}
+.visit{background:#f8cf91;border-radius:7rem;padding:8rem;text-align:center}
+.visit .sheet{border:0;background:none;text-align:left;padding:2rem 6rem 8rem}
+.visit button{flex-direction:column;gap:0;padding:4rem}
+.boss-win{color:#af3c27;text-align:center}
+.pair-row{display:flex;justify-content:flex-start;gap:12rem;text-align:left;white-space:normal;line-height:1.45;padding:11rem}
+.pair-row:disabled{filter:none;background:#634052;color:#fff2da;opacity:1}
+.pair-row small{display:block}
+.squad{display:flex;width:30%;flex:none;justify-content:center;align-items:center}
+.squad .portrait{width:44%;flex-shrink:0}
+.squad .portrait+.portrait{margin-left:-10%}
+#burst{position:absolute;left:2%;top:2%;width:96%;height:96%;display:flex;flex-direction:column;justify-content:center;align-items:center;pointer-events:none;overflow:hidden;z-index:7;color:#ffe780;text-align:center;background:radial-gradient(ellipse,#7b3453e8,#1f0e2afa 78%);border:5rem solid #ffb752;box-shadow:inset 0 0 0 5rem #883645;border-radius:9rem}
+#burst:before,#burst:after{content:"";position:absolute;top:12%;width:83%;height:75%;border-top:3rem dashed #ffb756;border-bottom:3rem dashed #ffb756;opacity:.7}
+#burst:after{top:9%;width:66%;height:81%;opacity:.4}
+#burst b{font-size:24rem;letter-spacing:5rem;line-height:1.5;color:#fff9cd}
+#burst strong{font-size:53rem;line-height:1.28;letter-spacing:5rem;text-shadow:0 5rem #a23938,0 10rem #220f36}
+#burst .squad{width:70%;margin-top:8%;margin-bottom:2%}
+#burst .portrait{position:relative;filter:drop-shadow(0 7rem #231433)}
+#burst .portrait:nth-child(2){z-index:1}
+@media(max-aspect-ratio:23/20),(max-width:710px) and (min-height:500px){
+ header{gap:6rem}
+ #join{padding:0 8rem;font-size:16rem}
+ #money{min-width:65rem;padding:0 6rem}
+ .place{padding:0 6rem;gap:6rem}
+ #night{padding-right:6rem}
+ #district{font-size:13rem;padding:2rem 5rem}
+ nav button{font-size:14rem;font-size:max(11px,14rem);gap:2rem;height:52rem}
+ nav button svg{height:21rem;width:21rem}
+ .pair-row{font-size:14px;padding:7px;gap:8px}
+ #burst strong{font-size:48rem}
+}
+@media(max-width:350px),(max-height:580px){
+ #join svg{display:none}
+ header{gap:4rem}
+ #district{font-size:11px}
+ #join{font-size:12px}
+}
+@media(max-height:499px) and (min-aspect-ratio:23/20){
+ nav button{font-size:10px}
+ nav button svg{width:16px;height:16px}
+ header .square{min-width:25px}
+ .place{padding:0 6rem;gap:6rem}
+}
+/* Fixed pixel layers, independent of the CSS aspect ratio feature. */
+#h-room,.h-print,.h-sample,.h-missing{display:block;position:relative;overflow:hidden;width:100%}
+#h-room:before,.h-print:before,.h-sample:before,.h-missing:before{content:"";display:block;padding-top:55.9524%}
+#h-room,.h-print{border:2px solid #442037;border-radius:5px;background:#462841}
+#h-room canvas,.h-print canvas,#h-actors,.portrait .h-outfit{position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;image-rendering:pixelated}
+.h-face.portrait{position:absolute;margin:0;pointer-events:none}
+.h-face.portrait:before{display:none}
+.h-spot{position:absolute;padding:0;min-height:0;min-width:0;background:none;box-shadow:none;border:0}
+.h-spot:active,.h-spot:focus-visible{outline:2px dashed #fff4bf}
+.h-sleep{position:absolute;top:37%;left:68%;color:#ddfcff}
+.h-sleep svg+svg{vertical-align:top;transform:translateY(-55%) scale(.7)}
+#h-caption{font-size:.94em;min-height:2.8em;line-height:1.4;padding:0 4rem}
+.h-stock,.h-tabs,.h-album{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9rem;padding-bottom:5rem}
+.h-stock-0{grid-template-columns:repeat(4,minmax(0,1fr))}
+.h-stock button,.h-tabs button,.h-album button{min-height:36px;padding:4rem;gap:2rem;line-height:1.5}
+.h-stock button,.h-album button{display:flex;flex-direction:column;justify-content:center}
+.h-stock button small{display:flex;align-items:center}
+.h-stock button:disabled{opacity:1;background:#eed39b;color:#6e4130}
+.h-album{grid-template-columns:repeat(2,minmax(0,1fr));gap:11rem}
+.h-album button{background:#fffae8;color:#64293b;text-shadow:none;white-space:normal;padding:6rem}
+.h-print,.h-missing{flex:none;border-radius:3rem}
+.h-missing{background:#e0bb8c;color:#b68661;border:2px dashed #b37954}
+.h-missing svg{position:absolute;left:35%;top:25%;width:30%;height:50%}
+.h-album small{color:#8d4a3a;white-space:normal}
+#details>.h-print{width:100%;margin:0 auto}
+.race-ticket{
+  display:flex;flex-direction:column;align-items:flex-start;gap:4rem;
+  border:3rem solid var(--ink);border-radius:9rem;padding:15rem 20rem;
+  background:linear-gradient(90deg,#231332f5 4%,#291733be 53%,#29173318),var(--race-scene,var(--lane)) center 53%/cover;
+  color:#ffedcb;text-shadow:0 2rem #281329
+}
+.race-ticket b{font-size:1.4em;color:var(--gold)}
+.race-ticket span{font:700 1em Consolas,monospace;color:#aaf9db}
+.race-code{display:flex;gap:8rem}
+.race-code input,#race-url{
+  flex:1;min-width:0;width:100%;font:700 16px/1.4 Consolas,monospace;
+  color:#542e3b;background:#fffae7;border:2rem solid #97513c;border-radius:7rem;
+  padding:6rem 10rem;user-select:text;-webkit-user-select:text
+}
+.race-code input{text-transform:uppercase}
+#race-url{font-size:14px}
+.race-info{text-align:center;line-height:1.5}
+#race-picture{display:block;width:245rem;min-width:140px;max-width:100%;height:auto;margin:0 auto;cursor:zoom-in;-webkit-touch-callout:default;user-select:auto;-webkit-user-select:auto}
+@media(min-width:750px){#race-picture{width:224rem}}
+#race-picture.large{width:100%;cursor:zoom-out}
 #opening{position:fixed;top:0;right:0;bottom:0;left:0;z-index:10;background:#20132b;display:flex;flex-direction:column;align-items:center;justify-content:center;font:16px/1.8 sans-serif;color:#fff4cb;text-align:center;padding:18px}
 #opening b{font-size:28px;color:#ffc448}
 #opening div{margin-top:18px;font-size:14px;animation:show-help 6s steps(1,end)}
@@ -271,30 +380,38 @@ button.warning{background:#b83035}
 <symbol id="snooze" viewBox="0 0 16 16"><path fill="#291936" d="M1 1h14v6h-3v2h3v6H1V9h3V7H1Z"/><path fill="#b8f2ff" d="M2 2h12v3h-2v2h-2v2H8v2h6v3H2v-3h2V9h2V7h2V5H2Z"/><path fill="white" d="M2 2h12v1H2z"/></symbol>
 <symbol id="flutter" viewBox="0 0 18 16"><path fill="#421838" d="M0 2h5v2h2v2h4V4h2V2h5v7h-2v5h-5v-2H7v2H2V9H0zM5 0h2v2H5zm6 0h2v2h-2z"/><path fill="#ff90bb" d="M2 4h3v2h2v3H4V8H2zm14 0h-3v2h-2v3h3V8h2z"/><path fill="#ffce75" d="M3 9h4v2H3zm8 0h4v2h-4zM8 7h2v4H8z"/><path fill="#fff6d6" d="M2 4h2v2H2zm12 0h2v2h-2z"/></symbol>
 <symbol id="puff" viewBox="0 0 16 16"><path fill="#4b3153" d="M6 0h4v1h3v2h2v3h1v4h-1v3h-2v2h-3v1H6v-1H3v-2H1v-3H0V6h1V3h2V1h3Z"/><path fill="#98dfff" d="M5 2h6v1h2v2h1v6h-1v2h-2v1H5v-1H3v-2H2V5h1V3h2Z"/><path fill="#fffdf1" d="M5 3h4v2H6v2H4v2H3V5h2zm6 7h2v2h-2z"/></symbol>
+<symbol id="cottage" viewBox="0 0 20 20"><path fill="#ffce77" d="M2 8h16v11H2z"/><path fill="#a94153" d="M1 1h3v2h2v1h8V3h2V1h3v9h-3V8H4v2H1z"/><path fill="#fe8467" d="M2 2h2v3h12V2h2v6H2z"/><path fill="#ffed9f" d="M6 3h8v3H6zM4 9h12v8H4z"/><path fill="#50324e" d="M7 13h1v-2h4v2h1v6H7zM1 18h18v2H1z"/><path fill="#ff998f" d="M4 10h2v3H4zm10 0h2v3h-2z"/></symbol>
+<symbol id="trophy" viewBox="0 0 20 20"><path fill="#ed8035" d="M4 2h12v1h4v6h-2v2h-4v2h-2v3h3v3H5v-3h3v-3H6v-2H2V9H0V3h4z"/><path fill="#ffd954" d="M4 1h12v2h4v2H0V3h4zm1 4h10v5h-2v2H7v-2H5zm4 7h2v5h4v1H5v-1h4z"/><path fill="#653652" d="M2 5h2v4H2zm14 0h2v4h-2z"/><path fill="#fffbd5" d="M5 2h8v1H5zm4 2h2v2h2v1h-2v2H9V7H7V6h2z"/></symbol>
+<symbol id="duo" viewBox="0 0 20 20"><path fill="#ffcf53" d="M1 3h2v2h6V3h2v10H1z"/><path fill="#fffcdd" d="M9 8h2v2h6V8h2v10H9z"/><path fill="#602c43" d="M3 7h2v3H3zm4 0h2v3H7zm4 5h2v3h-2zm4 0h2v3h-2z"/></symbol>
 </defs></svg>
 
 <main id="stage">
 <h1 aria-label="三猫夜市"></h1>
 <header>
   <button class="place" data-act="map"><span id="night">第 1 夜</span><span id="place">灯笼巷</span></button>
+  <button id="join" data-act="team" title="合体技能"><svg><use href="#duo"/></svg><span>合体</span></button>
   <button id="money" data-act="shop" aria-label="金币和升级"><svg><use href="#coin"/></svg><span id="coins">60</span></button>
   <button class="square" id="music" data-act="audio" aria-label="静音"><svg><use href="#sound"/></svg></button>
   <button class="square" id="help" data-act="help" aria-label="玩法说明"><svg><use href="#ask"/></svg></button>
 </header>
 <section id="cats" aria-label="三只猫的技能"></section>
 <section id="order" class="paper">
-  <div class="ticket"><div><b>今夜招牌</b><strong id="dish">烤鱼饭团</strong></div><div id="needs"></div></div>
+  <div class="ticket"><div><button id="district" data-act="rules">点灯笼</button><strong id="dish">烤鱼饭团</strong></div><div id="needs"></div></div>
   <div class="moves"><label>剩余步数</label><strong id="moves">16</strong></div>
 </section>
-<section id="tray" aria-label="食材盘"><div id="board"><button class="cell" data-index="0" aria-label="食材"><i></i></button><button class="cell" data-index="1" aria-label="食材"><i></i></button><button class="cell" data-index="2" aria-label="食材"><i></i></button><button class="cell" data-index="3" aria-label="食材"><i></i></button><button class="cell" data-index="4" aria-label="食材"><i></i></button><button class="cell" data-index="5" aria-label="食材"><i></i></button><button class="cell" data-index="6" aria-label="食材"><i></i></button><button class="cell" data-index="7" aria-label="食材"><i></i></button><button class="cell" data-index="8" aria-label="食材"><i></i></button><button class="cell" data-index="9" aria-label="食材"><i></i></button><button class="cell" data-index="10" aria-label="食材"><i></i></button><button class="cell" data-index="11" aria-label="食材"><i></i></button><button class="cell" data-index="12" aria-label="食材"><i></i></button><button class="cell" data-index="13" aria-label="食材"><i></i></button><button class="cell" data-index="14" aria-label="食材"><i></i></button><button class="cell" data-index="15" aria-label="食材"><i></i></button><button class="cell" data-index="16" aria-label="食材"><i></i></button><button class="cell" data-index="17" aria-label="食材"><i></i></button><button class="cell" data-index="18" aria-label="食材"><i></i></button><button class="cell" data-index="19" aria-label="食材"><i></i></button><button class="cell" data-index="20" aria-label="食材"><i></i></button><button class="cell" data-index="21" aria-label="食材"><i></i></button><button class="cell" data-index="22" aria-label="食材"><i></i></button><button class="cell" data-index="23" aria-label="食材"><i></i></button><button class="cell" data-index="24" aria-label="食材"><i></i></button><button class="cell" data-index="25" aria-label="食材"><i></i></button><button class="cell" data-index="26" aria-label="食材"><i></i></button><button class="cell" data-index="27" aria-label="食材"><i></i></button><button class="cell" data-index="28" aria-label="食材"><i></i></button><button class="cell" data-index="29" aria-label="食材"><i></i></button><button class="cell" data-index="30" aria-label="食材"><i></i></button><button class="cell" data-index="31" aria-label="食材"><i></i></button><button class="cell" data-index="32" aria-label="食材"><i></i></button><button class="cell" data-index="33" aria-label="食材"><i></i></button><button class="cell" data-index="34" aria-label="食材"><i></i></button><button class="cell" data-index="35" aria-label="食材"><i></i></button><button class="cell" data-index="36" aria-label="食材"><i></i></button><button class="cell" data-index="37" aria-label="食材"><i></i></button><button class="cell" data-index="38" aria-label="食材"><i></i></button><button class="cell" data-index="39" aria-label="食材"><i></i></button><button class="cell" data-index="40" aria-label="食材"><i></i></button><button class="cell" data-index="41" aria-label="食材"><i></i></button><button class="cell" data-index="42" aria-label="食材"><i></i></button><button class="cell" data-index="43" aria-label="食材"><i></i></button><button class="cell" data-index="44" aria-label="食材"><i></i></button><button class="cell" data-index="45" aria-label="食材"><i></i></button><button class="cell" data-index="46" aria-label="食材"><i></i></button><button class="cell" data-index="47" aria-label="食材"><i></i></button><button class="cell" data-index="48" aria-label="食材"><i></i></button></div><div id="fx" hidden></div></section>
+<section id="tray" aria-label="食材盘"><div id="board"><button class="cell" data-index="0" aria-label="食材"><i></i></button><button class="cell" data-index="1" aria-label="食材"><i></i></button><button class="cell" data-index="2" aria-label="食材"><i></i></button><button class="cell" data-index="3" aria-label="食材"><i></i></button><button class="cell" data-index="4" aria-label="食材"><i></i></button><button class="cell" data-index="5" aria-label="食材"><i></i></button><button class="cell" data-index="6" aria-label="食材"><i></i></button><button class="cell" data-index="7" aria-label="食材"><i></i></button><button class="cell" data-index="8" aria-label="食材"><i></i></button><button class="cell" data-index="9" aria-label="食材"><i></i></button><button class="cell" data-index="10" aria-label="食材"><i></i></button><button class="cell" data-index="11" aria-label="食材"><i></i></button><button class="cell" data-index="12" aria-label="食材"><i></i></button><button class="cell" data-index="13" aria-label="食材"><i></i></button><button class="cell" data-index="14" aria-label="食材"><i></i></button><button class="cell" data-index="15" aria-label="食材"><i></i></button><button class="cell" data-index="16" aria-label="食材"><i></i></button><button class="cell" data-index="17" aria-label="食材"><i></i></button><button class="cell" data-index="18" aria-label="食材"><i></i></button><button class="cell" data-index="19" aria-label="食材"><i></i></button><button class="cell" data-index="20" aria-label="食材"><i></i></button><button class="cell" data-index="21" aria-label="食材"><i></i></button><button class="cell" data-index="22" aria-label="食材"><i></i></button><button class="cell" data-index="23" aria-label="食材"><i></i></button><button class="cell" data-index="24" aria-label="食材"><i></i></button><button class="cell" data-index="25" aria-label="食材"><i></i></button><button class="cell" data-index="26" aria-label="食材"><i></i></button><button class="cell" data-index="27" aria-label="食材"><i></i></button><button class="cell" data-index="28" aria-label="食材"><i></i></button><button class="cell" data-index="29" aria-label="食材"><i></i></button><button class="cell" data-index="30" aria-label="食材"><i></i></button><button class="cell" data-index="31" aria-label="食材"><i></i></button><button class="cell" data-index="32" aria-label="食材"><i></i></button><button class="cell" data-index="33" aria-label="食材"><i></i></button><button class="cell" data-index="34" aria-label="食材"><i></i></button><button class="cell" data-index="35" aria-label="食材"><i></i></button><button class="cell" data-index="36" aria-label="食材"><i></i></button><button class="cell" data-index="37" aria-label="食材"><i></i></button><button class="cell" data-index="38" aria-label="食材"><i></i></button><button class="cell" data-index="39" aria-label="食材"><i></i></button><button class="cell" data-index="40" aria-label="食材"><i></i></button><button class="cell" data-index="41" aria-label="食材"><i></i></button><button class="cell" data-index="42" aria-label="食材"><i></i></button><button class="cell" data-index="43" aria-label="食材"><i></i></button><button class="cell" data-index="44" aria-label="食材"><i></i></button><button class="cell" data-index="45" aria-label="食材"><i></i></button><button class="cell" data-index="46" aria-label="食材"><i></i></button><button class="cell" data-index="47" aria-label="食材"><i></i></button><button class="cell" data-index="48" aria-label="食材"><i></i></button></div><div id="fx" hidden></div><div id="burst" hidden></div></section>
 <div id="tips"><span id="tip" role="status">交换相邻食材，横竖连成 3 个就能收集</span><button class="gold" data-act="hint"><svg><use href="#bulb"/></svg>提示</button></div>
 <nav>
   <button data-act="map"><svg><use href="#map"/></svg>街区</button>
+  <button data-act="house"><svg><use href="#cottage"/></svg>小屋</button>
+  <button data-act="challenge"><svg><use href="#trophy"/></svg>挑战</button>
   <button data-act="shop"><svg><use href="#shop"/></svg>升级</button>
   <button data-act="book"><svg><use href="#book"/></svg>食谱</button>
   <button data-act="save"><svg><use href="#save"/></svg>存档</button>
+  <button data-act="exitChallenge" hidden><svg><use href="#map"/></svg>回主线</button>
 </nav>
 </main>
+<div id="award" role="status" hidden></div>
 <dialog id="dialog" class="paper" aria-labelledby="heading"><div class="title"><h2 id="heading"></h2><button aria-label="关闭" class="square" data-act="close" id="dismiss"><svg><use href="#close"/></svg></button></div><section id="details"></section><div id="notice" role="status"></div></dialog>
 <input hidden id="import" type="file" accept=".json,application/json">
 <script>
@@ -438,7 +555,7 @@ const Engine = (() => {
   }
   const hint = run => run.moves && (run.left.some(Boolean) || run.ice.includes(1))
     ? findMove(run.board,run.ice,run.left) : null;
-  function fresh(n, ice, old) {
+  function fresh(n, ice, old, rng) {
     const options = [0,1,2,3,4,5].slice(0,foods(n));
     const tutorial = !old && n===1;
     let board;
@@ -453,7 +570,7 @@ const Engine = (() => {
           board[i] = f;
           return !linked(board,i);
         });
-        board[i] = safe[Math.floor(Math.random()*safe.length)];
+          board[i] = safe[Math.floor(rng()*safe.length)];
       }
       const move = findMove(board,ice,tutorial ? targets(1) : null);
       if (!move) continue;
@@ -465,25 +582,93 @@ const Engine = (() => {
     }
     return board;
   }
-  function create(night,levels) {
+  function create(night,levels,rng=Math.random) {
     const need = targets(night), ice = frost(night);
     const total = limit(night) + levels[3];
     const energy = [night===1 ? cost(0,levels) : 0,0,0];
-    return {night, board:fresh(night,ice), ice, need, left:need.slice(), energy, moves:total, total};
+    return {night, board:fresh(night,ice,null,rng), ice, need, left:need.slice(), energy, moves:total, total};
   }
   function status(run, levels) {
     if (!run.left.some(Boolean) && !run.ice.includes(1)) return 'won';
     if (run.moves || run.energy.some((v,i) => v >= cost(i,levels))) return 'play';
     return 'lost';
   }
-  function power(board,cat,a) {
+  const groups = [[0],[1],[2],[0,1],[0,2],[1,2],[0,1,2]];
+  const team = cat => inRange(cat,6) ? groups[cat].slice() : [];
+  function power(board,cat,a,ice=[]) {
+    if (!inRange(cat,6) || !inRange(a,48)) return [];
+    if (cat===6) return cells.slice();
     if (cat===2) return cells.filter(i => board[i]===board[a]);
+    // Both combo footprints slide in at the edges to keep all nine central cells.
+    const x = a%7, y = Math.floor(a/7);
+    const wide = cat===3 || cat===4;
+    const cx = wide ? Math.max(1,Math.min(5,x)) : x;
+    const cy = wide ? Math.max(1,Math.min(5,y)) : y;
     return cells.filter(i => {
-      const dx = Math.abs(i%7-a%7), dy = Math.abs(Math.floor(i/7)-Math.floor(a/7));
-      return cat===1 ? !dx || !dy : dx<=1 && dy<=1;
+      const dx = Math.abs(i%7-cx), dy = Math.abs(Math.floor(i/7)-cy);
+      if (cat===3) return dx<=1 || dy<=1;
+      if (cat===1 || cat===5) return !dx || !dy || (cat===5 && ice[i]);
+      return (dx<=1 && dy<=1) || (cat===4 && board[i]===board[a]);
     });
   }
-  function fall(run,clear) {
+  // Timers and markers derive from a saved position. Reloads, upgrades and retries
+  // never need a second turn counter or a new field in an existing run.
+  const district = night => Math.min(6,Math.floor((night-1)/6));
+  const coast = [0,1,2,3,4,5,6,13,20,27,34,41,48,47,46,45,44,43,42,35,28,21,14,7];
+  const contracts = [
+    ['留 4 步出餐',r=>r.moves>=4],
+    ['九格留 3 能量出餐',r=>r.energy[0]>=3],
+    ['十字留 4 能量出餐',r=>r.energy[1]>=4],
+    ['同类留 5 能量出餐',r=>r.energy[2]>=5],
+    ['三猫各留 2 能量出餐',r=>r.energy.every(v=>v>=2)],
+    ['留 2 步出餐',r=>r.moves>=2],
+    ['三猫各留 1 能量出餐',r=>r.energy.every(v=>v>=1)]
+  ];
+  function bossWon(run) {
+    return run.night%6===0 && !run.left.some(Boolean) && !run.ice.includes(1)
+      && contracts[district(run.night)][1](run);
+  }
+  function zone(run) {
+    const d=district(run.night), t=run.total-run.moves;
+    const boss=run.night%6===0 ? contracts[d][0] : '';
+    const free=i=>!run.ice[i];
+    let marks=[], rule;
+    if (d===0) {
+      marks=[8,24,40].map(i=>(i+9*t+run.night-1)%49);
+      rule='消灯笼，每盏多得 2 金币';
+    } else if (d===1) {
+      const row=(run.night+t*2)%7;
+      marks=cells.filter(i=>Math.floor(i/7)===row && free(i));
+      rule='每走一步，水流带食材右移';
+    } else if (d===2) {
+      const row=1+(t+run.night)%5;
+      marks=[row*7+1,row*7+5];
+      rule='碰响一枚风铃，两枚一起炸开';
+    } else if (d===3) {
+      rule='云上失重，新食材从下往上飘';
+    } else if (d===4) {
+      const gates=cells.filter(free), start=(t*5+run.night)%gates.length;
+      marks=[gates[start],gates[(start+Math.floor(gates.length/2))%gates.length]];
+      rule='每走一步，两扇星门交换食材';
+    } else if (d===5) {
+      const due=3-t%3;
+      if (due===1) marks=coast.filter(free);
+      rule=due+' 步后涨潮，外圈顺时针流动';
+    } else {
+      marks=[8+(run.night+t)%5+7*((t*2+run.night)%5)];
+      rule='交换后三连消点燃九格烟花';
+    }
+    return {rule,marks,icon:'灯→铃↑门潮花'[d],boss};
+  }
+  // The indicated current flows once after the swap's first refill. Locked
+  // ingredients never move and new matches are resolved in the same cascade.
+  function shift(board,marks) {
+    const pairs=marks.map((i,k)=>[i,marks[(k+1)%marks.length]]);
+    const before=board.slice();
+    for (const [from,to] of pairs) board[to]=before[from];
+    return pairs;
+  }
+  function fall(run,clear,rise,rng) {
     const {board, ice, left} = run;
     for (const i of clear) {
       const f = board[i];
@@ -491,29 +676,35 @@ const Engine = (() => {
       ice[i] = 0;
       board[i] = -1;
     }
+    const step=rise ? 7 : -7;
     for (let col=0; col<7; col++) {
-      let dest = col+42;
-      for (let i=dest; i>=0; i-=7) {
+      let dest = rise ? col : col+42;
+      for (let i=dest; i>=0 && i<49; i+=step) {
         if (ice[i] || board[i]<0) continue;
-        while (ice[dest]) dest-=7;
+        while (ice[dest]) dest+=step;
         board[dest] = board[i];
-        dest-=7;
+        dest+=step;
       }
-      for (let i=dest; i>=0; i-=7) {
-        if (!ice[i]) board[i] = Math.floor(Math.random()*foods(run.night));
+      for (let i=dest; i>=0 && i<49; i+=step) {
+        if (!ice[i]) board[i] = Math.floor(rng()*foods(run.night));
       }
     }
   }
   /** Invalid input leaves the entire run unchanged. Frames are snapshots before gravity. */
-  function act(run, action, levels) {
+  function act(run, action, levels, rng=Math.random) {
     if (!action || !inRange(action.a,48) || status(run,levels)!=='play') return null;
     const {a,b,cat} = action;
     const {board,ice,energy} = run;
-    let clear;
+    const d=district(run.night), {marks}=zone(run), rise=d===3;
+    let clear, note='', bonus=0;
     if (cat !== undefined) {
-      if (!inRange(cat,2) || b!==undefined || energy[cat]<cost(cat,levels)) return null;
-      clear = power(board,cat,a);
-      energy[cat] = 0;
+      if (!inRange(cat,6) || b!==undefined || groups[cat].some(i=>energy[i]<cost(i,levels))) return null;
+      clear = power(board,cat,a,ice);
+      if (cat===4) {
+        // Copy before snapshotting so the cleared art and recipe credit agree.
+        for (const i of clear) board[i]=board[a];
+      }
+      for (const i of groups[cat]) energy[i]=0;
     } else {
       if (!run.moves || !inRange(b,48) || ice[a] || ice[b]) return null;
       const dist = Math.abs(a-b);
@@ -525,14 +716,37 @@ const Engine = (() => {
       for (let i=0; i<3; i++) energy[i] = Math.min(cost(i,levels),energy[i]+1);
     }
     const frames = [];
+    const lit=new Set();
     while (clear.length && frames.length < 24) {
-      frames.push({board:board.slice(), ice:ice.slice(), clear});
-      fall(run,clear);
+      let echo;
+      if (d===0) {
+        for (const i of marks) if (clear.includes(i)) lit.add(i);
+        bonus=lit.size*2;
+        if (bonus) note='点亮 '+lit.size+' 盏灯笼';
+      } else if (d===2 && !note && clear.some(i=>marks.includes(i))) {
+        const blast=new Set(clear);
+        for (const i of marks) for (const offset of [-7,-1,0,1,7]) blast.add(i+offset);
+        // Keep skill previews exact, then ring the bells as a follow-up.
+        if (cat!==undefined && !frames.length) echo=[...blast].filter(i=>!clear.includes(i));
+        else clear=[...blast];
+        note='双铃齐鸣！';
+      } else if (d===6 && cat===undefined && frames.length===2) {
+        clear=[...new Set(clear.concat(power(board,0,marks[0])))];
+        note='烟花绽放！';
+      }
+      const frame={board:board.slice(), ice:ice.slice(), clear, rise};
+      frames.push(frame);
+      fall(run,clear,rise,rng);
+      if (cat===undefined && frames.length===1 && marks.length>1 && (d===1 || d===4 || d===5)) {
+        frame.shift=shift(board,marks);
+        note=d===1 ? '顺水向右' : d===4 ? '星门互传' : '潮水推动外圈！';
+      }
       clear = matches(board);
+      if (echo && echo.length) clear=[...new Set(clear.concat(echo))];
     }
     const shuffled = !!clear.length || !findMove(board,ice);
-    if (shuffled) run.board = fresh(run.night, ice, board);
-    return {frames,shuffled};
+    if (shuffled) run.board = fresh(run.night, ice, board, rng);
+    return {frames,shuffled,note,bonus};
   }
   function array(value, size, test) {
     return Array.isArray(value) && value.length === size && Array.from(value).every(test);
@@ -550,7 +764,7 @@ const Engine = (() => {
       && array(board,49,x => inRange(x,foods(night)-1))
       && !matches(board).length && !!findMove(board,ice);
   }
-  return {create,cost,targets,recipe,act,status,hint,matches,valid,power};
+  return {create,cost,targets,recipe,act,status,hint,matches,valid,power,team,zone,bossWon};
 })();
 if (typeof module !== 'undefined') module.exports = Engine;
 
@@ -896,6 +1110,18 @@ const Chime = (() => {
       return duration;
     }
     switch (name) {
+      case 'chorus': {
+        // Schedule on the audio clock so a slow animation frame cannot spoil the timing.
+        if(musicGain){
+          const f=musicGain.gain;
+          f.cancelScheduledValues(now);
+          f.setTargetAtTime(0,now,.012);
+          f.setTargetAtTime(musicLevel,now+depth+1.85,.09);
+        }
+        [0,.46,1.05].forEach((at,i)=>effect('cat'+i,()=>meow(i),.16,depth+at,1.13));
+        if(!depth)tune([392,523,784,1047],.048);
+        break;
+      }
       case 'hiss': {
         duck(.43);
         const source = voice(9600), filter = ctx.createBiquadFilter(), amp = ctx.createGain();
@@ -1011,9 +1237,733 @@ const helpText='<p><b>收齐订单。</b>点选相邻两格或直接滑动交换
 const sheet=(i,txt,button='')=>'<div class="sheet">'+(i>=0?portrait(i):icons('shop'))+'<div>'+txt+'</div>'+button+'</div>';
 const resultHTML=(n,title,cat,line,coins)=>'<div class="medal"><div id="bow" data-pose="'+(n?'happy':'oops')+'">'+[0,1,2].map(portrait).join('')+'</div>'+(n?starRow(n):'')+'<strong>'+title+'</strong><b>'+icons('coin')+' +'+coins+' 金币</b></div>'+sheet(cat,line);
 
+// The room is drawn only on entry or interaction. Furniture is packed into
+// the same small scene whether the market runs in a phone or desktop window.
+const House=(()=>{
+  const items=['纸箱','猫爬架','鱼缸','猫窝','鲨鱼帽','黄色法袍','狗头套'];
+  const prices=[0,85,135,65,90,120,90];
+  const defaults=()=>({items:[2,0,0,0,0,0,0]});
+  function valid(h){
+    return !!h&&typeof h==='object'&&Object.keys(h).length===1&&Array.isArray(h.items)
+      &&h.items.length===7&&h.items[0]>0&&Array.from(h.items).every(x=>x===0||x===1||x===2);
+  }
+  const has=i=>extra.house.items[i]===2;
+  const dark='#311b33',cream='#fff1bd',gold='#ffbd4b';
+  // All hats share the 64-pixel registration of the existing cat faces.
+  const outfits=[
+    [
+      [dark,'M9 25V14h4V9h7V6h10V3h4V0h8v6h7v3h6v5h5v9h-3v6h-4v-5h-7v-3h-9v-2H21v3h-7v5H9z'],
+      ['#2793b3','M11 23v-8h4v-5h7V8h10V5h4V2h4v6h8v3h5v5h5v6h-5v-2H41v-3H19v3h-6v3z'],
+      ['#71dcea','M14 15h3v-4h7V9h19v2h6v4H34v-1H14zM36 4h2v4h-5V7h3z'],
+      [dark,'M21 11h5v5h-5zm21 3h5v5h-5z'],
+      ['white','M21 11h2v2h-2zm21 3h2v2h-2zM14 19h6v-2h15v1h4v2h11v2h-2v3h-3v-3h-5v2h-3v-3h-6v2h-3v-4h-7v3h-3v-1h-4z']
+    ],[
+      [dark,'M5 43h6v4h9v3h23v-2h8v-4h6v6h4v14H3V51h2z'],
+      [gold,'M7 45h3v4h9v3h25v-2h9v-4h2v5h4v11H5V52h3z'],
+      ['#cb5f23','M6 53h9v3h7v6h-4v-4h-7v-3H6zm38 1h8v-3h6v3h-5v3h-7v5h-4v-6h2z'],
+      ['#fff5b1','M8 48h3v2h8v2h9v5h-5v-2h-6v-2h-6v-2H8zm44 1h2v3h-3v2h-6v2h-7v-4h6v-1h8z'],
+      ['#822139','M26 51h12v4h5v3h-8v6h-7v-6h-7v-3h5z'],
+      ['#f34345','M28 52h8v7h-8z'],[cream,'M30 53h4v4h-4z']
+    ],[
+      [dark,'M5 33V14h5v-4h8V7h8V5h12v2h8v3h8v5h5v19h-3v4h-5V26h-4v-4H17v4h-4v12H7v-5z'],
+      ['#a25838','M7 32V16h5v-4h9v8h-5v4h-5v12H9v-4zm36-20h9v5h5v15h-3v4h-1V24h-5v-4h-5z'],
+      ['#eda85e','M15 19v-7h5V9h8V7h8v2h8v3h5v8H15z'],
+      ['#ffdb9d','M19 11h8V9h10v2h6v7H19z'],
+      [cream,'M23 21v-5h5v-3h8v3h5v5z'],
+      [dark,'M20 12h3v4h-3zm21 0h3v4h-3zm-13 2h8v3h-3v3h-2v-3h-3z']
+    ]
+  ];
+  function costume(i){
+    return '<svg class="h-outfit" viewBox="0 0 64 64" aria-hidden="true">'+
+      outfits[i].map(([color,d])=>'<path fill="'+color+'" d="'+d+'"/>').join('')+'</svg>';
+  }
+  function render(){
+    buttons.forEach((b,i)=>{
+      const face=b.firstChild,old=face.querySelector('.h-outfit');
+      if(has(i+4)&&!old)face.insertAdjacentHTML('afterbegin',costume(i));
+      if(!has(i+4)&&old)old.remove();
+    });
+  }
+  const face=(i,x,y,w,pose='',dressed=has(i+4))=>'<span class="h-face portrait" data-pose="'+pose+'" style="--id:'+i+';left:'+x/1.68+'%;top:'+y/.94+'%;width:'+w/1.68+'%;height:'+w/.94+'%">'+(dressed?costume(i):'')+'</span>';
+  function brush(canvas){
+    const ctx=canvas.getContext('2d');
+    const rect=(x,y,w,h,c)=>{ctx.fillStyle=c;ctx.fillRect(x,y,w,h);};
+    const panel=(x,y,w,h,c,rim=dark)=>{
+      rect(x+2,y,w-4,h,rim);rect(x,y+2,w,h-4,rim);rect(x+2,y+2,w-4,h-4,c);
+    };
+    const spark=(x,y,c=cream)=>{rect(x-2,y,5,1,c);rect(x,y-2,1,5,c);};
+    return {rect,panel,spark};
+  }
+  function room(canvas,front){
+    const {rect:r,panel:p,spark}=brush(canvas);
+    if(front){
+      if(has(0)){
+        p(20,71,45,17,'#c26939');r(22,74,41,11,'#e2954d');
+        p(16,69,53,7,'#f6b65b');r(39,71,7,15,'#ffdc8e');
+        r(26,79,8,2,'#854234');r(26,82,5,1,'#854234');
+      }
+      if(has(3)){
+        p(78,76,65,12,'#ac3c56');r(82,78,57,4,'#ff8f80');
+        for(let x=86;x<138;x+=9)r(x,79,3,2,cream);
+      }
+      return;
+    }
+    // Paneled walls, market lights, roof tiles, a hanging moon and old timber.
+    r(0,0,168,94,'#ac5650');
+    for(let x=1;x<168;x+=12){r(x,0,2,58,'#873947');r(x+2,0,2,56,'#c26450');r(x+7,14+x%17,2,10,'#b74c42');}
+    r(0,44,168,14,'#693345');r(0,45,168,2,'#e69256');r(0,55,168,4,dark);
+    for(let y=59;y<94;y+=7){
+      r(0,y,168,7,'#9d4641');r(0,y+1,168,6,y%2?'#d87a50':'#c46248');
+      for(let x=(y%2)*21;x<168;x+=42){r(x,y,1,7,'#923a3b');r(x+4,y+2,13,1,'#e58c51');}
+    }
+    p(45,6,78,46,'#eaa05d');p(48,8,72,41,'#30255f');
+    r(50,22,68,23,'#535298');r(50,29,68,16,'#b3689d');
+    p(85,12,11,11,cream,cream);spark(61,18);spark(79,23);spark(110,15);
+    for(let x=50;x<116;x+=6){
+      const y=29+(x*7)%10;r(x,y,6,46-y,'#382657');r(x+2,y+3,2,2,x%4?gold:'#f58463');
+    }
+    for(const x of [69,96]){r(x,9,3,38,dark);r(x,9,1,38,'#c6644d');}
+    r(49,26,69,2,dark);p(41,47,86,6,'#f8b66b');
+    r(0,0,168,5,dark);r(0,1,168,2,'#8a3943');
+    for(const x of [8,36,130,158]){
+      const y=x===36||x===130?7:12;
+      r(x,4,2,y-3,dark);r(x,y+10,2,5,gold);
+      p(x-4,y,10,12,'#ff5644','#6c2639');r(x-2,y+2,5,8,'#ffad46');r(x,y+3,2,6,cream);
+    }
+    if(!has(1)){
+      p(15,23,18,18,cream,'#713241');r(23,27,2,6,dark);r(25,32,4,2,dark);
+      r(22,25,4,1,'#be5b4e');r(22,37,4,1,'#be5b4e');r(23,32,2,2,'#e86c49');
+    }
+    if(!has(2)){
+      p(126,43,38,6,'#df7a48');r(130,34,5,9,'#ffce70');r(135,36,5,7,'#65a89d');
+      p(143,34,14,11,'#e38466');r(149,27,2,8,'#2c6049');r(150,28,7,4,'#75c36d');
+      r(145,25,5,7,'#51975c');r(140,29,7,4,'#98ce6e');r(146,36,8,2,cream);
+    }
+    p(32,66,104,25,'#31747a');p(36,69,96,19,'#50ab9c','#97dbac');
+    for(let x=41;x<133;x+=10)r(x,84,4,1,'#a8e1b0');
+    // Fish tank and scratching post stay behind the cats.
+    if(has(1)){
+      p(6,62,33,6,'#eea968');p(19,32,8,32,'#f2bb71');
+      for(let y=37;y<62;y+=4)r(21,y,4,1,'#bb7145');
+      p(1,47,21,6,'#ea825c');p(6,29,34,7,'#f5866a');
+      r(34,35,1,7,dark);p(31,42,7,7,'#ffce6c');
+    }
+    if(has(2)){
+      p(131,56,33,12,'#9a4244');r(136,59,23,2,'#ffbf70');
+      p(130,34,35,25,'#4895c0');r(132,36,31,5,'#ace6de');r(132,41,31,5,'#74d7cc');
+      for(let x=135;x<142;x+=3)r(x,51-x%4,2,7,'#1b7a60');
+      r(132,55,31,2,gold);r(143,44,9,6,'#ff5c29');r(140,45,14,4,'#ff9029');
+      r(154,43,3,8,'#ff5c29');r(143,45,2,2,dark);r(138,42,2,2,cream);r(142,39,1,1,cream);
+    }
+    if(has(0))p(20,64,45,17,'#864939');
+    if(has(3)){p(78,62,65,21,'#ef6a70');p(82,65,57,16,'#ffcf9a','#b34752');}
+  }
+  let timer,sequence=0;
+  const stop=()=>clearTimeout(timer);
+  const layer='<canvas width="168" height="94" aria-hidden="true"></canvas>';
+  const pageTabs=i=>'<div class="h-tabs">'+['家具','换装','相册'].map((t,j)=>btn('hTab:'+j,t,i===j?'mint':'')).join('')+'</div>';
+  function scene(id=-1,auto=false){
+    stop();
+    const stage=$('h-room');
+    if(!stage||!dialog.open||document.hidden)return;
+    const [a,b,c]=profile.names;
+    let cast=[[36,46,30],[67,42,35],[103,46,30]],line='点家具逗猫，点下方物品可购买或收起。';
+    if(id===0){
+      cast=sequence++%2===0?[[26,39,34,'happy'],[56,41,34,'oops'],[93,46,30,'wow']]:[[8,46,27,'wow'],[49,42,34,'hiss'],[28,41,31,'paw']];
+      line=sequence%2?a+'钻进纸箱，'+b+'假装没看见。':c+'抢到了！'+b+'只好原地哈气。';
+    }else if(id===1){
+      cast=[[9,3,27,'paw'],[61,41,36,'blink'],[97,45,30,'wow']];
+      line=a+'一跃登顶，'+c+'还在找楼梯。';
+    }else if(id===2){
+      cast=[[112,30,30,'paw'],[58,41,36],[90,44,30,'wow']];
+      line=a+'想捞鱼。鱼吐了个泡泡，吓跑了'+c+'。';
+    }else if(id===3){
+      cast=[[73,51,27,'blink'],[94,46,32,'blink'],[119,51,27,'blink']];
+      line='嘘，三只猫挤成了一团，一起睡着了。';
+      if(!extra.badges[5])unlock(5);
+    }else if(id>=4){
+      cast[id-4][3]='happy';
+      line=profile.names[id-4]+['戴上了鲨鱼帽，准备去捞鱼。','穿上黄色法袍，宣布今晚加餐。','戴上狗头套。这下真叫小狗了。'][id-4];
+    }
+    $('h-caption').textContent=line;
+    const actors=$('h-actors');
+    actors.innerHTML=cast.map(([x,y,w,pose],i)=>face(i,x,y,w,pose)).join('')+
+      (id===3?'<i class="h-sleep">'+icons('snooze')+icons('snooze')+'</i>':'');
+    Array.from(actors.querySelectorAll('.h-face')).forEach((el,i)=>{
+      if(id===3)motion(el,[{transform:'translateY(-17%)'},{transform:'none'}],550+i*180);
+      else if(id===1&&i===0)motion(el,[{transform:'translate(115%,155%)'},{transform:'translate(40%,-12%)'},{transform:'none'}],700);
+      else if(id===2&&i===2)motion(el,[{transform:'translateX(80%)'},{transform:'translate(-40%,-20%)'},{transform:'none'}],650);
+      else if(id>=0)motion(el,[{transform:'none'},{transform:'translateY(-15%) rotate('+(i===1?6:-9)+'deg)'},{transform:'none'}],530+i*130);
+    });
+    if(id===3||reduced.matches)return;
+    const toys=[0,1,2].filter(has);
+    if(!auto&&toys.length)timer=setTimeout(()=>scene(toys[Math.floor(Math.random()*toys.length)],true),4900);
+    else if(has(3))timer=setTimeout(()=>scene(3,true),6800);
+  }
+  function open(tab=0,active=-1){
+    stop();
+    const toys=[[9,66,35,29],[1,23,24,44],[77,30,22,42],[49,70,42,27]];
+    const spots=toys.map(([x,y,w,h],i)=>has(i)?'<button class="h-spot" data-act="hUse:'+i+'" aria-label="玩'+items[i]+'" style="left:'+x+'%;top:'+y+'%;width:'+w+'%;height:'+h+'%"></button>':'').join('');
+    const choices=(tab?[4,5,6]:[0,1,2,3]).map(i=>{
+      const state=extra.house.items[i],owned=state>0;
+      const action=owned?(has(i)?tab?'脱下':'收起':tab?'穿上':'摆放'):icons('coin')+prices[i];
+      const cat=tab?'<span class="h-sample">'+face(i-4,37,0,94,'',true)+'</span>':'';
+      return btn('hBuy:'+i,cat+items[i]+'<small>'+action+'</small>',owned?has(i)?'mint':'':'gold',!owned&&(profile.coins<prices[i]||extraLocked||protectOld));
+    }).join('');
+    showPanel('猫咪小屋 · '+profile.coins+' 金币',
+      '<div id="h-room">'+layer+'<div id="h-actors"></div>'+layer+spots+'</div>'+
+      '<div id="h-caption" role="status"></div>'+pageTabs(tab)+'<div class="h-stock h-stock-'+tab+'">'+choices+'</div>');
+    const roomLayers=$('h-room').querySelectorAll('canvas');
+    room(roomLayers[0],false);room(roomLayers[1],true);
+    scene(active);
+    if(extraLocked||protectOld)$('notice').textContent='旧存档已保护，请先恢复备份再购买。';
+  }
+  function purchase(i){
+    const state=extra.house.items[i],price=prices[i];
+    if(!state&&(profile.coins<price||extraLocked||protectOld))return;
+    if(!state){profile.coins-=price;sound('buy');}
+    extra.house.items[i]=state===2?1:2;
+    if(i===6&&has(6))unlock(2);
+    save();draw();open(i<4?0:1,has(i)?i:-1);
+  }
+  dialog.addEventListener('close',stop);
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();});
+  new MutationObserver(()=>{if(!$('h-room'))stop();}).observe($('details'),{childList:true});
+  const conditions=[
+    '连续戳中间的猫 20 次','累计触发 100 声老吴','给右边的猫戴狗头套',
+    '剩余 0 步时用技能获胜','首次放出三猫合体','摆出猫窝，哄三只猫一起睡'
+  ];
+  const captions=[
+    '第二十下，猫爪在空中画了个感叹号。','「老吴？」「老吴……」「老吴！」全巷子都学会了。',
+    '今天也是一只会喵喵叫的小狗。','最后一步没了，最后一爪还在。',
+    '今晚的烟花，怎么把摊子也炸飞了？','同一张小床，做了三场小鱼干的梦。'
+  ];
+  function print(i){
+    const art=[
+      [[1,45,6,82,'hiss']],[[0,16,38,44,'paw'],[2,109,38,44,'wow'],[1,53,20,62,'happy']],
+      [[2,43,1,85,'happy']],[[0,4,11,77,'paw']],[[0,8,30,53,'wow'],[2,107,30,53,'hiss'],[1,51,13,73,'paw']],
+      [[0,14,33,52,'blink'],[2,101,33,52,'blink'],[1,50,22,65,'blink']]
+    ];
+    return '<div class="h-print" data-photo="'+i+'">'+layer+
+      art[i].map(v=>face(...v,i===2)).join('')+'</div>';
+  }
+  function paint(art){
+    const i=+art.dataset.photo,{rect:r,panel:p,spark}=brush(art.firstChild);
+    r(0,0,168,94,['#bb3950','#322155','#88d2da','#315f9a','#382152','#292145'][i]);
+    if(i===0){
+      for(let j=0;j<9;j++)for(let k=0;k<6;k++){
+        const x=6*k,y=10*j+Math.round((4-j)*k*.85);
+        r(x,y,6,5,gold);r(162-x,y,6,5,gold);
+      }
+      r(138,13,8,21,cream);r(138,38,8,7,cream);
+    }else if(i===1){
+      for(let x=2;x<168;x+=7){
+        const h=5+x%24;
+        r(x,48-h,4,h*2,'#5cdac0');r(x,44-h,4,2,'#ff6bb8');
+      }
+      for(const x of [26,127]){p(x,18,10,7,cream,cream);r(x+8,4,2,16,cream);r(x+10,4,7,4,cream);}
+    }else if(i===2){
+      p(18,12,18,18,cream,gold);
+      for(let j=0;j<8;j++)p(j*22-8,44+(j*7)%16,37,42,'#7fac6c','#598659');
+      r(0,76,168,18,'#dcb362');
+      for(const x of [11,35,132,149]){spark(x,79-x%9,'#fff2e9');r(x-1,78-x%9,3,3,'#ff758e');}
+      r(125,25,22,6,cream);r(130,21,11,10,cream);
+    }else if(i===3){
+      for(let x=0;x<168;x+=11)r(x,x%37,8,3,'#4aaeca');
+      for(const x of [87,111,135]){p(x,61,22,22,'#75eafa');r(x+4,64,12,3,cream);}
+      p(94,9,42,44,'#fee169');p(104,18,22,26,'#37214c','#ab503b');
+      spark(93,9);spark(138,47);
+    }else if(i===4){
+      for(const [x,y,c] of [[27,28,'#ff9287'],[142,24,gold],[69,21,'#92f5d4']]){
+        for(let j=0;j<16;j++)for(let rad=14;rad<26;rad+=3){
+          const a=j*Math.PI/8;r(x+Math.round(Math.sin(a)*rad),y+Math.round(Math.cos(a)*rad),3,3,c);
+        }
+        spark(x,y);
+      }
+    }else{
+      p(113,6,23,23,cream,cream);p(122,4,19,19,'#292145','#292145');
+      for(let j=0;j<13;j++)spark(9+j*12,8+(j*17)%27,cream);
+      p(2,62,164,28,'#c26992','#844675');
+    }
+    r(0,83,168,11,i===5?'#b45677':dark);
+    for(let x=4;x<166;x+=8)r(x,87,4,2,cream);
+  }
+  function album(){
+    stop();
+    const cards=milestones.map((title,i)=>{
+      const owned=extra.badges[i],progress=i===0?' · '+Math.min(extra.pokes,20)+'/20':i===1?' · '+Math.min(extra.calls,100)+'/100':'';
+      return '<button class="h-photo" data-act="hPhoto:'+i+'">'+(owned?print(i):'<span class="h-missing">'+icons('paw')+'</span>')+
+        '<b>'+title+'</b><small>'+(owned?'查看留影':conditions[i]+progress)+'</small></button>';
+    }).join('');
+    showPanel('猫咪相册 · '+extra.badges.filter(Boolean).length+' / 6',pageTabs(2)+'<div class="h-album">'+cards+'</div>');
+    $('details').querySelectorAll('.h-print').forEach(paint);
+  }
+  function photo(i){
+    const unlocked=extra.badges[i];
+    showPanel(milestones[i],(unlocked?print(i):'')+'<p>'+(unlocked?captions[i]:'解锁条件 · '+conditions[i])+'</p>'+
+      (i===2||i===5?btn('hTab:'+(i===2?1:0),i===2?'去换装':'去布置猫窝','mint'):'')+btn('hTab:2','回到相册','gold'));
+    if(unlocked)paint($('details').querySelector('.h-print'));
+  }
+  const handlers={hTab:i=>i===2?album():open(i),hUse:i=>scene(i),hBuy:purchase,hPhoto:photo};
+  return {open,album,render,handlers,defaults,valid};
+})();
+
+const Challenge=(()=>{
+  // Only a board code and an optional claimed score travel in the URL.
+  const base='https:'+'//ez4satire.github.io/three-cats-night-market/?v=3&c=';
+  const chars='23456789ABCDEFGHJKLMNPQRSTUVWXYZ';
+  const nights=[3,4,6,7,8,10,13,14,16,19,20,22,25,27,31,33,37];
+  const defaults=()=>[];
+  let race=null, campaign=null, state=0, invite=null, sharing='';
+  function encode(seed){
+    let value=seed, s='', check=7;
+    for(let i=0;i<5;i++){
+      const digit=value&31;
+      s=chars[digit]+s;
+      check+=digit*(2*i+1);
+      value>>>=5;
+    }
+    return s+chars[check&31];
+  }
+  function parse(value){
+    if(typeof value!=='string'||!/^[2-9A-HJ-NP-Z]{6}(-[012][0-9])?$/.test(value))return null;
+    const code=value.slice(0,6);
+    let seed=0;
+    for(let i=0;i<5;i++)seed=seed*32+chars.indexOf(code[i]);
+    if(!seed||encode(seed)!==code)return null;
+    const night=nights[seed%nights.length], target=value.length===6?null:Number(value.slice(7));
+    if(target!=null&&(target<1||target>(night<=6?19:21)))return null;
+    return {code,seed,night,target};
+  }
+  function daily(){
+    const day=Math.floor((Date.now()+28800000)/86400000);
+    return parse(encode((Math.imul(day,104729)&33554431)||1));
+  }
+  function fresh(){
+    return parse(encode(1+Math.floor(Math.random()*33554431)));
+  }
+  // A private sequence keeps drops independent from expressions, audio and hints.
+  function random(){
+    if(!race)return Math.random();
+    state^=state<<13;
+    state^=state>>>17;
+    state^=state<<5;
+    return (state>>>0)/4294967296;
+  }
+  const valid=rows=>Array.isArray(rows)&&rows.length<=12&&rows.every(row=>
+    Array.isArray(row)&&row.length===2&&typeof row[0]==='string'&&row[0].length===6&&
+    Number.isInteger(row[1])&&row[1]>0&&row[1]<=21&&!!parse(codeFor(row[0],row[1])));
+  const codeFor=(key,target)=>key+(target==null?'':'-'+String(target).padStart(2,'0'));
+  function best(item){
+    const found=extra.challenges.find(entry=>entry[0]===item.code);
+    return found?found[1]:null;
+  }
+  const used=()=>profile.run.total-profile.run.moves;
+  function start(item){
+    if(!item)return;
+    if(!race)campaign=profile;
+    race=item;
+    state=item.seed;
+    const levels=[3,3,3,3];
+    // Never persist the temporary profile or mutate a campaign array by reference.
+    profile={...campaign,muted:profile.muted,names:campaign.names.slice(),stars:campaign.stars.slice(),
+      run:Engine.create(item.night,levels,random),levels,reward:0};
+    missed=0;
+    resetPick();
+    dialog.close();
+    draw();
+    sound('open');
+    tell(item.target==null?'同盘挑战 · 越少步出餐越好':'好友用了 '+item.target+' 步，试试更快出餐！');
+  }
+  function exit(){
+    if(!race)return;
+    campaign.muted=profile.muted;
+    profile=campaign;
+    race=campaign=null;
+    missed=0;
+    dialog.close();
+    draw();
+    save();
+    startMusic();
+    if(stageStatus()!=='play')finishPanel();
+    else tell('已回到主线，继续原来的订单');
+  }
+  function settle(){
+    if(stageStatus()!=='won')return;
+    const score=used(), previous=best(race);
+    const entries=extra.challenges.filter(row=>row[0]!==race.code);
+    entries.unshift([race.code,previous==null?score:Math.min(score,previous)]);
+    extra.challenges=entries.slice(0,12);
+  }
+  const dish=item=>story(item.night).title;
+  const area=item=>districts[sceneFor(item.night)];
+  const dailyLabel=item=>item.code===daily().code?'每日挑战':'好友同盘';
+  function ticket(item,label){
+    const record=best(item);
+    return '<div class="race-ticket" style="--race-scene:'+sceneImage(sceneFor(item.night))+'">'+
+      '<small>'+label+'　·　'+area(item)+'</small><b>'+dish(item)+'</b>'+
+      '<span>'+item.code+(record==null?'':'　最佳 '+record+' 步')+'</span></div>';
+  }
+  const rules='<small>同一盘面、相同掉落顺序，全员满级。只比出餐用的交换步数，技能不计步。离开挑战会回到原来的主线。</small>';
+  function open(){
+    if(race){
+      if(stageStatus()!=='play'){finish();return;}
+      showPanel('挑战进行中',ticket(race,dailyLabel(race))+
+        '<p>已用 '+used()+' 步'+(race.target!=null?' · 好友 '+race.target+' 步':'')+'</p>'+
+        btn('close','继续挑战','gold')+btn('raceInvite','分享这盘')+
+        '<div class="row">'+btn('raceRetry','重新挑战')+btn('raceExit','退出挑战')+'</div>');
+      return;
+    }
+    const today=daily();
+    invite=today;
+    const history=extra.challenges.slice(0,3).map(([code,target],i)=>
+      btn('raceBest:'+i,code+'　'+target+' 步　·　再战或分享')).join('');
+    showPanel('夜市挑战',ticket(today,'每日挑战')+
+      '<div class="row">'+btn('raceStart','挑战今日','gold')+btn('raceInvite','发给好友','mint')+'</div>'+
+      '<small>每天北京时间零点换菜。'+(best(today)==null?'今天还没出餐。':'还能再快一步吗？')+'</small>'+
+      '<div class="race-code"><input id="race-code" maxlength="9" placeholder="输入好友挑战码" aria-label="好友挑战码" autocapitalize="characters" autocomplete="off" spellcheck="false">'+btn('raceCheck','同盘对战')+'</div>'+
+      btn('raceNew','随机开一桌 · 邀请好友')+rules+(history?'<b>最近出餐</b>'+history:''));
+    $('race-code').onkeydown=e=>{if(e.key==='Enter')check();};
+  }
+  function check(){
+    const item=parse($('race-code').value.trim().toUpperCase());
+    if(!item){$('notice').textContent='挑战码无效，请核对六位字母和数字，或带上末尾的步数。';return;}
+    preview(item);
+  }
+  function preview(item){
+    invite=item;
+    const goal=item.target!=null?'对手 '+item.target+' 步出餐，你能少用一步吗？':'比一比，谁能先把这份夜宵端上桌？';
+    showPanel('来摆一桌吧',ticket(item,dailyLabel(item))+'<p>'+goal+'</p>'+rules+
+      '<div class="row">'+btn('raceStart','开始挑战','gold')+btn('raceInvite','分享这盘','mint')+'</div>'+
+      '<div class="row">'+btn('raceNew','换一桌')+btn('raceMenu','全部挑战')+'</div>');
+  }
+  function init(){
+    const param=new URLSearchParams(location.search).get('c');
+    if(param==null)return;
+    const item=parse(param);
+    if(item)preview(item);
+    else showPanel('挑战码无效','<p>链接里的挑战码有误，主线进度已保留。</p>'+btn('raceMenu','另选一桌','gold')+btn('close','回主线'));
+  }
+  function finish(){
+    if(!race)return;
+    const score=used(), target=race.target, win=stageStatus()==='won';
+    const title=!win?'还差一点！':target==null?'挑战出餐啦！':score===target?'这局平手！':
+      score<target?'比好友少用 '+(target-score)+' 步！':'比好友多用 '+(score-target)+' 步';
+    const info='本局 '+score+' 步'+(target!=null?' · 对手 '+target+' 步':'')+(best(race)!=null?' · 最佳 '+best(race)+' 步':'');
+    if(win)share(race,score,title,info);
+    else showPanel(title,ticket(race,dailyLabel(race))+'<p>'+info+'</p>'+
+      '<p>同一盘再来一次，留一手合体技能收尾。</p>'+again(),true);
+  }
+  const again=()=>'<div class="row">'+btn('raceRetry','再试一次','gold')+btn('raceExit','回主线')+'</div>';
+  function share(item,score,title,info){
+    const code=codeFor(item.code,score);
+    sharing=base+code;
+    showPanel(title||'邀请好友', (info?'<b class="race-info">'+info+'</b>':'')+
+      '<img id="race-picture" alt="三猫夜市同盘海报" hidden>'+
+      '<div class="race-info">挑战码　<b>'+code+'</b><br><small>可长按保存图片，或把链接发给朋友</small></div>'+
+      '<input readonly hidden id="race-url" aria-label="挑战网址">'+
+      '<div class="row">'+btn('raceCopy','复制链接','mint')+btn('raceSave','保存图片')+'</div>'+
+      (title?again():btn(race?'raceMenu':'raceStart',race?'返回挑战':'开始挑战','gold')),!!title);
+    $('race-url').value=sharing;
+    const pic=$('race-picture');
+    pic.onclick=()=>pic.classList.toggle('large');
+    const cats=new Image();
+    cats.onload=()=>{
+      if(!pic.isConnected)return;
+      pic.src=poster(item,score,code,cats);
+      pic.hidden=false;
+    };
+    cats.onerror=()=>{if(pic.isConnected)$('notice').textContent='图片暂时没准备好，仍可复制链接。';};
+    cats.src=document.documentElement.style.getPropertyValue('--cats').trim().slice(5,-2);
+  }
+  async function copy(){
+    const field=$('race-url');
+    try{
+      await navigator.clipboard.writeText(field.value);
+      if(field.isConnected)$('notice').textContent='已复制，粘贴到聊天里即可。';
+    }catch{
+      if(!field.isConnected)return;
+      field.hidden=false;
+      field.focus();
+      field.select();
+      field.setSelectionRange(0,field.value.length);
+      let copied=false;
+      try{copied=document.execCommand('copy');}catch{}
+      $('notice').textContent=copied?'已复制，粘贴到聊天里即可。':'请长按上方网址复制。';
+    }
+  }
+  function download(){
+    const pic=$('race-picture');
+    if(!pic.src)return;
+    const a=document.createElement('a');
+    a.href=pic.src;
+    a.download='Three-Cats-'+sharing.slice(base.length)+'.png';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    $('notice').textContent='若未开始下载，点图片放大后长按保存。';
+  }
+  const handlers={
+    raceStart:()=>start(invite),raceRetry:()=>start(race),raceExit:exit,raceCheck:check,
+    raceInvite:()=>{const item=race||invite;share(item,best(item));},
+    raceMenu:open,raceNew:()=>preview(fresh()),raceCopy:copy,raceSave:download,
+    raceBest:i=>preview(parse(codeFor(...extra.challenges[i])))
+  };
+
+  // QR version 4-L, byte mode. Our ASCII links fit one 80-byte data block.
+  function qr(text){
+    if(text.length>78)throw Error('Challenge URL too long');
+    const data=[64|(text.length>>4)];
+    let carry=text.length<<4;
+    for(const ch of text){
+      const c=ch.charCodeAt(0);
+      data.push((carry&255)|(c>>4));
+      carry=c<<4;
+    }
+    data.push(carry&255);
+    for(let n=0;data.length<80;n++)data.push(n%2?17:236);
+    // Reed-Solomon parity for the 20 recovery symbols.
+    function mul(a,b){
+      let value=0;
+      for(;b;b>>=1){
+        if(b&1)value^=a;
+        a=(a<<1)^(a&128?285:0);
+      }
+      return value;
+    }
+    let poly=[1],root=1;
+    for(let i=0;i<20;i++){
+      const next=poly.concat(0);
+      poly.forEach((n,j)=>next[j+1]^=mul(n,root));
+      poly=next;
+      root=mul(root,2);
+    }
+    const words=data.concat(Array(20).fill(0));
+    for(let i=0;i<80;i++){
+      const factor=words[i];
+      poly.forEach((n,j)=>words[i+j]^=mul(factor,n));
+    }
+    data.push(...words.slice(80));
+    const grid=Array.from({length:33},()=>Array(33).fill(null));
+    for(const [x,y] of [[3,3],[3,29],[29,3],[26,26]]){
+      const r=x===26?2:4;
+      for(let a=-r;a<=r;a++)for(let b=-r;b<=r;b++){
+        const d=Math.max(Math.abs(a),Math.abs(b));
+        if(grid[y+a]&&x+b>=0&&x+b<33)grid[y+a][x+b]=r===2?d!==1:d!==2&&d!==4;
+      }
+    }
+    for(let i=8;i<25;i++)grid[6][i]=grid[i][6]=i%2===0;
+    // Fixed mask 0 and corresponding format information (L).
+    const bit=i=>(0x77c4>>i)&1;
+    for(let i=0;i<6;i++)grid[i][8]=bit(i);
+    grid[7][8]=bit(6);grid[8][8]=bit(7);grid[8][7]=bit(8);
+    for(let i=9;i<15;i++)grid[8][14-i]=bit(i);
+    for(let i=0;i<8;i++)grid[8][32-i]=bit(i);
+    for(let i=8;i<15;i++)grid[18+i][8]=bit(i);
+    grid[25][8]=1;
+    let j=0,up=true;
+    for(let col=32;col>0;col-=2){
+      if(col===6)col--;
+      for(let k=0;k<33;k++)for(let x=col;x>=col-1;x--){
+        const y=up?32-k:k;
+        if(grid[y][x]!=null)continue;
+        grid[y][x]=((data[j>>3]>>(7-j%8))&1)^((x+y)%2===0);
+        j++;
+      }
+      up=!up;
+    }
+    return grid;
+  }
+
+  function poster(item,score,code,cats){
+    const canvas=document.createElement('canvas');
+    canvas.width=720;canvas.height=900;
+    const ctx=canvas.getContext('2d');
+    ctx.imageSmoothingEnabled=false;
+    const box=(x,y,w,h,c)=>{ctx.fillStyle=c;ctx.fillRect(x,y,w,h);};
+    function label(text,x,y,size,c,align='center'){
+      ctx.fillStyle=c;
+      ctx.font='900 '+size+'px "Microsoft YaHei", "PingFang SC", sans-serif';
+      ctx.textAlign=align;
+      ctx.fillText(text,x,y);
+    }
+    const ink='#291735',paper='#ffebbb',gold='#ffcd52',coral='#e24b47';
+    box(0,0,720,900,ink);
+    box(18,18,684,864,gold);
+    box(24,24,672,852,ink);
+    box(36,36,648,828,paper);
+    const grad=ctx.createLinearGradient(0,36,0,520);
+    grad.addColorStop(0,'#201843');
+    grad.addColorStop(.62,'#573869');
+    grad.addColorStop(1,'#e46f61');
+    box(36,36,648,480,grad);
+    for(let i=0;i<11;i++){
+      const x=36+i*59;
+      box(x,36,59,25,i%2?'#ffe5a5':coral);
+      box(x+5,61,49,6,i%2?'#d3834f':'#9e3346');
+    }
+    for(const x of [102,618]){
+      box(x-3,67,6,160,gold);
+      box(x-18,100,36,95,ink);
+      box(x-24,110,48,75,coral);
+      box(x-30,122,60,51,coral);
+      box(x-10,110,20,75,'#ff894d');
+      box(x-4,116,8,62,gold);
+      box(x-9,204,18,30,'#f65c4b');
+    }
+    for(const [x,y] of [[183,117],[528,151],[133,247],[590,251],[267,278],[488,282]]){
+      box(x-3,y-12,6,24,gold);box(x-12,y-3,24,6,gold);
+    }
+    label('三  猫  夜  市',360,150,46,paper);
+    const line=score==null?'一起来摆摊':score+' 步出餐';
+    label(line,360,255,77,ink);
+    label(line,360,248,77,gold);
+    const unit=cats.naturalWidth/3;
+    for(const i of [0,2,1]){
+      const w=i===1?232:192;
+      ctx.drawImage(cats,i*unit,0,unit,cats.naturalHeight,360+(i-1)*196-w/2,512-w,w,w);
+    }
+    box(36,506,648,12,ink);box(36,518,648,7,'#d96c4e');
+    label(area(item)+'  ·  '+dish(item),360,586,39,ink);
+    for(let i=64;i<654;i+=24)box(i,608,13,4,'#d48956');
+    label('扫码比一比，谁步数少？',72,681,29,'#893938','left');
+    label('离线挑战码',72,742,25,ink,'left');
+    label(code,72,806,50,'#b73639','left');
+    box(448,637,205,205,'white');
+    qr(base+code).forEach((row,y)=>row.forEach((cell,x)=>{
+      if(cell)box(468+x*5,657+y*5,5,5,'black');
+    }));
+    return canvas.toDataURL('image/png');
+  }
+  return {open,handlers,active:()=>!!race,random,finish,init,exit,settle,defaults,valid};
+})();
+
+// Keep the original save independently readable by the first Windows and web releases.
+const extraKey='night-market-extras-v2';
+const milestones=['你有病吧','老吴模拟器','小狗到底是不是狗','这把我能翻','三猫拆迁办','老板睡着了'];
+const districtTags=['点灯笼','顺水移','双风铃','倒着落','传送门','潮汐','放烟花'];
+const teamNames=['暴躁拆家','团伙作案','母爱暴击','老吴降临'];
+const teamRules=['清掉目标附近的三行三列','把九格复制成目标食材，再清除全部同类','打碎全盘冰块，再清一行一列','三声老吴，清空全部 49 格'];
+const visits=[
+  [0,'一条鱼自己跳上了案板。','送回河里','做成宵夜','鱼尾一甩，岸边露出了一把零钱。','鱼香把三个瞌睡虫都叫醒了。'],
+  [1,'一位客人用纸箱付了账。','卖掉纸箱','把箱子带回家','收废品的爷爷多给了点猫粮钱。','三只猫挤了一晚上，居然睡得很好。'],
+  [2,'屋顶上的鸽子送来了一封加急信。','跑腿送信','拆开看看','收信人是隔壁炸串摊，跑腿费到账。','原来是三张温泉票！'],
+  [1,'收摊时，有人点了一份「什么都不放」。','打包空气','送一碗热汤','客人很满意，还给了小费。','吹凉热汤的工夫，大家都暖和起来了。'],
+  [2,'一颗星星掉进汤锅里。','捞起来摆摊','许个愿','星星灯成了今晚的招牌。','三只小爪子，许了同一个愿。'],
+  [0,'巷口有人招募乐队，只缺一声猫叫。','上台唱老吴','台下学打鼓','加演了三次，帽子里全是硬币。','学会了踩着鼓点一起出爪。']
+];
+function freshExtra(){
+  return {house:House.defaults(),challenges:Challenge.defaults(),badges:Array(6).fill(false),
+    calls:0,pokes:0,crowns:Array(7).fill(false),visit:-1,choice:0,charge:false};
+}
+function validExtra(x){
+  const flags=(a,n)=>Array.isArray(a)&&a.length===n&&a.every(v=>typeof v==='boolean');
+  const count=(v,n)=>Number.isInteger(v)&&v>=0&&v<=n;
+  return !!x&&typeof x==='object'&&Object.keys(x).length===9&&flags(x.badges,6)&&flags(x.crowns,7)
+    &&count(x.calls,100)&&count(x.pokes,20)&&count(x.visit+1,visits.length)&&Number.isInteger(x.visit)
+    &&count(x.choice,2)&&typeof x.charge==='boolean'&&House.valid(x.house)&&Challenge.valid(x.challenges);
+}
+let extraLocked=false,awardTimer;
+function loadExtra(){
+  try{
+    const raw=localStorage.getItem(extraKey);
+    if(raw!==null){
+      const x=JSON.parse(raw);
+      if(validExtra(x))return x;
+      extraLocked=true;
+    }
+  }catch(e){if(e instanceof SyntaxError)extraLocked=true;}
+  return freshExtra();
+}
+function unlock(index){
+  if(extra.badges[index])return false;
+  extra.badges[index]=true;
+  save();
+  const el=$('award');
+  clearTimeout(awardTimer);
+  (dialog.open?dialog:document.body).appendChild(el);
+  el.textContent='★  新相片 · '+milestones[index];
+  el.hidden=false;
+  motion(el,[{transform:'translateY(-18px)',opacity:0},{transform:'none',opacity:1}],230);
+  awardTimer=setTimeout(()=>{el.hidden=true;},2000);
+  return true;
+}
+function logCalls(n){
+  extra.calls=Math.min(100,extra.calls+n);
+  if(extra.calls===100)unlock(1);
+}
+function visitCard(){
+  if(extra.visit<0)return '';
+  const [cat,line,a,b,endA,endB]=visits[extra.visit];
+  return '<div class="visit">'+sheet(cat,'<b>收摊奇遇</b>'+(extra.choice===1?endA:extra.choice===2?endB:line))+
+    (extra.choice?'<small>'+(extra.choice===1?'已收下 25 金币':'下次开张，三猫各充 2 格')+'</small>':
+    '<div class="row">'+btn('gift:1',a+'<small>＋25 金币</small>','gold')+btn('gift:2',b+'<small>开局充能 ＋2</small>','mint')+'</div>')+'</div>';
+}
+function takeGift(which){
+  if(Challenge.active()||stageStatus()!=='won'||extra.visit<0||extra.choice||![1,2].includes(which))return;
+  extra.choice=which;
+  if(which===1)profile.coins+=25;else extra.charge=true;
+  save();draw();sound('buy');finishPanel();
+}
+function readyTeam(id){
+  return Engine.team(id).every(i=>profile.run.energy[i]>=cost(i));
+}
+function showTeams(){
+  let body='<p>连点两只或三只亮着的猫，再点食材。合体消耗参与猫咪的能量，不耗步数。</p>';
+  for(let id=6;id>=3;id--){
+    const pack=Engine.team(id), ready=readyTeam(id);
+    const costLine=pack.map(i=>profile.names[i]+' '+Math.min(profile.run.energy[i],cost(i))+'/'+cost(i)).join('　');
+    body+='<button class="pair-row '+(ready?'mint':'')+'" data-act="arm:'+id+'" '+(ready?'':'disabled')+'>'+
+      '<span class="squad">'+pack.map(portrait).join('')+'</span><span><b>'+teamNames[id-3]+(ready?'  ›':'')+'</b>'+
+      '<small>'+teamRules[id-3]+'</small><small>'+costLine+'</small></span></button>';
+  }
+  showPanel('合体出爪',body);
+}
+function armTeam(id){
+  if(!readyTeam(id)||stageStatus()!=='play')return;
+  if(dialog.open)dialog.close();
+  resetPick();armed=id;
+  Engine.team(id).forEach(i=>buttons[i].classList.add('armed'));
+  tell(id<3?'点食材放'+skillNames[id]+'，也可再选亮着的猫':teamNames[id-3]+' · 点食材发动');
+}
+function showRules(){
+  const r=profile.run,z=Engine.zone(r),d=sceneFor(r.night);
+  showPanel(districts[d]+' · '+districtTags[d],
+    '<div class="scenery"></div><p>'+z.rule+'。'+[
+      '消除带小红灯笼的格子，走一步后灯笼会换位置。','看好箭头，水流会跳过冰格，最右边的食材回到左边。','先瞄准有铃铛的格子，两处风铃都会炸开相邻食材。','留意上方的空隙，消除后食材从下方补进来。','看准两扇门的位置。交换一步后，两格食材会对调。','留意外圈的波浪，涨潮时食材会顺时针移动一格。','一次交换触发三连消，就能炸开烟花周围的九格。'
+    ][d]+'</p>'+(Challenge.active()?'<p>比拼时只计算步数，不影响主线金币。</p>':
+    '<div class="sheet"><div><b>每六夜 · 招牌考验</b>'+(z.boss?z.boss+'，额外得 35 金币。':'第六夜有额外目标，成功可得 35 金币。')+'<small>未达额外目标也能正常通关。</small></div></div>')+
+    btn('close','知道了','gold'));
+}
+function decorate(){
+  const r=profile.run,active=Challenge.active(),z=Engine.zone(r),d=sceneFor(r.night);
+  const badge=$('district');
+  badge.textContent=z.boss&&!active?'★ 考验':districtTags[d]+' ›';
+  badge.title=z.rule+(z.boss?' · '+z.boss:'');
+  $('join').classList.toggle('gold',[3,4,5].some(readyTeam));
+  $('join').classList.toggle('ultimate',readyTeam(6));
+  $('join').querySelector('span').textContent=readyTeam(6)?'老吴':'合体';
+  for(const cell of cells){
+    const i=+cell.dataset.index;
+    if(z.marks.includes(i))cell.dataset.mark=z.icon;
+    else delete cell.dataset.mark;
+  }
+  $('board').dataset.zone=d;
+  for(const item of document.querySelectorAll('nav button')){
+    const act=item.dataset.act;
+    item.hidden=active?!['exitChallenge','challenge'].includes(act):act==='exitChallenge';
+  }
+  $('stage').classList.toggle('racing',active);
+  $('money').disabled=active;
+  document.querySelector('.place').disabled=active;
+  if(active){$('coins').textContent='比拼';$('night').textContent='挑战';}
+  House.render();
+}
+
 const saveKey='night-market-v1';
 const prices=[110,200,300];
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+const compactEffects=navigator.hardwareConcurrency<=4||navigator.deviceMemory<=4;
 const cost=i=>Engine.cost(i,profile.levels);
 const stageStatus=()=>Engine.status(profile.run,profile.levels);
 const story=n=>stories[Engine.recipe(n)-1];
@@ -1035,7 +1985,7 @@ function validate(p){
     &&(Engine.status(p.run,p.levels)!=='won'||p.run.night<=p.cleared);
 }
 let storage=true, protectOld=false;
-let profile=loadProfile(), busy=false, picked=-1, armed=-1, drag=null;
+let profile=loadProfile(), extra=loadExtra(), busy=false, picked=-1, armed=-1, drag=null;
 let tab=0, pending=null;
 function loadProfile(){
   try{
@@ -1049,8 +1999,12 @@ function loadProfile(){
   return newProfile();
 }
 function save(){
-  if(!protectOld)try{localStorage.setItem(saveKey,JSON.stringify(profile));storage=true;}catch{storage=false;}
-  document.querySelector('nav [data-act="save"]').classList.toggle('warning',!storage||protectOld);
+  if(!protectOld)try{
+    if(!Challenge.active())localStorage.setItem(saveKey,JSON.stringify(profile));
+    if(!extraLocked)localStorage.setItem(extraKey,JSON.stringify(extra));
+    storage=true;
+  }catch{storage=false;}
+  document.querySelector('nav [data-act="save"]').classList.toggle('warning',!storage||protectOld||extraLocked);
 }
 let audioStarted=false;
 function startMusic(){
@@ -1073,12 +2027,17 @@ function collectAudio(frames,depth){
 function tell(message){$('tip').textContent=message;}
 function instruction(){
   const run=profile.run;
+  if(stageStatus()==='won')return '订单完成，出餐啦！';
+  if(stageStatus()==='lost')return '差一点！再试一次吧';
   if(!run.moves)return '步数用完了，点亮着的猫咪再试一次！';
   if(!run.left.some(Boolean))return '食材已齐，再清掉蓝色冰块就能出餐';
   if(run.night===7&&run.ice.includes(1))return '蓝冰格不能交换，连消或用猫爪破冰';
-  if(run.energy.some((x,i)=>x>=cost(i)))return '点亮着的猫咪，再点食材放技能，不耗步';
-  if(run.night===1)return '消除订单上的食材，把数字降到 0';
-  return ['四连清整行或整列，五连清同类','连消不会多扣步，试着从下往上消','每次有效交换，三只猫都能充能','点猫咪看技能，蓄满后可免费使用'][run.night%4];
+  if(readyTeam(6))return '三猫全亮！点「老吴」一起清屏';
+  if([3,4,5].some(readyTeam))return '连点亮着的两只猫，合体出爪！';
+  const z=Engine.zone(run);
+  if(z.boss&&!Challenge.active())return '考验 · '+z.boss+'，另奖 35 金币';
+  if(run.night===1&&run.energy[0]===cost(0))return '点亮着的猫咪，再点食材放技能，不耗步';
+  return z.rule;
 }
 function resetPick(){
   picked=-1;armed=-1;drag=null;
@@ -1094,6 +2053,7 @@ function draw(){
   $('music').setAttribute('aria-label',profile.muted?'开启声音':'静音');
   document.querySelector('nav [data-act="shop"]').classList.toggle('afford',profile.levels.some(i=>prices[i]<=profile.coins));
   $('stage').dataset.trim=Math.floor(sum(profile.levels)/4);
+  decorate();
   tell(instruction());
 }
 function hint(){
@@ -1105,14 +2065,24 @@ function hint(){
   if(move.b-move.a===7)cells[move.a].classList.add('vertical');
   tell(firstNight()?'交换金框两格，横竖连 3 个就能收集':'试试交换金框里的两格');
 }
-function settle(){
+function settle(action,outcome){
   const result=stageStatus();
+  if(Challenge.active()){Challenge.settle();save();return;}
+  profile.coins+=outcome.bonus;
   if(result!=='play'){
     const n=profile.run.night;
     const stars=result==='won'?starsFor(profile.run):0;
     const bonus=n>profile.cleared?53+stars*9+2*sceneFor(n):18+stars*4;
     profile.reward=stars?bonus:12;
     if(stars){
+      if(Engine.bossWon(profile.run)){
+        // Keep the v1 order reward within its historical limit. The badge is a separate tip.
+        profile.coins+=35;
+        extra.crowns[sceneFor(n)]=true;
+      }
+      if(n>profile.cleared&&(n===1||n%2===0)){
+        extra.visit=Math.floor(Math.random()*visits.length);extra.choice=0;
+      }
       profile.cleared=Math.max(profile.cleared,n);
       if(n<=36)profile.stars[n-1]=Math.max(profile.stars[n-1],stars);
     }
@@ -1122,16 +2092,21 @@ function settle(){
   save();
 }
 function begin(n){
-  if(n>profile.cleared+1||n<1)return;
+  if(Challenge.active()||n>profile.cleared+1||n<1)return;
   missed=0;
   profile.run=Engine.create(n,profile.levels);
+  const charged=extra.charge;
+  if(charged)profile.run.energy=profile.run.energy.map((v,i)=>Math.min(cost(i),v+2));
+  extra.charge=false;extra.visit=-1;extra.choice=0;
   profile.reward=0;
   dialog.close();save();draw();sound('open');
   if(firstNight())hint();
+  else if(charged)tell('奇遇奖励 · 三只猫各获得 2 格能量');
   else if(n===7)tell('新食材登场！蓝冰格要一并消除');
   else if(n>36)tell('烟花集 · 无尽第 '+(n-36)+' 夜，挑战新订单！');
 }
 function finishPanel(){
+  if(Challenge.active())return Challenge.finish();
   const r=profile.run,won=stageStatus()==='won';
   const text=story(r.night);
   const main=won?(r.night<=36?text.line:'又一份热腾腾的夜宵！明晚换个新菜单。'):'订单还差一点。攒好技能，留着清最后几格。';
@@ -1141,7 +2116,10 @@ function finishPanel(){
   showPanel(won?(r.night===36?'月亮湾 · 三猫的新家':'出餐啦 · '+$('night').textContent):'差一点就出餐了',
     resultHTML(won?starsFor(r):0,text.title+' · 剩 '+r.moves+' 步',speaker,message,profile.reward)+
     (won&&r.night===36?'<p>36 道食谱已集齐。烟花集今晚开张，之后每晚都有新订单。</p>':'')+
-    btn(won?'next':'retry',label,'gold')+'<div class="row">'+btn('map','街区')+btn('shop','升级')+(won?btn('retry','重玩'):btn('save','存档'))+'</div>',true);
+    (won&&Engine.bossWon(r)?'<b class="boss-win">★ 招牌考验达成 · 额外 ＋35 金币</b>':'')+
+    (won?visitCard():'')+btn(won?'next':'retry',label,'gold')+
+    '<div class="row">'+btn('house','回小屋')+btn('challenge','挑战')+btn('map','街区')+'</div>'+
+    '<div class="row">'+btn('shop','升级')+(won?btn('retry','重玩'):'')+btn('save','存档')+'</div>',true);
   Array.from($('bow').children).forEach((cat,i)=>motion(cat,[{transform:'none'},{transform:won?'translateY(-13%)':'rotate(-5deg)',offset:.23+i*.16},{transform:'none'}],750));
 }
 function back(){
@@ -1162,21 +2140,35 @@ function swapAnimation(a,b,reverse){
 }
 // Falling food skips cells still frozen in place. Newly spawned pieces enter from the top.
 function dropAnimation(frame,after,duration){
+  if(compactEffects||frame.clear.length>14){
+    motion(board,[{transform:frame.rise?'translateY(3%)':'translateY(-3%)',opacity:.68},{transform:'none',opacity:1}],duration);
+    return;
+  }
   const empty=new Set(frame.clear);
   for(let col=0;col<7;col++){
     const from=[],to=[];
-    for(let i=42+col;i>=0;i-=7){
+    const step=frame.rise?7:-7;
+    for(let i=frame.rise?col:42+col;i>=0&&i<49;i+=step){
       if(!after.ice[i])to.push(i);
       if(!frame.ice[i]&&!empty.has(i))from.push(i);
     }
     to.forEach((i,j)=>{
-      const start=from[j]!=null?from[j]:col-7*(j-from.length+1);
+      if(frame.shift&&frame.shift.some(pair=>pair[1]===i))return;
+      const start=from[j]!=null?from[j]:(frame.rise?42+col:col)+step*(j-from.length+1);
       if(start!==i)motion(cells[i].firstChild,[{transform:'translateY('+((start-i)/7*128)+'%)'},{transform:'none'}],duration);
     });
   }
+  if(frame.shift)for(const [src,dst] of frame.shift){
+    const dx=src%7-dst%7,dy=Math.floor(src/7)-Math.floor(dst/7);
+    const jump=Math.abs(dx)+Math.abs(dy)>1;
+    motion(cells[dst].firstChild,[{transform:jump?'scale(.2)':'translate('+dx*128+'%,'+dy*128+'%)',opacity:jump ? .2 : 1},{transform:'none',opacity:1}],duration);
+  }
 }
 async function cascade(action,outcome){
-  if(action.cat!==undefined){
+  if(action.cat>=3){
+    if(!reduced.matches&&!document.hidden)await teamShow(action.cat);
+    else sound(action.cat===6?'chorus':'open');
+  }else if(action.cat!==undefined){
     swipePaw(action.cat);
   }else{
     sound('swap');swapAnimation(action.a,action.b,false);
@@ -1192,12 +2184,16 @@ async function cascade(action,outcome){
     collectAudio(reduced.matches?list:[frame],j);
     if(reduced.matches)break;
     if(j||action.cat!==undefined||frame.clear.length>=7){
-      $('fx').textContent=j?(j+1)+' 连消！':action.cat!==undefined?profile.names[action.cat]+'出爪！':'大丰收！';
+      $('fx').textContent=j?(j+1)+' 连消！':action.cat>=3?teamNames[action.cat-3]:action.cat!==undefined?profile.names[action.cat]+'出爪！':'大丰收！';
       $('fx').hidden=false;
       motion($('fx'),[{transform:'scale(.7)',opacity:.2},{transform:'scale(1.05)',opacity:1,offset:.35},{transform:'translateY(-16%)',opacity:.65}],delay*2);
     }
-    for(const i of frame.clear){
-      motion(cells[i].firstChild,[{transform:'scale(1.18)',filter:'brightness(1.9)'},{transform:'scale(.16)',opacity:0}],delay+10);
+    // A single board pulse replaces up to 98 independent animations on a full sweep.
+    if(compactEffects||frame.clear.length>14){
+      for(const i of frame.clear)cells[i].classList.add('swept');
+      motion(board,[{transform:'scale(1)'},{transform:'scale(.98)'}],delay);
+    }else for(const i of frame.clear){
+      motion(cells[i].firstChild,[{transform:'scale(1.18)',opacity:1},{transform:'scale(.16)',opacity:0}],delay+10);
       motion(cells[i],[{background:'#ffdb76'},{background:'#ff835655'}],delay);
     }
     await pause(delay);
@@ -1210,7 +2206,7 @@ async function move(action){
   if(busy||dialog.open||stageStatus()!=='play')return;
   resetPick();
   const previous=profile.run.energy.slice();
-  const outcome=Engine.act(profile.run,action,profile.levels);
+  const outcome=Engine.act(profile.run,action,profile.levels,Challenge.random);
   busy=true;
   if(!outcome){
     sound('miss');
@@ -1226,12 +2222,15 @@ async function move(action){
     busy=false;return;
   }
   missed=0;
-  settle();
+  settle(action,outcome);
+  if(action.cat===6){logCalls(3);unlock(4);save();}
+  if(stageStatus()==='won'&&action.cat!=null&&!profile.run.moves)unlock(3);
   try{await cascade(action,outcome);}
   finally{
     busy=false;$('fx').hidden=true;draw();
     if(stageStatus()!=='play'){sound(stageStatus()==='won'?'win':'lost');finishPanel();}
     else if(outcome.shuffled)tell('没有可交换的食材了，已免费重新摆盘');
+    else if(outcome.note)tell(outcome.note+(outcome.bonus&&!Challenge.active()?' · ＋'+outcome.bonus+' 金币':'')+(outcome.frames.length>1?' · '+outcome.frames.length+' 连消':''));
     else if(profile.run.moves&&outcome.frames.length>1)tell(outcome.frames.length+' 连消！共收集 '+sum(outcome.frames.map(f=>f.clear.length))+' 份食材');
     if(!dialog.open)profile.run.energy.forEach((v,i)=>{
       if(v===cost(i)&&previous[i]<v&&!catTimers[i].size)perform(i,[[0,'happy']],880,'','star');
@@ -1240,21 +2239,34 @@ async function move(action){
 }
 function aimAt(i){
   if(armed<0)return;
-  const targets=Engine.power(profile.run.board,armed,i);
+  const targets=Engine.power(profile.run.board,armed,i,profile.run.ice);
   cells.forEach((c,j)=>c.classList.toggle('aimed',targets.includes(j)));
 }
 function chooseCat(i){
-  const previous=armed;
+  const pack=Engine.team(armed);
   resetPick();
-  if(i===previous){tell(instruction());return;}
+  extra.pokes=i===1?extra.pokes%20+1:0;
+  if(extra.pokes===20)unlock(0);
+  if(pack.includes(i)){
+    const rest=pack.filter(k=>k!==i);
+    if(rest.length)armTeam(teamId(rest));else tell(instruction());
+    if(i===1&&extra.pokes%5===0)hiss();
+    return;
+  }
   petCat(i);
+  if(i===1&&extra.pokes%5===0&&!pack.length&&profile.run.energy[1]<cost(1)){hiss();return;}
   if(profile.run.energy[i]<cost(i)){
+    if(pack.length)armTeam(teamId(pack));
     tell(profile.names[i]+' · '+skillNames[i]+'消除，还需 '+(cost(i)-profile.run.energy[i])+' 步充能');
     return;
   }
-  armed=i;buttons[i].classList.add('armed');tell('点目标 · '+skills[i]+'，再点猫咪取消');
+  armTeam(teamId(pack.concat(i)));
+}
+function teamId(pack){
+  return [0,1,2,3,4,5,6].find(id=>Engine.team(id).length===pack.length&&pack.every(i=>Engine.team(id).includes(i)));
 }
 function pickCell(i){
+  extra.pokes=0;
   if(armed>=0){move({cat:armed,a:i});return;}
   const r=profile.run;
   if(!r.moves){tell(instruction());return;}
@@ -1304,6 +2316,8 @@ function map(page){
   tab=page!=null?page:sceneFor(profile.run.night);
   const last=profile.cleared+1;
   let body=panelPager('map',7)+'<div class="scenery" style="--scene:'+sceneImage(tab)+'"></div>';
+  const z=Engine.zone({night:(tab+1)*6,moves:16,total:16,ice:Array(49).fill(0)});
+  body+='<p><b>'+z.rule+'</b><br><small>'+(extra.crowns[tab]?'★ 已获得招牌徽章':'☆ 每六夜考验')+' · '+z.boss+'</small></p>';
   if(tab===6){
     body+='<p>完成 36 夜后，烟花集将一直开放。每轮轮换食谱、份量与冰块位置。</p>'+
     btn('visit:'+Math.max(37,last),last>36?'无尽第 '+(last-36)+' 夜':'完成主线后开启','gold',last<=36);
@@ -1372,14 +2386,14 @@ function applyNames(){
   profile.names=names;save();draw();shop();
 }
 function vault(){
-  const status=protectOld?'旧存档无法读取，已保留。请导入备份恢复。':storage?'已在这个浏览器自动存档，每次操作都会保存。':'浏览器禁止存储，请在退出前导出存档。';
+  const status=protectOld?'旧存档无法读取，已保留。请导入备份恢复。':extraLocked?'小屋存档无法读取，已保留。请导入新版备份。':storage?'已在这个浏览器自动存档，每次操作都会保存。':'浏览器禁止存储，请在退出前导出存档。';
   showPanel('夜市存档','<p>'+status+'</p><div class="sheet"><div><b>'+badge(profile.run.night)+' · '+story(profile.run.night).title+'</b>剩余 '+profile.run.moves+' 步，已集齐 '+Math.min(profile.cleared,36)+' 道食谱</div>'+icons('save')+'</div>'+
-    '<p>更换浏览器、移动游戏文件或清理浏览器数据前，请先导出备份。</p><div class="row">'+btn('export','导出存档','gold')+btn('import','导入存档')+'</div>'+btn('rename','给猫咪改名','mint'));
+    '<p>更换浏览器、移动游戏文件或清理浏览器数据前，请先导出备份。</p><div class="row">'+btn('export','导出存档','gold')+btn('import','导入存档')+'</div>'+btn('rename','给猫咪改名','mint')+'<small>三猫夜市 2.0　·　备份含小屋、相册和挑战纪录</small>');
   if(typeof HomeScreen!=='undefined')HomeScreen.details();
 }
 function backup(){
   const a=document.createElement('a');
-  const data=JSON.stringify(profile);
+  const data=JSON.stringify({v:2,game:profile,extra});
   try{a.href=URL.createObjectURL(new Blob([data],{type:'application/json'}));}
   catch{a.href='data:application/json;charset=utf-8,'+encodeURIComponent(data);}
   a.download='Three-Cats-Night-'+profile.run.night+'.json';a.click();
@@ -1390,24 +2404,34 @@ $('import').onchange=async e=>{
   if(!file)return;
   try{
     if(file.size>16384)throw Error();
-    pending=JSON.parse(await file.text());
-    if(!validate(pending))throw Error();
-    showPanel('恢复存档','<p>将用备份中的'+badge(pending.run.night)+'替换当前进度。备份已完成 '+pending.cleared+' 夜，还剩 '+pending.coins+' 金币。</p><div class="row">'+btn('save','取消')+btn('restore','确认恢复','gold')+'</div>');
+    const raw=JSON.parse(await file.text());
+    const legacy=raw.v===1;
+    if(!legacy&&(raw.v!==2||Object.keys(raw).length!==3||!validExtra(raw.extra)))throw Error();
+    const game=legacy?raw:raw.game;
+    if(!validate(game))throw Error();
+    pending={game,more:legacy?null:raw.extra};
+    showPanel('恢复存档','<p>将用备份中的'+badge(game.run.night)+'替换当前进度。备份已完成 '+game.cleared+' 夜，还剩 '+game.coins+' 金币。</p><p>'+(legacy?'这是旧版存档，会保留当前小屋、相册和挑战纪录。':'小屋、相册和挑战纪录将一同恢复。')+'</p><div class="row">'+btn('save','取消')+btn('restore','确认恢复','gold')+'</div>');
   }catch{pending=null;$('notice').textContent='存档格式无效，当前进度已保留。';}
 };
 function restore(){
   if(!pending)return;
-  profile=pending;pending=null;protectOld=false;
+  profile=pending.game;
+  if(pending.more){extra=pending.more;extraLocked=false;}
+  else{extra.visit=-1;extra.choice=0;}
+  pending=null;protectOld=false;
   dialog.close();Chime.quiet();save();draw();
   startMusic();
   if(stageStatus()!=='play')finishPanel();else tell('已恢复到'+badge(profile.run.night));
 }
 function help(){
-  showPanel('三猫夜市 · 玩法','<p><b>戳戳猫咪。</b>三只猫各有一声「老吴」。长按中间的'+profile.names[1]+'看它哈气。连续换错两次也会触发。</p><p><b>听夜市。</b>每个街区都有自己的 8 位小曲，六种食材也有不同的消除声。点右上角喇叭可以静音。</p>'+helpText+skills.map((v,i)=>sheet(i,'<b>'+profile.names[i]+' · '+skillNames[i]+'</b><small>'+v+'，'+cost(i)+' 步充满</small>')).join('')+
+  showPanel('三猫夜市 · 玩法','<div class="row">'+btn('rules','本街玩法','mint')+btn('team','合体技','gold')+(Challenge.active()?'':btn('album','相册'))+'</div><p><b>戳戳猫咪。</b>三只猫各有一声「老吴」。长按中间的'+profile.names[1]+'看它哈气。连续换错两次也会触发。</p><p><b>连点合体。</b>点两只或三只亮着的猫，再点食材。也能点顶部「合体」查看所需能量。</p>'+helpText+skills.map((v,i)=>sheet(i,'<b>'+profile.names[i]+' · '+skillNames[i]+'</b><small>'+v+'，'+cost(i)+' 步充满</small>')).join('')+
   '<p>出餐得一星，至少剩 1 步得两星。本夜剩 '+Math.max(3,7-Math.floor((profile.run.night-1)/6))+' 步可得三星。完成 36 夜后可在烟花集继续摆摊。</p>'+
   '<small>按 1、2、3 选猫，H 看提示，Esc 取消。街区可以重开当前一夜。</small>'+btn('close','知道了','gold'));
 }
 const handlers={
+  ...House.handlers,...Challenge.handlers,
+  house:House.open,album:House.album,challenge:Challenge.open,exitChallenge:Challenge.exit,
+  team:showTeams,arm:armTeam,gift:takeGift,rules:showRules,
   next:()=>begin(profile.run.night+1),retry:()=>begin(profile.run.night),visit:askStart,start:begin,
   restart:()=>askStart(profile.run.night,true),map,shop,buy,save:vault,export:backup,import:()=>$('import').click(),restore,rename,apply:applyNames,
   book,close:back,hint,help,
@@ -1418,6 +2442,7 @@ document.addEventListener('click',e=>{
   if(busy||!b||b.disabled)return;
   if(b.dataset.cat!=null){chooseCat(+b.dataset.cat);return;}
   if(!b.dataset.act)return;
+  extra.pokes=0;
   const [action,param]=b.dataset.act.split(':');
   if(!['audio','buy','start','next','retry'].includes(action))sound('tap');
   if(!dialog.open)resetPick();
@@ -1431,9 +2456,9 @@ document.addEventListener('keydown',e=>{
   if(/^Digit[123]$/.test(e.code))chooseCat(Number(e.code.slice(-1))-1);
 });
 // A real gesture unlocks audio in embedded WebKit even when a swap ends later.
-function unlock(e){if(!e.target.closest||!e.target.closest('#music'))startMusic();}
+function unlockAudio(e){if(!e.target.closest||!e.target.closest('#music'))startMusic();}
 for(const event of ['touchend','pointerup','keydown']){
-  document.addEventListener(event,unlock,{capture:true,passive:true});
+  document.addEventListener(event,unlockAudio,{capture:true,passive:true});
 }
 function silentPage(){Chime.quiet();drag=null;}
 function foreground(){if(audioStarted)startMusic();}
@@ -1444,6 +2469,7 @@ save();draw();
 if(stageStatus()!=='play')finishPanel();
 else if(firstNight())hint();
 if(protectOld||!storage)tell('无法自动保存，请在「存档」中导出备份');
+Challenge.init();
 
 
 // A sprite sequence belongs to one cat. New input cancels only that cat's unfinished pose.
@@ -1487,6 +2513,8 @@ function perform(i,sequence,ms,words='',icon=''){
 }
 const lift=(i,steps,duration)=>motion(buttons[i].firstChild,steps.map(([x,y,turn=0])=>({transform:'translate('+x+'%,'+y+'%) rotate('+turn+'deg)'})),duration);
 function petCat(i){
+  logCalls(1);
+  save();
   sound('cat',i);
   const words=['老吴？','老吴……','老吴！'];
   perform(i,[[0,'blink'],[90,'paw'],[440+i*135,'happy'],[1040,'blink']],1160,words[i],'love');
@@ -1513,9 +2541,50 @@ function hiss(){
 }
 function mistake(){
   missed++;
-  if(missed===2){hiss();return;}
+  if(missed===2){
+    hiss();
+    sound('chorus',.48);
+    logCalls(3);save();
+    [490,950,1530].forEach((delay,i)=>later(i,delay,()=>{
+      perform(i,[[0,'wow'],[380,'blink']],710,['老吴？','老吴……','老吴！'][i]);
+      lift(i,[[0,0],[0,-7,4],[0,0]],400);
+    }));
+    return;
+  }
   perform(1,[[0,'blink'],[95,'oops']],835);
   lift(1,[[0,0],[-2,1,-3],[2,1,3],[0,0]],480);
+}
+async function teamShow(id){
+  const overlay=$('burst'),team=Engine.team(id),all=id===6;
+  const duration=all?1920:530;
+  sound(all?'chorus':'open');
+  overlay.innerHTML='<b>'+(all?'全 员 到 齐':'双 猫 合 击')+'</b><div class="squad"></div><strong>'+teamNames[id-3]+'</strong>';
+  const group=overlay.querySelector('.squad');
+  overlay.hidden=false;
+  try{
+    for(const i of team){
+      rest(i);
+      const sprite=buttons[i].firstChild.cloneNode(true);
+      group.appendChild(sprite);
+      const at=all?[0,460,1050][i]:group.children.length*65;
+      sprite.dataset.pose=all&&i===1?'blink':'cats';
+      later(i,at,()=>{
+        sprite.dataset.pose=i===1?'hiss':'paw';
+        buttons[i].querySelector('.say').textContent=all?['老吴？','老吴……','老吴！'][i]:'出爪！';
+        motion(sprite,[{transform:'scale(1)'},{transform:'translateY(-9%) scale(1.12)'},{transform:'none'}],all?475:295);
+      });
+      later(i,duration,()=>rest(i));
+    }
+    motion(overlay,[{transform:'scale(.82)',opacity:0},{transform:'none',opacity:1}],165);
+    motion(overlay.lastChild,[{transform:'scale(.5) rotate(-5deg)'},{transform:'scale(1.06) rotate(2deg)'},{transform:'none'}],350);
+    await pause(duration);
+    if(all&&!document.hidden){
+      motion($('stage'),[0,-4,5,-4,3,0].map(x=>({transform:'translateX('+x+'px)'})),230);
+      motion($('tray'),[{filter:'brightness(1.8)'},{filter:'none'}],250);
+    }
+  }finally{
+    overlay.hidden=true;overlay.textContent='';
+  }
 }
 function celebrate(j,frame,skill){
   if(j===2||j===0&&!skill&&frame.clear.length>=8){
@@ -1592,11 +2661,32 @@ function idlePose(i,index){
   }
 }
 let idleTurn=0;
+function counterScene(index){
+  // A stolen fish, the lookout and the reluctant accomplice.
+  const lines=index?['嘘…','我没睡。','挤一挤！']:['借条鱼！','放回去。','我没看见！'];
+  [0,1,2].forEach(i=>{
+    perform(i,[[0,i===1?'blink':'cats'],[360+i*240,i===1?'oops':index?'happy':'wow'],[1930,'blink']],2140,lines[i]);
+    buttons[i].dataset.idle='together';
+  });
+  if(index){
+    lift(2,[[0,0],[-13,2,-6],[-48,5,-14],[-48,5,-14],[-26,-3,4],[0,0]],2050);
+    lift(1,[[0,0],[0,4],[0,6,-5],[0,-4,4],[0,0]],1950);
+    lift(0,[[0,0],[6,0,9],[0,0]],1450);
+  }else{
+    prop(0,0,31,[[30,99,0,0],[15,44,-35],[68,13,5],[58,33,-15],[25,72,0],[30,90,0,0]],1820);
+    lift(0,[[0,0],[-5,2,-11],[6,-5,11],[3,3,0],[0,0]],1770);
+    lift(2,[[0,0],[0,0],[-9,-3,-11],[4,2,9],[0,0]],1850);
+  }
+}
 function queueIdle(delay=1900){
   clearTimeout(idleTimer);
   if(document.hidden||reduced.matches||dialog.open)return;
   idleTimer=setTimeout(()=>{
     if(!busy&&!drag&&armed<0&&!dialog.open&&!catTimers.some(t=>t.size)){
+      if(idleTurn%7===3){
+        counterScene(Math.floor(idleTurn/7)%2);
+        idleTurn++;queueIdle(4100);return;
+      }
       const i=idleTurn%3, turn=Math.floor(idleTurn/3)%4;
       idlePose(i,turn);
       idleTurn++;
