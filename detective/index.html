@@ -1476,7 +1476,11 @@ dialog header h2{font-size:1.26em;font-family:var(--song)}
 .tellArt{background-image:url(media/webp15.webp?v=76b8f0dbd934)}
 .guestF{background-image:url(media/webp16.webp?v=57266c7a66a3)}
 .guestP{background-image:url(media/webp17.webp?v=be3e19c4e12c)}
-.guestC{background-image:url(media/webp18.webp?v=4b29e86e7cf6)}html,body{margin:0;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;overscroll-behavior:none}
+.guestC{background-image:url(media/webp18.webp?v=4b29e86e7cf6)}
+.movie .filmCopy,.sheets .filmCopy{display:block;width:100%;height:100%;min-height:0;object-fit:contain}
+.sheets .filmCopy{height:52vh}
+.movie video[hidden],.sheets video[hidden]{display:none}
+html,body{margin:0;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;overscroll-behavior:none}
 button,input{-webkit-touch-callout:none}
 #app{position:absolute;inset:0;top:env(safe-area-inset-top,0px);bottom:env(safe-area-inset-bottom,0px);left:env(safe-area-inset-left,0px);right:env(safe-area-inset-right,0px);overflow:hidden}
 #app>.lobby,#app>.full{height:100%}
@@ -3042,7 +3046,11 @@ dialog header h2{font-size:1.26em;font-family:var(--song)}
 .tellArt{background-image:url(media/webp15.webp?v=76b8f0dbd934)}
 .guestF{background-image:url(media/webp16.webp?v=57266c7a66a3)}
 .guestP{background-image:url(media/webp17.webp?v=be3e19c4e12c)}
-.guestC{background-image:url(media/webp18.webp?v=4b29e86e7cf6)}html,body{margin:0;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;overscroll-behavior:none}
+.guestC{background-image:url(media/webp18.webp?v=4b29e86e7cf6)}
+.movie .filmCopy,.sheets .filmCopy{display:block;width:100%;height:100%;min-height:0;object-fit:contain}
+.sheets .filmCopy{height:52vh}
+.movie video[hidden],.sheets video[hidden]{display:none}
+html,body{margin:0;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;overscroll-behavior:none}
 button,input{-webkit-touch-callout:none}
 #app{position:absolute;inset:0;top:env(safe-area-inset-top,0px);bottom:env(safe-area-inset-bottom,0px);left:env(safe-area-inset-left,0px);right:env(safe-area-inset-right,0px);overflow:hidden}
 #app>.lobby,#app>.full{height:100%}
@@ -3188,15 +3196,55 @@ const Mobile=(()=>{
    pause(){active=false;if(source)source.stop()}
   }
  }
- function movie(v){
-  v.defaultMuted=true;v.muted=true
-  v.play().catch(()=>{if(v.isConnected){v.controls=true;notify('点画面播放，或选择下一段。')}})
-  v.addEventListener('error',()=>{if(v.isConnected)notify('影片暂时没加载好，可以重看或继续。')})
+ // WebKit can bypass a worker for native video requests. Hand a downloaded
+ // clip directly to the player and drop its object URL when the scene changes.
+ const fallback={"media/mp419.mp4?v=4210a6617dec":"media/mp419.webp?v=fa0b2c245560","media/mp420.mp4?v=c4b7134deb7e":"media/mp420.webp?v=c7755980648c","media/mp421.mp4?v=9008e11c1929":"media/mp421.webp?v=d209c722f304","media/mp422.mp4?v=94c822f40953":"media/mp422.webp?v=db1d790a26c7","media/mp423.mp4?v=ec0086ef3e06":"media/mp423.webp?v=a2ef18a70dbe","media/mp424.mp4?v=5bf780d9b67b":"media/mp424.webp?v=33d1434a7f97","media/mp425.mp4?v=ddc00e2fd3a4":"media/mp425.webp?v=7c3bdff3328f","media/mp426.mp4?v=415a522a0efa":"media/mp426.webp?v=d53321770320","media/mp427.mp4?v=8b46196834f0":"media/mp427.webp?v=4d574cbcac39","media/mp428.mp4?v=e011e37f0f2a":"media/mp428.webp?v=fbed42e1f827","media/mp429.mp4?v=cada9ebd5aee":"media/mp429.webp?v=68f792e18d18","media/mp430.mp4?v=5fe33cc5a37c":"media/mp430.webp?v=def45d6dcab4"}
+ function alternate(v,href){
+  if(!v.isConnected||!mounted.has(v)||v.hidden)return
+  v.hidden=true
+  const img=document.createElement('img')
+  img.className='filmCopy';img.alt=films[movies.indexOf(href)]
+  img.src=fallback[href]
+  v.after(img)
+  img.onerror=()=>{if(img.isConnected)notify('影片暂时无法加载，请联网重试。')}
  }
+ const mounted=new Map()
+ async function movie(v){
+  if(!v||mounted.has(v))return
+  const href=v.getAttribute('data-film')
+  if(!href)return
+  mounted.set(v,null)
+  const muted=!v.controls
+  v.defaultMuted=muted;v.muted=muted
+  let file
+  try{
+   if('caches' in window){
+    const res=await caches.match(new URL(href,location.href).href)
+    if(res?.status===200)file=await res.blob()
+   }
+  }catch{}
+  if(!v.isConnected||!mounted.has(v))return
+  if(file){
+   const objectUrl=URL.createObjectURL(file)
+   mounted.set(v,objectUrl);v.src=objectUrl
+  }else v.src=href
+  v.addEventListener('error',()=>alternate(v,href),{once:true})
+  v.play().catch(e=>{if(e.name==='NotSupportedError')alternate(v,href);else if(v.isConnected&&!v.hidden)v.controls=true})
+ }
+ const mediaObserver=new MutationObserver(()=>{
+  for(const [v,url] of mounted)if(!v.isConnected||dialog.contains(v)&&!dialog.open){
+   v.pause()
+   if(url)URL.revokeObjectURL(url)
+   mounted.delete(v)
+  }
+  if(dialog.open)movie(dialog.querySelector('video[data-film]'))
+ })
+ mediaObserver.observe(dialog,{childList:true,attributes:true,attributeFilter:['open']})
+ mediaObserver.observe(document.getElementById('app'),{childList:true})
  let busy=false,ready=false,pct=0
  const scope=new URL('./',location.href).href
  const canInstall=location.protocol!=='file:'&&'serviceWorker' in navigator&&window.isSecureContext
- function label(){return busy?'正在保存　'+pct+'%':ready?'✓　离线版已就绪':'保存离线版（约 11 MB）'}
+ function label(){return busy?'正在保存　'+pct+'%':ready?'✓　离线版已就绪':'保存离线版（约 13 MB）'}
  function refresh(){
   const btn=dialog.querySelector('[data-pack]')
   if(!btn)return
@@ -8842,7 +8890,7 @@ function cutIn(k,then,time){
 }
 function footage(){
  const n=s.movie
- app.innerHTML='<div class="full movie">'+backdrop('客厅')+'<section><small>家庭放映室　／　'+(n%3+1)+' · 3</small><video muted autoplay playsinline webkit-playsinline x5-playsinline="true" x5-video-player-type="h5-page" preload="metadata" src="'+movies[n]+'"></video><div><h2>'+films[n]+'</h2>'+button('again','重看')+button('filmNext',n%3===2?'收好胶片':'下一段　▶','main')+'</div></section></div>'
+ app.innerHTML='<div class="full movie">'+backdrop('客厅')+'<section><small>家庭放映室　／　'+(n%3+1)+' · 3</small><video muted autoplay playsinline webkit-playsinline x5-playsinline="true" x5-video-player-type="h5-page" preload="metadata" data-film="'+movies[n]+'"></video><div><h2>'+films[n]+'</h2>'+button('again','重看')+button('filmNext',n%3===2?'收好胶片':'下一段　▶','main')+'</div></section></div>'
  const v=app.querySelector('video')
  Mobile.movie(v);v.onended=()=>{if(n%3!==2&&v.isConnected)waitFor(480,filmNext)}
 }
@@ -9014,7 +9062,7 @@ function pressAction(key){
   break
  case 'choose':if(j===round().correct)go('proven');else wrong('question',j);break
  case 'filmNext':filmNext();break
- case 'again':clearTimeout(timer);app.querySelector('video').currentTime=0;app.querySelector('video').play().catch(()=>{});break
+ case 'again':if(app.querySelector('.filmCopy'))return go('movie');clearTimeout(timer);app.querySelector('video').currentTime=0;app.querySelector('video').play().catch(()=>{});break
  case 'place':go('seat',{place:j});break
  case 'seat':fx(['Y','M','D'][j]);go('after',{seat:j});break
  case 'close':book.close();break
@@ -9022,7 +9070,7 @@ function pressAction(key){
  case 'pose':person(v[0],Number(v[1]));break
  case 'log':popup('刚才说到哪儿了',journalHeading()+s.log.slice().reverse().map(x=>'<p>'+x+'</p>').join(''));break
  case 'gallery':gallery();break
- case 'clip':popup(films[j],'<video autoplay controls playsinline webkit-playsinline x5-playsinline="true" x5-video-player-type="h5-page" preload="metadata" src="'+movies[j]+'"></video>'+button('gallery','放回胶片'));break
+ case 'clip':popup(films[j],'<video autoplay controls playsinline webkit-playsinline x5-playsinline="true" x5-video-player-type="h5-page" preload="metadata" data-film="'+movies[j]+'"></video>'+button('gallery','放回胶片'));break
  case 'menu':menu();break
  case 'tune':jukebox(Number(v[0]),v.slice(1));break
  case 'egg':findEgg(j);break
